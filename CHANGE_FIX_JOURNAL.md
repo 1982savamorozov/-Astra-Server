@@ -1,0 +1,2 @@
+# Work journal
+2026-12-18 AS-001: overlay prepared against 5f808fec62b85d22a403725646f488ca9e0ea537; remove sponsor and other-app promotions; disable Sentry DSN; separate Android application ID and rename; adapt widget assertions; restore AGPL-3.0. Static anchor checks only. Flutter/CI/device tests not run.

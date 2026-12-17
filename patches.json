@@ -1,0 +1,156 @@
+{
+  "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
+  "files": {
+    "lib/view/page/setting/about.dart": {
+      "blob": "8652313fb13ce97cc7202bc39b2cd6a7fd2fc4fb",
+      "operations": [
+        {
+          "old": "const _sponsorUrl = 'https://lollipopkit.com/donate';\n",
+          "new": ""
+        },
+        {
+          "old": "final class _OtherApp {\n  final String name;\n  final String url;\n  final String Function() desc;\n  final IconData icon;\n  final Color darkFg;\n  final Color lightFg;\n\n  const _OtherApp({\n    required this.name,\n    required this.url,\n    required this.desc,\n    required this.icon,\n    required this.darkFg,\n    required this.lightFg,\n  });\n}\n\nfinal _otherApps = <_OtherApp>[\n  _OtherApp(\n    name: 'MosaicIt',\n    url: 'https://mosaic.lollipopkit.com/',\n    desc: () => l10n.aboutMosaicItDesc,\n    icon: Icons.grid_view_rounded,\n    darkFg: const Color(0xFFC084FC),\n    lightFg: const Color(0xFF7E22CE),\n  ),\n  _OtherApp(\n    name: 'LLMBox',\n    url: 'https://github.com/lollipopkit/llmbox',\n    desc: () => l10n.aboutLlmBoxDesc,\n    icon: Icons.auto_awesome,\n    darkFg: const Color(0xFF38BDF8),\n    lightFg: const Color(0xFF0369A1),\n  ),\n  _OtherApp(\n    name: 'MFuse',\n    url: 'https://mfuse.lollipopkit.com',\n    desc: () => l10n.aboutMFuseDesc,\n    icon: Icons.play_circle_outline_rounded,\n    darkFg: const Color(0xFF34D399),\n    lightFg: const Color(0xFF047857),\n  ),\n];\n\n",
+          "new": ""
+        },
+        {
+          "old": "                final otherApps = _buildOtherAppsGroup(context);\n",
+          "new": ""
+        },
+        {
+          "old": "children: [otherApps, mapData],",
+          "new": "children: [mapData],"
+        },
+        {
+          "old": "                        otherApps,\n",
+          "new": ""
+        },
+        {
+          "old": "                final primaryStyle = TextStyle(\n                  fontSize: 13,\n                  fontWeight: FontWeight.w500,\n                  color: scheme.primary,\n                );\n",
+          "new": ""
+        },
+        {
+          "old": "                    Material(\n                      color: scheme.primary.withValues(\n                        alpha: isDark ? 0.14 : 0.10,\n                      ),\n                      borderRadius: actionRadius,\n                      clipBehavior: Clip.antiAlias,\n                      child: Btn.row(\n                        onTap: () => _launch(_sponsorUrl),\n                        icon: Icon(\n                          MingCute.heart_fill,\n                          size: 15,\n                          color: scheme.primary,\n                        ),\n                        text: l10n.sponsor,\n                        textStyle: primaryStyle,\n                        gap: 5,\n                        padding: actionPadding,\n                        mainAxisSize: MainAxisSize.min,\n                        borderRadius: actionRadius,\n                      ),\n                    ),\n",
+          "new": ""
+        },
+        {
+          "old": "  Widget _buildOtherAppsGroup(BuildContext context) {\n    final isDark = Theme.of(context).brightness == Brightness.dark;\n    return SettingsGroupView(\n      SettingsGroup(l10n.aboutOtherApps, [\n        for (final app in _otherApps)\n          SettingsRow(\n            app.name,\n            () => ListTile(\n              leading: Container(\n                width: 34,\n                height: 34,\n                decoration: BoxDecoration(\n                  color: (isDark ? app.darkFg : app.lightFg).withValues(\n                    alpha: isDark ? 0.16 : 0.12,\n                  ),\n                  borderRadius: BorderRadius.circular(9),\n                ),\n                child: Icon(\n                  app.icon,\n                  size: 18,\n                  color: isDark ? app.darkFg : app.lightFg,\n                ),\n              ),\n              title: Text(\n                app.name,\n                maxLines: 1,\n                overflow: TextOverflow.ellipsis,\n              ),\n              subtitle: Text(\n                app.desc(),\n                style: UIs.text12Grey,\n                maxLines: 2,\n                overflow: TextOverflow.ellipsis,\n              ),\n              trailing: Icon(\n                Icons.open_in_new_rounded,\n                size: 16,\n                color: UIs.textGrey.color,\n              ),\n              onTap: app.url.launchUrl,\n            ),\n          ),\n      ]),\n    );\n  }\n\n",
+          "new": ""
+        }
+      ]
+    },
+    "lib/core/service/diagnostics_upload.dart": {
+      "blob": "8734484793123c1c72a6e56549d871da827b8e01",
+      "operations": [
+        {
+          "old": "  /// Where reports go.\n  ///\n  /// Not a secret: write-only and shipped in every client. Committed, so\n  /// F-Droid builds can upload too (opt-in already satisfies its policy).\n  /// `--dart-define=SENTRY_DSN=...` points a build at a test instance.\n  static const dsn = String.fromEnvironment(\n    'SENTRY_DSN',\n    defaultValue: 'https://b13cb67be5014853ac12fb760acf2b97@sentry.lollipopkit.com/1',\n  );\n\n",
+          "new": ""
+        },
+        {
+          "old": "  /// Whether this build can upload at all.\n",
+          "new": "  // Astra Server: remote diagnostic uploads are disabled.\n  static const dsn = '';\n\n  /// Whether this build can upload at all.\n"
+        }
+      ]
+    },
+    "test/widget/app_about_page_test.dart": {
+      "blob": "a4851483bead57a2acfafe4f8a14df80949b586e",
+      "operations": [
+        {
+          "old": "import 'package:server_box/generated/l10n/l10n_en.dart';\n",
+          "new": ""
+        },
+        {
+          "old": "      final l = AppLocalizationsEn();\n",
+          "new": ""
+        },
+        {
+          "old": "expect(find.text(app_locale.l10n.sponsor), findsOneWidget);",
+          "new": "expect(find.text(app_locale.l10n.sponsor), findsNothing);"
+        },
+        {
+          "old": "        if (size.width == 390 && textScale == 1.0) {\n          // Compact fl_lib Btn.row actions stay well below chunky M3 height.\n          final sponsorBtn = find.ancestor(\n            of: find.text(app_locale.l10n.sponsor),\n            matching: find.byType(Btn),\n          );\n          expect(tester.getSize(sponsorBtn).height, lessThanOrEqualTo(36));\n        }\n\n",
+          "new": ""
+        },
+        {
+          "old": "// Other apps show descriptions only, without raw host links.",
+          "new": "// Astra Server does not display other app promotions."
+        },
+        {
+          "old": "expect(find.text('MosaicIt'), findsOneWidget);",
+          "new": "expect(find.text('MosaicIt'), findsNothing);"
+        },
+        {
+          "old": "expect(find.text(app_locale.l10n.aboutMosaicItDesc), findsOneWidget);",
+          "new": "expect(find.text(app_locale.l10n.aboutMosaicItDesc), findsNothing);"
+        },
+        {
+          "old": "expect(find.text('LLMBox'), findsOneWidget);",
+          "new": "expect(find.text('LLMBox'), findsNothing);"
+        },
+        {
+          "old": "expect(find.text(app_locale.l10n.aboutLlmBoxDesc), findsOneWidget);",
+          "new": "expect(find.text(app_locale.l10n.aboutLlmBoxDesc), findsNothing);"
+        },
+        {
+          "old": "expect(find.text('MFuse'), findsOneWidget);",
+          "new": "expect(find.text('MFuse'), findsNothing);"
+        },
+        {
+          "old": "expect(find.text(app_locale.l10n.aboutMFuseDesc), findsOneWidget);",
+          "new": "expect(find.text(app_locale.l10n.aboutMFuseDesc), findsNothing);"
+        },
+        {
+          "old": "// Exactly 3 groups: Other apps, Acknowledgements, Map data.",
+          "new": "// Exactly 2 groups: Acknowledgements and Map data."
+        },
+        {
+          "old": "find.byType(GroupTitle), findsNWidgets(3)",
+          "new": "find.byType(GroupTitle), findsNWidgets(2)"
+        },
+        {
+          "old": "find.text(app_locale.l10n.aboutOtherApps.toUpperCase()),\n          findsOneWidget,",
+          "new": "find.text(app_locale.l10n.aboutOtherApps.toUpperCase()),\n          findsNothing,"
+        },
+        {
+          "old": "      // On wide desktop (last iteration: 1120x900 en), Feedback and License\n      // sit to the right of Sponsor on the same row.\n      final sponsorRect = tester.getRect(find.text(l.sponsor));\n      final feedbackRect = tester.getRect(find.text(libL10n.feedback));\n      final licenseRect = tester.getRect(find.text(libL10n.license));\n      expect(feedbackRect.left, greaterThan(sponsorRect.right));\n      expect(licenseRect.left, greaterThan(feedbackRect.right));\n      expect((feedbackRect.center.dy - sponsorRect.center.dy).abs(), lessThan(4));\n      expect((licenseRect.center.dy - sponsorRect.center.dy).abs(), lessThan(4));\n\n",
+          "new": ""
+        }
+      ]
+    },
+    "android/app/build.gradle": {
+      "blob": "56999fb3382ce28ec28e03376feec25345541ce6",
+      "operations": [
+        {
+          "old": "applicationId \"tech.lolli.toolbox\"",
+          "new": "applicationId \"com.atomgroup.astraserver\""
+        }
+      ]
+    },
+    "android/app/src/main/res/values/strings.xml": {
+      "blob": "f1f09e7898d913384c8c6235678fe52a3dce9f71",
+      "operations": [
+        {
+          "old": ">ServerBox</string>",
+          "new": ">Astra Server</string>"
+        }
+      ]
+    },
+    "pubspec.yaml": {
+      "blob": "f465575342e8892cd3f16ee5a024b57ee3a19cae",
+      "operations": [
+        {
+          "old": "  appName: ServerBox\n",
+          "new": "  appName: Astra Server\n"
+        }
+      ]
+    },
+    "lib/data/res/build_data.dart": {
+      "blob": "b3247fb5d64f441d6e250253964fb38949cc7bcf",
+      "operations": [
+        {
+          "old": "static const String name = \"ServerBox\";",
+          "new": "static const String name = \"Astra Server\";"
+        }
+      ]
+    }
+  }
+}

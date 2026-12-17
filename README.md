@@ -1,2 +1,21 @@
-# -Astra-Server
-Free, open-source, ad-free server management for Android. SSH, SFTP, real-time monitoring, Docker, Podman, systemd and Tailscale. No tracking. No subscriptions. Your servers, your control.Astra Server — бесплатная панель управления серверами с открытым исходным кодом. Управляйте Linux-серверами, VPS и домашней инфраструктурой прямо со смартфона
+# Astra Server
+
+**Your servers. Your control. Zero ads.**
+
+Independent open-source Android server management based on [ServerBox](https://github.com/lollipopkit/ServerBox) v1.0.2129. Intended to retain SSH, SFTP, monitoring, Docker, Podman, systemd and Tailscale, without sponsor buttons, other-app promotions or remote diagnostic uploads. No mandatory subscriptions are planned.
+
+**Status: source overlay prepared; no APK built, tested or released yet.** The upstream functionality, privacy claims and Android compatibility must be verified before release. System-level ads from Android/HyperOS are outside this project's control.
+
+## Русский
+
+Astra Server — независимая бесплатная сборка для управления Linux-серверами, VPS и домашней инфраструктурой со смартфона. Цель: сохранить функции ServerBox, русский и английский интерфейсы, убрать рекламу и необязательные диагностические отправки.
+
+## Build and verification
+
+Use the manually dispatched **Astra Server ARM64 test build** in Actions. It checks the upstream revision and Git blob digests, applies the overlay, runs the widget regression suite, builds ARM64 and verifies a disposable test signature. No paid runners. Test APKs cannot be updated in place by later independently signed builds. Stable protected signing and real-device acceptance are required before release.
+
+## Source and attribution
+
+Based on [ServerBox at 5f808fec62b85d22a403725646f488ca9e0ea537](https://github.com/lollipopkit/ServerBox/tree/5f808fec62b85d22a403725646f488ca9e0ea537) by lollipopkit and contributors. Original notices and AGPL-3.0 retained. The complete corresponding source is the pinned upstream tree plus its pinned recursive submodules, this overlay and build scripts; provide complete corresponding source and notices with any binary distribution. No affiliation with OpenAI or the upstream authors is claimed. Name uniqueness is not established.
+
+Android package: com.atomgroup.astraserver (separate installation intended, not yet tested).

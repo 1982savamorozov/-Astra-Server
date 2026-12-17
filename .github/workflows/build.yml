@@ -1,0 +1,79 @@
+name: Astra Server ARM64 test build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: lollipopkit/ServerBox
+          ref: 5f808fec62b85d22a403725646f488ca9e0ea537
+          path: upstream
+          submodules: recursive
+          lfs: true
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Apply verified overlay
+        run: |
+          set -euo pipefail
+          python3 apply_personal.py upstream
+          git -C upstream diff --check
+          mkdir -p result
+          git -C upstream diff > result/source.patch
+          git -C upstream submodule status --recursive > result/SUBMODULES.txt
+          git -C upstream rev-parse HEAD > result/UPSTREAM.txt
+          git rev-parse HEAD > result/ASTRA_COMMIT.txt
+      - uses: ./upstream/.github/actions/setup-flutter
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version-file: upstream/native/tailscale/go.mod
+          cache-dependency-path: upstream/native/tailscale/go.sum
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: ./upstream/.github/actions/setup-android-sdk
+        with:
+          directory: upstream
+      - name: Install Linux test build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pkg-config libgtk-3-dev libx11-dev libxi-dev
+      - name: Flutter widget regression
+        working-directory: upstream
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter test test/widget/app_about_page_test.dart
+      - name: Build unsigned ARM64
+        working-directory: upstream
+        env:
+          FDROID_CACHE_DIR: ${{ runner.temp }}/astra-build-cache
+        run: |
+          set -euo pipefail
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          scripts/release/build-fdroid.sh arm64
+      - name: Sign and verify disposable test APK
+        run: |
+          set -euo pipefail
+          unsigned=upstream/build/app/outputs/apk/release/app-arm64-v8a-release-unsigned.apk
+          test -s "$unsigned"
+          pw="$(openssl rand -hex 32)"
+          key="$RUNNER_TEMP/astra-test.jks"
+          trap 'rm -f "$key"' EXIT
+          keytool -genkeypair -keystore "$key" -storepass "$pw" -keypass "$pw" -alias astra-test -keyalg RSA -keysize 3072 -validity 3650 -dname 'CN=Astra Server Test' -storetype PKCS12
+          "$APKSIGNER" sign --ks "$key" --ks-key-alias astra-test --ks-pass "pass:$pw" --key-pass "pass:$pw" --out result/Astra-Server-ARM64-TEST.apk "$unsigned"
+          "$APKSIGNER" verify --verbose --print-certs result/Astra-Server-ARM64-TEST.apk | tee result/SIGNATURE.txt
+          (cd result && sha256sum Astra-Server-ARM64-TEST.apk source.patch > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-ARM64-TEST
+          path: result/
+          if-no-files-found: error
+          retention-days: 7

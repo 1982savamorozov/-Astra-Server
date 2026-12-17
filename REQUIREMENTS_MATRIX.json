@@ -1,0 +1,8 @@
+{
+  "AS001": "STATIC_SCOPED",
+  "no_promotions": "PENDING_RUNTIME",
+  "diagnostic_uploads_disabled": "PENDING_RUNTIME",
+  "arm64": "NOT_RUN",
+  "ssh_sftp": "NOT_RUN",
+  "release": "HOLD"
+}

@@ -1,0 +1,2 @@
+# Astra Server development rules
+Work only in this repository. Preserve pinned upstream source, AGPL-3.0 and notices. No paid APIs/runners, real credentials or production changes. Keep SSH and security controls intact. Require actual test evidence and independent review before release. Update checkpoint, checklist, work journal, requirements and regression register with every task. Never treat static checks as runtime acceptance.

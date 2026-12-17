@@ -1,0 +1,8 @@
+{
+  "project": "Astra Server",
+  "task": "AS-001",
+  "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
+  "status": "BUILD_PREPARED",
+  "release": "HOLD",
+  "next": "manual CI dispatch"
+}
