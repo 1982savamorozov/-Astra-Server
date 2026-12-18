@@ -222,3 +222,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Pin JSch candidate and implement isolated loopback-only source; local I/O limit and socket deadline checks 15/15
 - [ ] Verify lab compilation and real SSH tests, artifact/dependency integrity and Android provider compatibility
 - [ ] Independent review; separate credential/pin and authorized device acceptance, no live changes
+
+### AS-003-04-03B real SSH fixture
+- [x] Verify preceding JVM lab CI compilation and 15 limit checks
+- [x] Prepare isolated real OpenSSH scenarios, forced command and cleanup fixture
+- [ ] Verify actual real SSH run, receipt, dependency digest and cleanup
+- [ ] Independent dependency/source review and Android provider compatibility; POCO and release HOLD

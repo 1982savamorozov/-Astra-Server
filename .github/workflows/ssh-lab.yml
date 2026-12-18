@@ -5,6 +5,8 @@ on:
       - 'docs/as-002-autonomous-host-checkpoint'
     paths:
       - 'host/ssh-lab/**'
+      - 'host/native/status_snapshot.py'
+      - 'native-app/app/src/main/java/com/atomgroup/astraserver/LinuxStatus.kt'
       - '!host/ssh-lab/README.md'
       - '.github/workflows/ssh-lab.yml'
 permissions:
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   compile-and-limits:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -31,3 +33,5 @@ jobs:
           echo "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78  $RUNNER_TEMP/gradle.zip" | sha256sum -c -
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
           "$RUNNER_TEMP/gradle-8.13/bin/gradle" -p host/ssh-lab --no-daemon checkSessionLimits
+      - name: Real isolated OpenSSH session and forced-command checks
+        run: bash host/ssh-lab/run-real-ssh.sh "$RUNNER_TEMP/gradle-8.13/bin/gradle"
