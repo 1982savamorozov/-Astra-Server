@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST11_SSH_CONFIG_RECEIPT_RESTRICTED_IDENTITY_APPROVAL_HOLD",
-      "next": "verify unique trusted pin; owner approval for scoped restricted unattended observation credential; real positive/negative sessions and isolated runit lifecycle",
+      "status": "HOST11_OWNER_APPROVED_TEMPORARY_SSH_TRIAL_PREPARED",
+      "next": "operator execute pinned temporary SSH trial, verify restrictions and exact cleanup; permanent credential and isolated runit lifecycle pending",
       "release": "HOLD"
     }
   }

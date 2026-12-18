@@ -30,3 +30,19 @@ Proposed authorization scope (not executed):
 - Real acceptance: unattended correct pin and dedicated key succeed for fixed command; wrong host pin, wrong key, alternate command, no command, PTY, TCP forwarding and SFTP fail; existing administrative connection remains working; no secrets in output. Validate actual recovery.py observation status with dedicated key and trusted pin before enabling any worker. SSH success proves authenticated transport, not workload health. Recovery dispatch remains disabled.
 
 No new credential created, installed or tested. No independent review or release acceptance. Pin uniqueness, actual auth restriction and runit lifecycle pending.
+
+## Owner approval and trial preparation — 2026-12-18
+
+Owner explicitly approved adding a separate restricted observation SSH key. To limit exposure, initial trial uses existing account with one-hour UTC expiry, restrict and exact shell case gate, and removes entry in finally. No new account, root, sudoers or sshd change. The local disposable private keys are removed on normal exception unwinding. Abrupt termination or failed cleanup can leave an expiring authorization entry; expiry relies on guest clock. No concurrency guarantee against noncooperating edits; do not edit authorization file concurrently. Existing entries are byte-preserved by fixture test. Trial's client tests use real SSH only when run on device; strict expected error messages can fail on differing client versions/locales. The candidate recovery.py integration remains pending.
+
+Actual local checks (Python 3.13.5):
+```
+PIN_PARSE=PASS
+AUTHORIZATION_EDITOR=PASS
+FORCED_COMMAND_GATE=PASS
+LOCAL_TESTS=PASS
+```
+Pin parser rejects duplicate rows; editor fixture verifies exact add/remove, mode, duplicate refusal and refusal of altered restriction; actual /bin/sh gate checks exact allowed command and four rejected alternatives. Python compilation PASS. No ssh/sshd/ssh-keygen executable in this local environment, no real SSH test claimed. No user key material published.
+SHA-256 ssh_trial.py: fd7d7abc0eb6153376411eeee5dc7553b8c3292b2cc110967c8bc638bfbf6a84
+Git blob: ac0648cf3d08563c51fc51a0d83eab19e5519c39
+Operator execution and cleanup receipt pending. Release HOLD.

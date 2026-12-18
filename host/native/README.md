@@ -56,3 +56,6 @@ Operator reported six source digests and eight PASS markers for the disposable g
 
 ## AS-002-HOST-11
 Effective server configuration and SSH modes recorded from operator output. Dedicated unattended monitoring identity is proposed only. Never reuse the administrative or clock-adjustment key for unattended observation. Verify exact pin and server-side per-key restrictions, then real positive/negative sessions. No live authorization changes without explicit approval. See [SSH evidence and plan](../../docs/host/AS-002-HOST-11-evidence.md).
+
+### HOST-11 temporary SSH trial
+Owner approved one restricted observation key. `ssh_trial.py` uses the existing pinned administrative identity to add a temporary expiring restricted key, tests real sessions, then removes only its own exact authorization line. Local fixture checks only; operator execution pending. Do not edit authorized_keys concurrently during the trial. No worker activation or global sshd changes.

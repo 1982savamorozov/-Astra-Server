@@ -114,4 +114,7 @@
 - [ ] Design and verify isolated restricted unattended credential and negative authentication tests before any live authorization change
 - [ ] Real isolated runit lifecycle, recovery dispatch gates and independent review
 
-- [ ] Obtain explicit owner authorization before any addition to live authorized_keys; existing administrative access unchanged; scope and rollback documented.
+- [x] Obtain explicit owner authorization before addition of a separate restricted observation key (2026-12-18); scope and rollback documented.
+
+- [x] Prepare temporary expiring restricted credential trial; local pin parser, editor fixture and command gate checks pass
+- [ ] Operator real SSH positive/negative trial and exact entry removal; permanent credential provisioning and recovery integration pending
