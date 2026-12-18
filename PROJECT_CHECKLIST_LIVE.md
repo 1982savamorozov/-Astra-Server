@@ -164,3 +164,6 @@
 - [ ] Verify local service operation without UI, PC, external VPS or internet; verify supported boot/restart/recovery and explicitly document unsupported cases
 - [ ] Verify battery/thermal/storage observability and resource use; charge-control support must be proven or marked unavailable
 - [ ] Complete existing 24/72/168-hour stability evidence, real device acceptance and independent review before claiming autonomous-server readiness
+
+- [x] Reconcile handoff with GitHub: BAT-04 code unchanged across two subsequent documentation commits; no repeat of prior accepted tests
+- [ ] Obtain independent BAT-03/BAT-04 review on exact revisions; independent executor not available in current chat, PR #1 draft and no reviews at reconciliation

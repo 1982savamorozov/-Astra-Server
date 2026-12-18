@@ -31,7 +31,14 @@
     "supervisor_runtime": "OPERATOR_REPORTED_ISOLATED_NATIVE_RUNIT_7_PASS_EXPLICIT_INTERFACE",
     "dynamic_network": "OPERATOR_REPORTED_EXPLICIT_INTERFACE_DISCOVERY_PASS_ENUMERATION_EACCES",
     "recovery_dispatch": "HOLD_AVF_LIST_EXIT1_VM_STATE_UNKNOWN",
-    "battery_integration": "SINGLE_APK_OVERLAY_CANDIDATE_LOCAL_OVERLAY_6_PASS_FLUTTER_ANDROID_NOT_RUN"
+    "battery_integration": "SINGLE_APK_OVERLAY_CANDIDATE_LOCAL_OVERLAY_6_PASS_FLUTTER_ANDROID_NOT_RUN",
+    "independent_battery_review": {
+      "status": "HOLD_INDEPENDENT_EXECUTOR_UNAVAILABLE_IN_CURRENT_CHAT",
+      "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
+      "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
+      "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
+      "pr_reviews": 0
+    }
   },
   "public_distribution": {
     "objective": "OWNER_CONFIRMED_PUBLIC_DOWNLOAD",

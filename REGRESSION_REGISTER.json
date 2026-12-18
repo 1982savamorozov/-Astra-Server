@@ -42,7 +42,14 @@
     "device_backup_trial": "OPERATOR_REPORTED_6_SOURCE_HASHES_8_PASS_GUEST_FIXTURE_RESTORE_CLEANUP",
     "ssh_effective_config": "OPERATOR_REPORTED_READ_ONLY_PUBLICKEY_ENABLED_PASSWORD_ROOT_DISABLED_PER_KEY_RESTRICTIONS_PENDING",
     "unattended_ssh": "OPERATOR_REPORTED_TEMPORARY_RESTRICTED_SSH_11_PASS_CLEANUP",
-    "persistent_observation_key": "OPERATOR_REPORTED_INSTALLED_ACTUAL_RECOVERY_SSH_AUTHENTICATED"
+    "persistent_observation_key": "OPERATOR_REPORTED_INSTALLED_ACTUAL_RECOVERY_SSH_AUTHENTICATED",
+    "independent_battery_review": {
+      "status": "HOLD_INDEPENDENT_EXECUTOR_UNAVAILABLE_IN_CURRENT_CHAT",
+      "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
+      "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
+      "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
+      "pr_reviews": 0
+    }
   },
   "public_distribution": {
     "public_data_review": "PENDING_RELEASE_REVIEW",

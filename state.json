@@ -25,5 +25,12 @@
     "next": "existing BAT-03/BAT-04 independent review, then integrated build and local management acceptance",
     "recovery": "HOLD",
     "release": "HOLD"
+  },
+  "review_gate": {
+    "status": "HOLD_INDEPENDENT_EXECUTOR_UNAVAILABLE_IN_CURRENT_CHAT",
+    "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
+    "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
+    "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
+    "pr_reviews": 0
   }
 }
