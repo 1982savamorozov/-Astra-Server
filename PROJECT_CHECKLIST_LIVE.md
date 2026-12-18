@@ -83,3 +83,9 @@
 - [x] Generate inert runit plan using existing renderer; 11 local tests PASS (adapter mocks)
 - [ ] Review cumulative candidate and process cleanup, real provisioning, full-stack backup/SSH tests
 - [ ] Actual authorized recovery dispatch, boot lifecycle, device acceptance and independent battery review
+
+### AS-002-HOST-08
+- [x] Cumulative developer source review and behavioral RED/GREEN process-group leak fix
+- [x] Real CLI backup/restore and persistent no-immediate-duplicate integration on local filesystem; affected regressions 13/13 GREEN
+- [ ] Real Android waitid capability, restricted SSH positive/negative sessions, physical mount and separate native/guest contexts
+- [ ] Parent SIGKILL/detached descendants and supervisor lifecycle, recovery dispatch and independent review

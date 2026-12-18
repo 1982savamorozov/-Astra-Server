@@ -38,3 +38,6 @@ Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m 
 
 ## AS-002-HOST-07
 `service.py` provides opt-in foreground `run`/`once` for separate observation-only watchdog and local backup workers, and `plan both` for JSON of an inert supervisor layout. It does not initialize databases, install or start services automatically. Private, trusted local JSON configuration and existing provisioned state are required. No recovery dispatch, remote guest backup or physical charge control. `python3 -m unittest -v test_service` tests real local subprocess timeout, private config and shell syntax; the adapter dependencies are mocked. Do not activate on the live device. See [evidence](../../docs/host/AS-002-HOST-07-evidence.md).
+
+## AS-002-HOST-08
+`run_bounded` now keeps the session leader unreaped until process group cleanup, including on normal exit; Linux `waitid(...WNOWAIT)` required. `python3 -m unittest -v test_integration test_service`: 13/13 local PASS after behavioral RED. Real local CLI backup/restore and schedule restart check; not the physical guest backup disk. No claim for parent SIGKILL, detached descendants or Android compatibility. See [evidence and review findings](../../docs/host/AS-002-HOST-08-evidence.md).

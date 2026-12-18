@@ -59,19 +59,30 @@ def load_config(path):
 def run_bounded(argv, timeout):
     if not math.isfinite(timeout) or timeout <= 0:
         raise ValueError('INVALID_TIMEOUT')
+    # Keep the leader unreaped until group cleanup; its PID cannot be reused.
+    if not all(hasattr(os, name) for name in ('waitid', 'P_PID', 'WEXITED', 'WNOHANG', 'WNOWAIT')):
+        raise OSError('WAITID_REQUIRED')
     child = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                              stderr=subprocess.DEVNULL, start_new_session=True)
+    completed = False
     try:
-        return child.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return None
+        deadline = time.monotonic() + timeout
+        while True:
+            if os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None:
+                completed = True
+                break
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(0.05, remaining))
     finally:
-        if child.poll() is None:
-            try:
-                os.killpg(child.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            child.wait()
+        # Also clean up descendants when the leader exited successfully.
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        child.wait(timeout=5)
+    return child.returncode if completed else None
 
 
 def plan(prefix, state, config):

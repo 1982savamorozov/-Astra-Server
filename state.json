@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "FOREGROUND_ENTRYPOINT_STAGED_LOCAL_TESTED_PROBE_REVIEW_HOLD",
-      "next": "AS-002-HOST-08 cumulative review and prioritized fixes; explicit provisioning and isolated full-stack backup/SSH tests; independent battery review",
+      "status": "GROUP_CLEANUP_FIXED_LOCAL_BACKUP_E2E_PASS_DEVICE_REVIEW_HOLD",
+      "next": "AS-002-HOST-09 isolated device provisioning and read-only SSH/boot capability verification; separate guest/native contexts; independent review",
       "release": "HOLD"
     }
   }
