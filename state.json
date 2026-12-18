@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "BACKUP_PERSISTENT_SCHEDULE_INTEGRATED_LOCAL_TESTED_PROBE_REVIEW_HOLD",
-      "next": "bounded worker executable, inert supervisor staging, inventory and real mount provisioning; real SSH/recovery and independent probe review",
+      "status": "FOREGROUND_ENTRYPOINT_STAGED_LOCAL_TESTED_PROBE_REVIEW_HOLD",
+      "next": "AS-002-HOST-08 cumulative review and prioritized fixes; explicit provisioning and isolated full-stack backup/SSH tests; independent battery review",
       "release": "HOLD"
     }
   }

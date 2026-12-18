@@ -77,3 +77,9 @@
 - [x] Local 11 tests PASS including child-process exit and actual archive/restore; mount predicate mocked
 - [ ] Foreground executable, bounded worker duration, sanitized error reporting, trusted boot/time and mount provisioning, inert supervisor activation plan
 - [ ] Real device lifecycle, SSH/recovery and independent review
+
+### AS-002-HOST-07
+- [x] Foreground observation and backup entry points, deadline wrapper and sanitized JSON status
+- [x] Generate inert runit plan using existing renderer; 11 local tests PASS (adapter mocks)
+- [ ] Review cumulative candidate and process cleanup, real provisioning, full-stack backup/SSH tests
+- [ ] Actual authorized recovery dispatch, boot lifecycle, device acceptance and independent battery review

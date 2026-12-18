@@ -1,0 +1,18 @@
+test_service (unittest.loader._FailedTest.test_service) ... ERROR
+
+======================================================================
+ERROR: test_service (unittest.loader._FailedTest.test_service)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_service
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/mnt/data/astra07/test_service.py", line 11, in <module>
+    from service import run_bounded, load_config, plan, cycle, emit
+ModuleNotFoundError: No module named 'service'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
