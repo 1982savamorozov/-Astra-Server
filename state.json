@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-07A",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "ANDROID_VAULT_API28_API36_RUNTIME_PASS_SCOPED",
+  "status": "BOUND_SSH_CANDIDATE_PREPARED_LOCAL_AUTHORIZATION_PASS_CI_PENDING",
   "release": "HOLD",
-  "next": "AS-003-04-07A: isolated end-to-end encrypted credential-to-SSH integration design and candidate, reusing exact accepted vault/transport sources, disposable SSH identities and loopback fixture; verify no plaintext persistent key and correct profile/pin binding, process restart, local deletion and separately scoped server revocation receipt. Do not import into product or provision POCO before independent provenance/review, lifecycle and applicable device gates. Preserve accepted evidence.",
+  "next": "AS-003-04-07B: inspect exact bound SSH integration CI build and three phase receipts per API, process stop, exact public enrollment/revocation, local/remote separation, server receipt and cleanup. Fix only actual defects. Prior accepted evidence preserved. Product import/deployment and physical device gates remain blocked by independent review/provenance and lifecycle acceptance.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-07A: isolated end-to-end encrypted credential-to-SSH integration design and candidate, reusing exact accepted vault/transport sources, disposable SSH identities and loopback fixture; verify no plaintext persistent key and correct profile/pin binding, process restart, local deletion and separately scoped server revocation receipt. Do not import into product or provision POCO before independent provenance/review, lifecycle and applicable device gates. Preserve accepted evidence.",
+    "next": "AS-003-04-07B: inspect exact bound SSH integration CI build and three phase receipts per API, process stop, exact public enrollment/revocation, local/remote separation, server receipt and cleanup. Fix only actual defects. Prior accepted evidence preserved. Product import/deployment and physical device gates remain blocked by independent review/provenance and lifecycle acceptance.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-07A: isolated end-to-end encrypted credential-to-SSH integration design and candidate, reusing exact accepted vault/transport sources, disposable SSH identities and loopback fixture; verify no plaintext persistent key and correct profile/pin binding, process restart, local deletion and separately scoped server revocation receipt. Do not import into product or provision POCO before independent provenance/review, lifecycle and applicable device gates. Preserve accepted evidence.",
+    "next": "AS-003-04-07B: inspect exact bound SSH integration CI build and three phase receipts per API, process stop, exact public enrollment/revocation, local/remote separation, server receipt and cleanup. Fix only actual defects. Prior accepted evidence preserved. Product import/deployment and physical device gates remain blocked by independent review/provenance and lifecycle acceptance.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -395,6 +395,38 @@
           "app_removed": "PASS"
         }
       }
+    },
+    "android_bound_ssh_lab": {
+      "status": "BOUND_SSH_CANDIDATE_PREPARED_LOCAL_AUTHORIZATION_PASS_CI_PENDING",
+      "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
+      "source_blobs": {
+        "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
+        "vault_store": "0b54e5098fe4f3603c4132a88c79a7f77bfe20bc",
+        "decoder": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
+        "peer": "1f8ec09f68bcc21b717d174d6b3bdb70b00b66b2",
+        "limits": "e6c442f54a6f4ee677155331e69499d0a6b91e4f"
+      },
+      "local_authorization": {
+        "methods": 4,
+        "red": "MISSING_MODULE_EXIT1",
+        "green": "PASS",
+        "source_blob": "4ef7cdc58056942b497bc93495342ce37b3a3685",
+        "test_blob": "5b291d5f87d948faf48733261c65a300e019a17a"
+      },
+      "key_generation": "APP_MEMORY_ONLY_CANDIDATE",
+      "api_targets": [
+        28,
+        36
+      ],
+      "expected_checks": {
+        "enroll": 4,
+        "connect": 3,
+        "revoked": 5
+      },
+      "ci": "NOT_RUN_AT_COMMIT",
+      "device": "NOT_RUN",
+      "review": "HOLD",
+      "next": "AS-003-04-07B: inspect exact bound SSH integration CI build and three phase receipts per API, process stop, exact public enrollment/revocation, local/remote separation, server receipt and cleanup. Fix only actual defects. Prior accepted evidence preserved. Product import/deployment and physical device gates remain blocked by independent review/provenance and lifecycle acceptance."
     }
   }
 }

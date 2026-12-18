@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Astra Bound SSH Lab" />
+    <instrumentation android:name="com.atomgroup.astraserver.vaultlab.BoundSshProbe"
+        android:targetPackage="com.atomgroup.astraserver.boundsshlab" android:label="Isolated bound SSH probe" />
+</manifest>

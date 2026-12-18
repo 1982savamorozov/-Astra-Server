@@ -284,5 +284,7 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Remote enrollment/revocation, device-lock behavior, fault recovery and independent review before product integration
 
 ### AS-003-04-07A — isolated encrypted credential to SSH integration
-- [ ] Integrate accepted vault/transport in disposable test package with exact source guards; verify encrypted-only credential persistence and bound SSH identity
+- [x] Prepare disposable bound SSH candidate, in-memory key generation and exact source guards; encrypted-only persistence runtime verification pending
 - [ ] Actual runtime receipts, local deletion and separate server revocation tests; independent review and device/product gates remain open
+- [x] Verify local exact authorization/revocation helper (four methods), RED/GREEN and seven source blob guards
+- [ ] Verify actual API28/36 three-phase integration, enrollment/revocation and cleanup receipts
