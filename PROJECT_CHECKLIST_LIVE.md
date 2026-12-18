@@ -109,6 +109,9 @@
 - [x] Operator explicitly provision disposable workspace, run device trial unprivileged and remove empty staging directory; no existing backup changes (operator-reported 8/8 PASS)
 
 ### AS-002-HOST-11
-- [ ] Inspect existing SSH effective configuration read-only; verify pin uniqueness and key authentication support without exporting identity material
+- [x] Inspect existing SSH effective configuration and SSH file modes read-only (operator receipt)
+- [ ] Verify unique ED25519 host pin and effective client options without exporting identity material
 - [ ] Design and verify isolated restricted unattended credential and negative authentication tests before any live authorization change
 - [ ] Real isolated runit lifecycle, recovery dispatch gates and independent review
+
+- [ ] Obtain explicit owner authorization before any addition to live authorized_keys; existing administrative access unchanged; scope and rollback documented.

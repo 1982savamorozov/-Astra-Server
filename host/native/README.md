@@ -53,3 +53,6 @@ Operator reported both capability probes PASS (5/5 each) and manual pinned SSH. 
 
 ## AS-002-HOST-10-FIX01 device receipt
 Operator reported six source digests and eight PASS markers for the disposable guest trial, including unchanged parent permissions and empty staging removal. See updated [evidence](../../docs/host/AS-002-HOST-10-evidence.md). This does not activate the backup service or establish unattended SSH. Next HOST-11 read-only effective SSH configuration preflight, restricted credential design and isolated lifecycle tests.
+
+## AS-002-HOST-11
+Effective server configuration and SSH modes recorded from operator output. Dedicated unattended monitoring identity is proposed only. Never reuse the administrative or clock-adjustment key for unattended observation. Verify exact pin and server-side per-key restrictions, then real positive/negative sessions. No live authorization changes without explicit approval. See [SSH evidence and plan](../../docs/host/AS-002-HOST-11-evidence.md).
