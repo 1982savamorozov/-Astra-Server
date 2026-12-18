@@ -68,3 +68,6 @@ Temporary restricted SSH trial passed all eleven checks on operator device, incl
 
 ## AS-002-HOST-12 receipt / HOST-13
 Operator reported persistent restricted identity installed and actual recovery adapter authenticated. `runit_trial.py` creates a disposable native observation-only service in a fresh source workspace, outside active runit directory. It uses existing restricted identity and verifies candidate discovery against the supplied current address. `--interface` permits explicit interface when automatic enumeration is unavailable. Actual runit trial is device-only; local helper tests 4/4. Do not remove the workspace if supervisor exit is unconfirmed. No boot or recovery activation. See [HOST-13 evidence](../../docs/host/AS-002-HOST-13-evidence.md).
+
+## AS-002-HOST-13 device receipt
+Operator reported enumeration EACCES (errno 13), then all seven isolated native runit lifecycle checks PASS with an explicit interface. Use explicitly configured interface on platforms that deny enumeration; no permission escalation. The test did not activate production services or recovery, and did not verify boot or sustained uptime. HOST-14 must establish a safe launch contract; transport unreachability is not proof that the VM has stopped. See [receipt](../../docs/host/AS-002-HOST-13-evidence.md).

@@ -126,11 +126,16 @@
 ### AS-002-HOST-12
 - [x] Prepare explicit persistent restricted observation-key install/check/revoke and actual recovery adapter call; local fixture RED/GREEN 5/5
 - [x] Operator provision persistent key in existing approved scope; actual recovery observation AUTHENTICATED (operator receipt); retain local rollback record
-- [ ] Isolated runit lifecycle and review; no recovery dispatch or live supervisor replacement yet
+- [x] Isolated native runit lifecycle (HOST-13 operator PASS); independent review and recovery/live migration remain pending
 
 ### AS-002-HOST-13
 - [x] Prepare isolated native runit trial; local staging, shell syntax, discovery-boundary mock, log parsing and timeout tests 4/4 PASS
-- [ ] Real device runit disabled/start/stop/restart/logger/supervisor exit trial
+- [x] Real device runit disabled/start/stop/restart/logger/supervisor exit trial (operator 7/7 PASS)
 - [ ] Independent review, bounded recovery dispatch, separate guest deployment and boot lifecycle; live services unchanged
 
-- [ ] Resolve HOST-13 pre-discovery PermissionError using explicit previously configured interface; record actual enumeration errno and runit trial result.
+- [x] Resolve HOST-13 pre-discovery PermissionError with explicit configured interface (operator errno 13, RUNIT_TRIAL=PASS).
+
+### AS-002-HOST-14
+- [ ] Recover exact existing launch adapter contract and verify presence/absence evidence read-only; identify safe behavior when VM status is unknown
+- [ ] Design serialized bounded recovery dispatch integrating durable reservation; prove fixture execution and refusal paths without stopping guest
+- [ ] Independent review before real recovery action or live migration; keep existing services unchanged

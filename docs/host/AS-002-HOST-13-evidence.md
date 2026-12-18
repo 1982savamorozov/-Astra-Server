@@ -11,3 +11,19 @@ Device operator receipt pending. Independent review/release HOLD.
 
 ## First device attempt — early failure (2026-12-18)
 Operator receipt for 18434f6e7e856daf4ac3d8be5e2641bae846d20e: all six source checksum lines OK, RUNIT_ERROR=PermissionError, RUNIT_TRIAL=FAIL, TRIAL_PRESERVED reported. No device-specific workspace path published. No DISCOVERY_MATCH or supervisor start marker; if output complete, failure occurred before trial staging and runsv launch. The likely source is socket.if_nameindex() on Android; actual errno not captured. The already implemented --interface option bypasses enumeration and still verifies candidate address and pinned SSH. Use previously established local interface (not published), inspect whether the preserved workspace contains a trial directory before retry, and capture only enumeration status/errno and trial markers. No source changes or tests claimed this turn. No reboot, root, key change or live service activation. Release HOLD.
+
+## Successful device retry — 2026-12-18
+Operator reported using the same verified trial sources from revision 18434f6e7e856daf4ac3d8be5e2641bae846d20e, retry with explicitly configured interface. Sanitized output:
+```
+INTERFACE_ENUMERATION=FAIL
+ERRNO=13
+DISCOVERY_MATCH=PASS
+DISABLED_START=PASS
+FIRST_AUTHENTICATED=PASS
+STOP=PASS
+RESTART_AUTHENTICATED=PASS
+LOG_STATUS=PASS
+SUPERVISOR_EXIT=PASS
+RUNIT_TRIAL=PASS
+```
+Interface enumeration permission denial reproduced by operator; explicit interface discovery and seven isolated lifecycle checks reported successful. No source changes. Trial supervisor exited; workspace deletion not reported and is not claimed. No boot, long-duration, abrupt parent-death, live service replacement, guest backup daemon or actual recovery dispatch acceptance. No device-specific interface name, network identifier or workspace path published. Independent review/release HOLD.

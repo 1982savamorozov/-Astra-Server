@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST13_DEVICE_PRE_DISCOVERY_PERMISSION_ERROR",
-      "next": "diagnose local interface enumeration and retry same verified trial with explicit known interface; actual runit lifecycle pending",
+      "status": "HOST13_ISOLATED_NATIVE_RUNIT_OPERATOR_PASS_HOST14_LAUNCH_CONTRACT_GATE",
+      "next": "HOST-14 targeted read-only launch-adapter inspection, safe serialized recovery design and fixture execution before independent review; no live activation",
       "release": "HOLD"
     }
   }
