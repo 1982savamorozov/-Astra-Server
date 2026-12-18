@@ -41,3 +41,6 @@ Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m 
 
 ## AS-002-HOST-08
 `run_bounded` now keeps the session leader unreaped until process group cleanup, including on normal exit; Linux `waitid(...WNOWAIT)` required. `python3 -m unittest -v test_integration test_service`: 13/13 local PASS after behavioral RED. Real local CLI backup/restore and schedule restart check; not the physical guest backup disk. No claim for parent SIGKILL, detached descendants or Android compatibility. See [evidence and review findings](../../docs/host/AS-002-HOST-08-evidence.md).
+
+## AS-002-HOST-09
+`device_probe.py native` reports Python, real waitid capability, boot ID readability and tool presence. `device_probe.py guest <mount> <expected-source>` reports guest capability plus configured mount-source and free-space checks. It does not expose the boot ID or mount source, write to the backup volume, authenticate SSH itself or activate services. See [evidence and operator procedure](../../docs/host/AS-002-HOST-09-evidence.md). Actual device results pending.

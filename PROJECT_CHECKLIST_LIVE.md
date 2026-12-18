@@ -89,3 +89,9 @@
 - [x] Real CLI backup/restore and persistent no-immediate-duplicate integration on local filesystem; affected regressions 13/13 GREEN
 - [ ] Real Android waitid capability, restricted SSH positive/negative sessions, physical mount and separate native/guest contexts
 - [ ] Parent SIGKILL/detached descendants and supervisor lifecycle, recovery dispatch and independent review
+
+### AS-002-HOST-09
+- [x] Prepare and locally exercise read-only platform/mount capability probe
+- [ ] Collect native Termux and guest Debian device results; manually authenticated pinned SSH
+- [ ] Dedicated restricted unattended credential, positive/negative candidate SSH tests
+- [ ] Separate native/guest provisioning, isolated backup disk write/restore and service lifecycle; independent review
