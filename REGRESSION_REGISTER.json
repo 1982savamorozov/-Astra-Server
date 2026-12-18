@@ -8,7 +8,7 @@
     "dynamic_network": "OPERATOR_REPORTED_PASS",
     "clock_sync": "OPERATOR_REPORTED_PASS",
     "config_archive_integrity": "OPERATOR_REPORTED_PASS",
-    "authenticated_health": "PENDING",
+    "authenticated_health": "SSH_CANDIDATE_MOCK_OUTCOMES_TESTED_REAL_SESSION_AND_GUEST_HEALTH_PENDING",
     "boot_without_manual_launch": "PENDING_CONFIRMATION",
     "restore": "PENDING_UPDATED_ARCHIVE",
     "long_running": "NOT_ACCEPTED_NATIVE_RESTART_CAUSE_UNKNOWN",
@@ -28,6 +28,7 @@
     "supervisor_renderer": "LOCAL_UNITTEST_7_PASS_RUNIT_NOT_RUN",
     "guest_source_inventory": "RECONSTRUCTED_SHA256_MATCH_5_OF_5",
     "guest_shell_syntax": "PASS_3_OF_3",
-    "guest_policy_restore": "LOCAL_UNITTEST_7_PASS_LIVE_NOT_RUN"
+    "guest_policy_restore": "LOCAL_UNITTEST_7_PASS_LIVE_NOT_RUN",
+    "durable_recovery": "SQLITE_LOCAL_10_PASS_DISPATCH_AND_ANDROID_PENDING"
   }
 }

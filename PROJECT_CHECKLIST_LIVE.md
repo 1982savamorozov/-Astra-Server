@@ -58,3 +58,10 @@
 - [x] Pure clock policy and isolated allowlisted regular-file restore; 7 local tests PASS
 - [ ] Authenticated observation, durable recovery, portable snapshot writer and scheduler
 - [ ] Metadata-preserving restore, actual device and independent review; one APK integration
+
+### AS-002-HOST-04
+- [x] Add pinned read-only SSH observation candidate and durable reservation wrapper
+- [x] Local 10 tests PASS: SQLite concurrency, persistence, boot change, state failures and mock SSH outcomes
+- [ ] Real OpenSSH effective configuration and positive/negative session tests with dedicated restricted key
+- [ ] Trusted boot identity and serialized observation/dispatch, actual recovery, flapping/power-loss tests
+- [ ] Portable backup writer/scheduler and disabled worker integration; independent review

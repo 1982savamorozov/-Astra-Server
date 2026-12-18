@@ -1,0 +1,15 @@
+test_auth_failure_and_address_change (test_recovery.BudgetTests.test_auth_failure_and_address_change) ... ok
+test_boot_change_requires_auth (test_recovery.BudgetTests.test_boot_change_requires_auth) ... ok
+test_concurrent_reservations (test_recovery.BudgetTests.test_concurrent_reservations) ... ok
+test_missing_corrupt_rollback (test_recovery.BudgetTests.test_missing_corrupt_rollback) ... ok
+test_no_reinitialize (test_recovery.BudgetTests.test_no_reinitialize) ... ok
+test_persistent_limit (test_recovery.BudgetTests.test_persistent_limit) ... ok
+test_invalid_args (test_recovery.SSHTests.test_invalid_args) ... ok
+test_observations (test_recovery.SSHTests.test_observations) ... ok
+test_pin_validation (test_recovery.SSHTests.test_pin_validation) ... ok
+test_strict_options (test_recovery.SSHTests.test_strict_options) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.149s
+
+OK

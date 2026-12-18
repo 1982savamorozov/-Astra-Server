@@ -33,3 +33,6 @@ Runit inventory 6/6 SHA-256 reconstruction PASS. Staging-only supervisor rendere
 
 ### AS-002-HOST-03
 Five guest helper/unit texts reconstructed, SHA-256 matched 5/5; Bash syntax PASS 3/3. Added pure clock decision and isolated regular-file restore candidate, 7 Linux unittest methods PASS. No live restore, clock mutation, install, scheduler integration or full APK integration. Next: reviewed authenticated read-only observation and durable recovery budget; portable backup writer/scheduler and metadata-preserving restore design; then integrate workers in disabled supervisor staging. Independent battery review and release HOLD.
+
+### AS-002-HOST-04
+Added pinned SSH observation candidate and SQLite-backed persistent reservation wrapper around existing WatchdogPolicy. Local Linux tests 10/10 PASS; actual SQLite files and eight concurrent threads, SSH boundary mocked (OpenSSH unavailable). Source and logs in docs/host/AS-002-HOST-04-evidence.md. After host boot identity change no recovery until authenticated observation. Missing/corrupt state fails closed; no automatic reinitialization. No recovery dispatch, real SSH, Android, power-loss, or application-health claim. Next: portable backup writer/scheduler and serialized worker integration; scoped credential provisioning, real SSH and recovery tests, independent battery review. Release HOLD.

@@ -26,3 +26,6 @@ Supervisor renderer in supervisor.py returns an inert staging plan for two Astra
 
 ## AS-002-HOST-03
 Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m unittest -v test_guest`. Restore only explicitly allowed regular files from administrator-controlled immutable local snapshots into a new private staging directory. No live destination, metadata replay, archive-defined links or arbitrary archive support. Proposed clock decisions do not change time; trusted SSH context, runtime timeout and privilege integration still required. See [evidence](../../docs/host/AS-002-HOST-03-evidence.md).
+
+## AS-002-HOST-04
+`recovery.py` adds a pinned ED25519 SSH observation candidate and SQLite reservation wrapper reusing `policy.py`. Run `python3 -m unittest -v test_recovery`. State must be explicitly provisioned in a private local directory; errors must stop recovery. Host reboot requires authenticated observation before further recovery. Only actual successful SSH command would be AUTHENTICATED; this does not establish guest workload health. No live SSH tested; provision a dedicated restricted credential separately without weakening existing keys. Caller must serialize observations and dispatch and never replay a reservation. See [evidence](../../docs/host/AS-002-HOST-04-evidence.md).
