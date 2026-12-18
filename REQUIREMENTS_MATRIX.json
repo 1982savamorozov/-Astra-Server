@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate.",
+    "next": "AS-003-04-07C: inspect isolated native pin validation workflow for AS-R04, then submit exact FIX01/FIX02/FIX03 diffs and CI receipts for targeted independent re-review. Do not integrate into main APK, provision POCO or enable recovery until independent review, dependency provenance, lifecycle and device gates close.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -418,7 +418,7 @@
       }
     },
     "android_bound_ssh_lab": {
-      "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_FIX02_CI_PENDING",
+      "status": "BOUND_SSH_RUNTIME_AND_AUTH_CLEANUP_PASS_SCOPED_AS_R04_CI_PENDING",
       "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
       "source_blobs": {
         "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
@@ -444,10 +444,10 @@
         "connect": 3,
         "revoked": 5
       },
-      "ci": "FIX02_AUTH_AND_CLEANUP_RECEIPTS_PENDING",
+      "ci": "PASS_50409030671",
       "device": "NOT_RUN",
-      "review": "REQUEST_CHANGES_FIXES_PREPARED",
-      "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate.",
+      "review": "REQUEST_CHANGES_TARGETED_REVIEW_PENDING",
+      "next": "AS-003-04-07C: inspect isolated native pin validation workflow for AS-R04, then submit exact FIX01/FIX02/FIX03 diffs and CI receipts for targeted independent re-review. Do not integrate into main APK, provision POCO or enable recovery until independent review, dependency provenance, lifecycle and device gates close.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -498,6 +498,50 @@
           "all_wrappers": "CORRECTED",
           "runtime": "NOT_RUN_AT_COMMIT"
         }
+      },
+      "ci_receipt": {
+        "id": 50409030671,
+        "job": 155530489045,
+        "source": "b8afb575f811ab53aa7e0fe6ca73210c6efad2de",
+        "conclusion": "success",
+        "architecture": "x86_64",
+        "api28": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5,
+          "instrumentation_codes": [
+            -1,
+            -1,
+            -1
+          ],
+          "auth_receipt": "PASS",
+          "exact_server_revoke": "PASS",
+          "local_remote_separation": "PASS",
+          "app_removed": "PASS",
+          "container_absent": "PASS"
+        },
+        "api36": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5,
+          "instrumentation_codes": [
+            -1,
+            -1,
+            -1
+          ],
+          "auth_receipt": "PASS",
+          "exact_server_revoke": "PASS",
+          "local_remote_separation": "PASS",
+          "app_removed": "PASS",
+          "container_absent": "PASS"
+        },
+        "cleanup_negative_cases": 3
+      },
+      "as_r04": {
+        "source": "e1cb34c6eea8f039e02e39b33468b9b40868b82c",
+        "test": "54cc4caf434b5a8e9f92b301b2be47af5b1ae322",
+        "local_tests": 4,
+        "full_module_ci": "PENDING"
       }
     },
     "independent_review_01": {
@@ -507,21 +551,21 @@
       "findings": {
         "AS_R01": {
           "priority": "P1",
-          "status": "FIX01_RUNTIME_PASS_REVIEW_PENDING"
+          "status": "FIXED_RUNTIME_PASS_REVIEW_PENDING"
         },
         "AS_R02": {
           "priority": "P2",
-          "status": "FIXED_LOCAL_RECEIPT_TEST_PASS_CI_PENDING",
+          "status": "FIXED_RUNTIME_AUTH_RECEIPT_PASS_REVIEW_PENDING",
           "local_methods": 5
         },
         "AS_R03": {
           "priority": "P2",
-          "status": "ALL_WRAPPERS_FIXED_LOCAL_STUB_TEST_PASS_CI_PENDING",
+          "status": "FIXED_RUNTIME_CLEANUP_RECEIPT_PASS_REVIEW_PENDING",
           "local_checks": 3
         },
         "AS_R04": {
           "priority": "P2",
-          "status": "FIXED_LOCAL_EXTRACTED_VALIDATOR_TEST_PASS_NOT_DEPLOYED",
+          "status": "FIXED_LOCAL_FULL_MODULE_CI_PENDING",
           "local_checks": 4
         }
       },

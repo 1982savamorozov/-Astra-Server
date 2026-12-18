@@ -300,5 +300,7 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] AS-R02: implement exact server auth receipt validator; five local fixture methods PASS; actual runtime pending
 - [x] AS-R03: all three wrappers use shared cleanup verifier; three local stubbed cases PASS; actual bound cleanup receipt pending
 - [x] AS-R04: candidate byte limit and four targeted validator tests PASS; deployment not authorized
-- [ ] Targeted independent review of fixes and dependency publisher authenticity/license inventory
-- [ ] Verify strengthened bound CI authentication and cleanup receipts on API28/36
+- [ ] Targeted independent review of AS-R01..R04 fixes and dependency publisher authenticity/license inventory
+- [x] Verify strengthened bound CI authentication and cleanup receipts on API28/36 (50409030671; 24 Android assertions + exact OpenSSH auth and cleanup receipts)
+- [x] Add isolated full-module native host-pin validation workflow for AS-R04 (no full Android suite rerun)
+- [ ] Verify native-pin-validation CI receipt
