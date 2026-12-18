@@ -473,7 +473,7 @@
       },
       "device": "NOT_RUN",
       "review": "REQUEST_CHANGES_TARGETED_REVIEW_PENDING",
-      "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD.",
+      "next": "AS-003-04-07E: obtain targeted re-review from the designated independent reviewer for AS-R01..AS-R04 at the current full branch SHA, using CI runs 50409030671 and 50410432422. Keep the original REQUEST_CHANGES verdict until explicit reviewer acceptance. After that, handle dependency provenance/license review and separately plan native-app integration plus physical POCO lifecycle acceptance. No broad regression rerun.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -567,7 +567,16 @@
         "source": "e1cb34c6eea8f039e02e39b33468b9b40868b82c",
         "test": "54cc4caf434b5a8e9f92b301b2be47af5b1ae322",
         "local_tests": 4,
-        "full_module_ci": "PENDING"
+        "full_module_ci": "PASS_50410432422_4_OF_4",
+        "ci_receipt": {
+          "id": 50410432422,
+          "job": 155535208778,
+          "source": "0baa261eccd670556e8d1a142ec5335fb458bffc",
+          "conclusion": "success",
+          "test": "host/native/test_pin_limit.py",
+          "module": "host/native/recovery.py",
+          "methods": 4
+        }
       },
       "findings": {
         "AS_R01": "FIXED_RUNTIME_PASS",
@@ -578,7 +587,15 @@
       "independent_review": "REQUEST_CHANGES_ORIGINAL_TARGETED_RE_REVIEW_PENDING",
       "product_integration": "BLOCKED",
       "physical_poco": "NOT_RUN",
-      "release": "HOLD"
+      "release": "HOLD",
+      "targeted_review": {
+        "status": "SCOPED_REMEDIATION_REVIEW_PASS_INDEPENDENT_ACCEPTANCE_PENDING",
+        "reviewed_base": "c0d16194d6e24dd71855d2f536503926a9c3a336",
+        "reviewed_head": "fcc09a87554aeae9ccc756d3517afbcafceda929",
+        "findings": "AS_R01_R04_NO_NEW_CODE_DEFECT",
+        "review_report": "docs/host/AS-003-04-07D-review.md",
+        "reviewer_limit": "SAME_CHATGPT_WORKSTREAM_NOT_EXTERNAL_INDEPENDENT_ACCEPTANCE"
+      }
     },
     "independent_review_01": {
       "reviewed_source": "c0d16194d6e24dd71855d2f536503926a9c3a336",

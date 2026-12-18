@@ -307,3 +307,7 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Confirm AS-R01..AS-R04 fixes have scoped runtime/full-module CI evidence
 - [ ] Obtain targeted independent reviewer PASS for exact remediation delta
 - [ ] Product APK integration and physical POCO/device lifecycle acceptance remain blocked
+- [x] Perform targeted technical re-review of AS-R01..AS-R04; no new code defect reproduced
+- [x] Correct stale AS-R04 CI status in state/requirements/regression registers
+- [ ] Obtain designated independent reviewer acceptance; original REQUEST_CHANGES remains active
+- [ ] Product APK integration, physical POCO acceptance, dependency provenance/license review remain open
