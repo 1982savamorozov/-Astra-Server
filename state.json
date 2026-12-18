@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-07B-FIX01",
+  "task": "AS-003-04-07B-REVIEW-FIX02",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "BOUND_SSH_BUILD_PASS_FIXTURE_NAME_RED_FIX01_PENDING",
+  "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_CHANGES_OPEN",
   "release": "HOLD",
-  "next": "AS-003-04-07B-FIX01: inspect exact new bound SSH CI runtime receipts for API28/36. Only accept actual phase results and exact server revoke/cleanup evidence; independent review remains HOLD.",
+  "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-07B-FIX01: inspect exact new bound SSH CI runtime receipts for API28/36. Only accept actual phase results and exact server revoke/cleanup evidence; independent review remains HOLD.",
+    "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-07B-FIX01: inspect exact new bound SSH CI runtime receipts for API28/36. Only accept actual phase results and exact server revoke/cleanup evidence; independent review remains HOLD.",
+    "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -397,7 +397,7 @@
       }
     },
     "android_bound_ssh_lab": {
-      "status": "BOUND_SSH_BUILD_PASS_FIXTURE_NAME_RED_FIX01_PENDING",
+      "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_CHANGES_OPEN",
       "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
       "source_blobs": {
         "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
@@ -423,10 +423,10 @@
         "connect": 3,
         "revoked": 5
       },
-      "ci": "FAIL_50406183250_DOCKER_NAME_RUNTIME_NOT_RUN",
+      "ci": "PASS_50407527383_REVIEW_RECEIPT_LIMITS",
       "device": "NOT_RUN",
-      "review": "HOLD",
-      "next": "AS-003-04-07B-FIX01: inspect exact new bound SSH CI runtime receipts for API28/36. Only accept actual phase results and exact server revoke/cleanup evidence; independent review remains HOLD.",
+      "review": "REQUEST_CHANGES",
+      "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -442,7 +442,52 @@
         "root_cause": "JS_REPLACEMENT_DOLLAR_COLLAPSE_REPRODUCED",
         "local_red": "INVALID_NAME_REJECTED",
         "local_green": "BASHPID_NUMERIC_NAME_PASS"
+      },
+      "fix01_run": {
+        "id": 50407527383,
+        "job": 155525411953,
+        "source": "19c6b92710080011180d4afcfe115acfb2c558f5",
+        "conclusion": "success",
+        "api28": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5
+        },
+        "api36": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5
+        },
+        "authentication_cause": "UNPROVEN",
+        "container_absence": "WEAK_LEGACY_RECEIPT"
       }
+    },
+    "independent_review_01": {
+      "reviewed_source": "c0d16194d6e24dd71855d2f536503926a9c3a336",
+      "verdict": "REQUEST_CHANGES",
+      "p0": 0,
+      "findings": {
+        "AS_R01": {
+          "priority": "P1",
+          "status": "FIX01_RUNTIME_PASS_REVIEW_PENDING"
+        },
+        "AS_R02": {
+          "priority": "P2",
+          "status": "OPEN_AUTH_CAUSE"
+        },
+        "AS_R03": {
+          "priority": "P2",
+          "status": "LEGACY_WRAPPERS_FIXED_LOCAL_STUB_TEST_PASS_BOUND_PENDING",
+          "local_checks": 3
+        },
+        "AS_R04": {
+          "priority": "P2",
+          "status": "FIXED_LOCAL_EXTRACTED_VALIDATOR_TEST_PASS_NOT_DEPLOYED",
+          "local_checks": 4
+        }
+      },
+      "reviewer_scope": "OWNER_SUPPLIED_INDEPENDENT_STATIC_REPORT",
+      "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment."
     }
   }
 }

@@ -108,8 +108,11 @@ def _validate_credentials(identity, pins, alias):
         info = Path(path).lstat()
         if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
             raise ValueError('PRIVATE_CREDENTIAL_FILE_REQUIRED')
-    with open(pins, encoding='ascii') as f:
-        fields = f.read(4097).split()
+    with open(pins, 'rb') as f:
+        data = f.read(4097)
+    if len(data) > 4096:
+        raise ValueError('HOST_PIN_FILE_TOO_LARGE')
+    fields = data.decode('ascii').split()
     if len(fields) != 3 or fields[:2] != [alias, 'ssh-ed25519'] or not re.fullmatch(r'[A-Za-z0-9+/]+={0,2}', fields[2]):
         raise ValueError('EXACT_HOST_PIN_REQUIRED')
     raw = base64.b64decode(fields[2], validate=True)

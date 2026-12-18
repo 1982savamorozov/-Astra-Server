@@ -76,5 +76,5 @@ actual="$(docker exec "$name" cat /home/astra/receipt)"
 echo "REAL_SSH_FORCED_COMMAND_PASS"
 echo "REAL_SSH_RECEIPT_PASS"
 docker rm -f "$name" >/dev/null
-! docker inspect "$name" >/dev/null 2>&1
+bash "$repo/host/lab-support/verify-container-removed.sh" "$name"
 echo "ANDROID_SSH_FIXTURE_REMOVED_PASS api=$api"
