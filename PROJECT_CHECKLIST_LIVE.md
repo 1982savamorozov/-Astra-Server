@@ -216,3 +216,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Kotlin strict v1 decoder; Python/Kotlin shared 28/28 fixtures, 2 byte checks and live local producer-to-decoder PASS
 - [ ] Verify affected native CI, JUnit wrapper, lint and APK; select exact reviewed SSH transport and implement bounded authenticated adapter
 - [ ] Independent review and authorized device acceptance; no deployment or existing SSH changes
+
+### AS-003-04-03A SSH lab
+- [x] Verify decoder CI run 50384992202 success (metadata; binary inspection pending)
+- [x] Pin JSch candidate and implement isolated loopback-only source; local I/O limit and socket deadline checks 15/15
+- [ ] Verify lab compilation and real SSH tests, artifact/dependency integrity and Android provider compatibility
+- [ ] Independent review; separate credential/pin and authorized device acceptance, no live changes

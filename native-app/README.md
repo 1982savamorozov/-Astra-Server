@@ -26,3 +26,6 @@ An isolated Python Linux status collector/validator exists in host/native/status
 
 ## AS-003-04-02 status decoder
 The app sources now contain a bounded flat v1 Linux status decoder; no UI or network integration yet. Shared fixtures are exercised by Python and Kotlin, see [evidence](../docs/host/AS-003-04-02-evidence.md). mwiede/jsch is a candidate only; transport selection and Android compatibility/security acceptance pending.
+
+## Isolated SSH lab
+JSch candidate is confined to [host/ssh-lab](../host/ssh-lab/README.md), not a dependency of the APK. No permission or UI changes. Decoder CI 50384992202 succeeded; new artifact bytes not independently inspected.

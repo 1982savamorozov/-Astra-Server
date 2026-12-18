@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-02",
+  "task": "AS-003-04-03A",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "KOTLIN_DECODER_LOCAL_CROSS_LANGUAGE_PASS",
+  "status": "SSH_LAB_CANDIDATE_LOCAL_LIMITS_15_PASS",
   "release": "HOLD",
-  "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
+  "next": "AS-003-04-03B: verify isolated lab compile/limits CI; review JSch artifact checksum and dependencies, run real loopback SSH success/wrong pin/wrong key/oversize/timeout tests with disposable fixture, then Android crypto compatibility and separate restricted key design. Do not deploy or install.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
+    "next": "AS-003-04-03B: verify isolated lab compile/limits CI; review JSch artifact checksum and dependencies, run real loopback SSH success/wrong pin/wrong key/oversize/timeout tests with disposable fixture, then Android crypto compatibility and separate restricted key design. Do not deploy or install.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
+    "next": "AS-003-04-03B: verify isolated lab compile/limits CI; review JSch artifact checksum and dependencies, run real loopback SSH success/wrong pin/wrong key/oversize/timeout tests with disposable fixture, then Android crypto compatibility and separate restricted key design. Do not deploy or install.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -130,10 +130,31 @@
         "native-app/app/src/test/resources/status-v1-fixtures.tsv": "bdfd753741bb2745f0f1be486fbe997eede26360"
       },
       "transport": "CANDIDATES_ONLY_NOT_IMPLEMENTED",
-      "gradle": "PENDING_AFFECTED_CI",
+      "gradle": "PASS_CI_50384992202",
       "device": "NOT_RUN",
       "independent_review": "HOLD",
-      "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open."
+      "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
+      "ci_receipt": {
+        "id": 50384992202,
+        "job": 155447569947,
+        "source": "4b7adade7d3983fe03083451dd18e175ab6994de",
+        "artifact_id": 17266511806,
+        "archive_sha256": "1f13379986c158a365ca2c5b622933a4c9690689c95739c8e9708795230b6bcf",
+        "inspection": "PENDING"
+      }
+    },
+    "ssh_lab": {
+      "status": "SSH_LAB_CANDIDATE_LOCAL_LIMITS_15_PASS",
+      "base": "4b7adade7d3983fe03083451dd18e175ab6994de",
+      "library": "com.github.mwiede:jsch:2.28.9",
+      "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
+      "local_limits": "15_OF_15_PASS",
+      "red": "OVERFLOW_GUARD_MUTATION_FAILED",
+      "real_ssh": "NOT_RUN",
+      "lab_ci": "PENDING",
+      "android": "NOT_INTEGRATED",
+      "dependency_integrity": "PENDING",
+      "next": "AS-003-04-03B: verify isolated lab compile/limits CI; review JSch artifact checksum and dependencies, run real loopback SSH success/wrong pin/wrong key/oversize/timeout tests with disposable fixture, then Android crypto compatibility and separate restricted key design. Do not deploy or install."
     }
   }
 }
