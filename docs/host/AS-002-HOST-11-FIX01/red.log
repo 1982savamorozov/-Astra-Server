@@ -1,0 +1,22 @@
+test_duplicate (test_ssh_trial.PinTests.test_duplicate) ... ok
+test_malformed (test_ssh_trial.PinTests.test_malformed) ... ok
+test_missing (test_ssh_trial.PinTests.test_missing) ... ok
+test_mixed_algorithms (test_ssh_trial.PinTests.test_mixed_algorithms) ... ERROR
+test_revoked (test_ssh_trial.PinTests.test_revoked) ... ok
+test_single (test_ssh_trial.PinTests.test_single) ... ok
+
+======================================================================
+ERROR: test_mixed_algorithms (test_ssh_trial.PinTests.test_mixed_algorithms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/astra11fix/test_ssh_trial.py", line 15, in test_mixed_algorithms
+    self.assertEqual(pin_from_lookup('# Host found\n' + self.other + self.ed, self.alias), self.ed)
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/astra11fix/ssh_trial.py", line 68, in pin_from_lookup
+    raise ValueError('UNIQUE_ED25519_PIN_REQUIRED')
+ValueError: UNIQUE_ED25519_PIN_REQUIRED
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (errors=1)

@@ -59,3 +59,6 @@ Effective server configuration and SSH modes recorded from operator output. Dedi
 
 ### HOST-11 temporary SSH trial
 Owner approved one restricted observation key. `ssh_trial.py` uses the existing pinned administrative identity to add a temporary expiring restricted key, tests real sessions, then removes only its own exact authorization line. Local fixture checks only; operator execution pending. Do not edit authorized_keys concurrently during the trial. No worker activation or global sshd changes.
+
+### HOST-11-FIX01
+Mixed ordinary known_hosts algorithms no longer cause false rejection when exactly one valid ED25519 record exists. Marked records and ambiguous ED25519 still fail closed. Local RED/GREEN 6/6 via python3 -m unittest -v test_ssh_trial. Device retry pending; existing host trust and temporary key restrictions unchanged.

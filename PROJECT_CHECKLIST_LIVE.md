@@ -119,4 +119,6 @@
 - [x] Prepare temporary expiring restricted credential trial; local pin parser, editor fixture and command gate checks pass
 - [ ] Operator real SSH positive/negative trial and exact entry removal; permanent credential provisioning and recovery integration pending
 
-- [ ] Diagnose early HOST-11 preflight failure before retrying authorization trial; preserve trusted host pin and existing keys.
+- [x] Diagnose early HOST-11 failure; fix mixed-algorithm lookup with behavioral RED/GREEN 6/6; preserve trusted host pin and existing keys.
+
+- [ ] HOST-11-FIX01 operator retry: verify actual pin/SSH restrictions and temporary entry removal.

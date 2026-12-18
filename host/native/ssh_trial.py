@@ -63,10 +63,15 @@ def key_blob(value):
 
 
 def pin_from_lookup(output, alias):
-    rows = [r.split() for r in output.splitlines() if r and not r.startswith('#')]
-    if len(rows) != 1 or len(rows[0]) != 3 or rows[0][1] != 'ssh-ed25519' or rows[0][0].startswith('@'):
+    rows = [r.split() for r in output.splitlines() if r.strip() and not r.lstrip().startswith('#')]
+    # Other ordinary host-key algorithms are not ambiguous ED25519 pins.
+    # Never discard marker records: in particular, a revocation must fail closed.
+    if any(len(row) != 3 or row[0].startswith('@') for row in rows):
+        raise ValueError('UNSUPPORTED_HOST_RECORD')
+    matches = [row for row in rows if row[1] == 'ssh-ed25519']
+    if len(matches) != 1:
         raise ValueError('UNIQUE_ED25519_PIN_REQUIRED')
-    return f'{alias} ssh-ed25519 {key_blob(rows[0][2])}\n'
+    return f'{alias} ssh-ed25519 {key_blob(matches[0][2])}\n'
 
 
 def line_for(public, expiry):
@@ -134,6 +139,7 @@ def main():
 
 if __name__ == '__main__':
     try: main()
-    except Exception:
+    except Exception as exc:
+        print('SSH_TRIAL_ERROR=' + type(exc).__name__)
         print('SSH_TRIAL=FAIL')
         raise SystemExit(1)

@@ -49,3 +49,13 @@ Operator execution and cleanup receipt pending. Release HOLD.
 
 ## First operator trial — early failure (2026-12-18)
 Pinned revision 24f10216bb65aebf74eff84c2086f891069052d8. Operator reported SHA-256 OK followed only by SSH_TRIAL=FAIL. No TRUSTED_PIN=PASS, TEMPORARY_KEY_ADDED or cleanup marker. Source review: target validation, known_hosts lookup and pin parsing all occur before the first PASS marker and before temporary keys or remote authorization changes. Exact exception unavailable; cause unknown. Next collect only sanitized lookup counts, status codes and validity flags. Never replace existing host trust with an unauthenticated keyscan. No new key provisioned or real positive/negative session acceptance claimed.
+
+## FIX01 — mixed-algorithm pin lookup
+2026-12-18. Base 516937c73997e83f03ec9e96d7ccffc14fd6eae5. Operator reported GUEST_IP_VALID=True, KNOWN_HOSTS_EXISTS=True, LOOKUP_EXIT=0, MATCHING_RECORDS=3, algorithms ssh-ed25519, ssh-rsa, ecdsa-sha2-nistp256, ED25519_COUNT=1. No host identities published.
+Local Python 3.13.5: exact old ssh_trial.py Git blob ac0648cf3d08563c51fc51a0d83eab19e5519c39 verified. RED actual 6 tests, one error in mixed algorithms. GREEN actual 6/6 after filtering ED25519; duplicate, missing, revoked, malformed and single record cases. Other algorithm key payloads in fixture are placeholders, not actual OpenSSH records; only ED25519 structure validated. Compile PASS. Marker records rejected conservatively. Generic exception class printed without raw details. No local ssh/ssh-keygen/sshd available; no actual device key provisioning or authentication claimed. Operator retry pending.
+SHA-256:
+- ssh_trial.py dc6974744723c85d930b8b0f2d8b7c2037acfb3bf780f76519044cff91329d1b
+- test_ssh_trial.py a1e17fc4023daaa48eb5e4c4b6e9687a6e221b4b68a006e8ca64d90f129009cc
+- red.log b191cee4cb4d9120a713f0ca7a6db2ca19b3eb210e60926d598ed1a15543deba
+- green.log a7a815e323fd8fa73ead2269e60cf1721e43f5164873d39d11fb47844537e873
+Primary logs in AS-002-HOST-11-FIX01. No trust relaxation, global SSH changes or release.
