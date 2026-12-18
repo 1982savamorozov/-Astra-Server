@@ -137,6 +137,7 @@
 
 ### AS-002-HOST-14
 - [x] Identify legacy launcher from operator-provided hash and relevant snippets; activity request is not VM lifecycle proof
-- [ ] Read-only device capability check for trusted AVF state; fail closed on UNKNOWN/denied/ambiguous state
+- [x] Read-only AVF capability probe executed: executable present, list exit 1 (operator receipt); guest state UNKNOWN
+- [ ] Classify suppressed AVF list error once without escalating privileges; close inaccessible route and retain observation-only if no trusted state
 - [ ] Design serialized bounded recovery dispatch integrating durable reservation; prove fixture execution and refusal paths without stopping guest
 - [ ] Independent review before real recovery action or live migration; keep existing services unchanged

@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST14_LEGACY_LAUNCH_IDENTIFIED_TRUSTED_VM_STATE_GATE",
-      "next": "read-only unprivileged AVF list capability probe; no recovery dispatch unless trusted guest-specific status and safe launch contract established",
+      "status": "HOST14_AVF_LIST_FAILED_VM_STATE_UNKNOWN_RECOVERY_HOLD",
+      "next": "single read-only classification of AVF list failure; retain observation-only if inaccessible; continue independent review and APK integration without repeated accepted trials",
       "release": "HOLD"
     }
   }

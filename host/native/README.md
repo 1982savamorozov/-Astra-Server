@@ -74,3 +74,6 @@ Operator reported enumeration EACCES (errno 13), then all seven isolated native 
 
 ## AS-002-HOST-14 launcher inspection
 Existing legacy watchdog requests Android Terminal activity startup on repeated failures; this is not a trusted VM status or idempotent launch contract. The new candidate remains observation-only. Restricted AVF status API accessibility and device behavior must be established before enabling recovery. See [HOST-14 evidence](../../docs/host/AS-002-HOST-14-evidence.md).
+
+### HOST-14 AVF capability receipt
+Operator reported AVF binary present but list exit 1. Trusted VM state remains UNKNOWN; exact reason not established because diagnostic output was suppressed. No automatic dispatch enabled. One error-category probe only; if restricted, retain observation-only and continue other independent work. Do not equate SSH failure or unsuccessful listing with VM absence.

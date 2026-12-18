@@ -15,3 +15,13 @@ External primary-source verification (2026-12-18):
 These sources describe AOSP, not a verification of the device vendor implementation. Next check only the existing unprivileged Termux capability to invoke the read-only vm list operation, without exporting listing or raw errors. A positive listing result alone does not establish exact guest identity or absence. Missing executable, timeout, denied access, parse failure, stale or ambiguous status means UNKNOWN. Never treat missing processes, missing SSH, or missing output as proof of absence. Do not grant privileges, use ADB, stop the guest, launch the activity, or alter existing services. If no trusted state source is available, retain observation-only mode and surface the limitation; do not activate automatic dispatch.
 
 No source changes or new execution tests in this task. Previously accepted backup/SSH/runit tests not repeated. Independent review, bounded dispatch, boot acceptance and release HOLD.
+
+## AVF capability device receipt — 2026-12-18
+Operator provided:
+```
+AVF_TOOL=PASS
+AVF_LIST=FAIL EXIT=1
+```
+The command tested executable access and ran a bounded read-only list request, discarding stdout/stderr. Exit 1 does not distinguish an authorization failure, unsupported command, service/binder failure or other error. No successful VM list, identity, running-state or absence evidence. Classify state UNKNOWN and prohibit new automatic dispatch. No claim that all AVF status mechanisms are impossible.
+Additional AOSP reference checked: https://android.googlesource.com/platform/packages/modules/Virtualization/+/main/android/virtualizationservice/aidl/android/system/virtualizationservice/IVirtualizationService.aidl — debugListVms documented as intended for shell debugging, not general app access. Not a verification of this device's exact error.
+One follow-up read-only list error classification is permitted; capture output locally and report only exit and category. If access denied, do not repeat or escalate. Preserve existing legacy service unchanged; its existing launch behavior is not certified safe. Observation-only candidate, previous backup/SSH/runit acceptance and APK work remain separable from blocked recovery. No actual recovery action, root, ADB, configuration change or release.
