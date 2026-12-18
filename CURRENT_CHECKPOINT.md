@@ -12,3 +12,6 @@ Prepared host/battery/tools/verify_compile.py. Run from a pinned checkout on dev
 
 ### AS-002-BAT-03
 BAT-02 operator-reported compile PASS, official JAR hash matched. Prepared host/battery/probe and tools/build_probe.sh. Next: execute pinned unsigned build using verified local JAR, review exact source and APK before signing/installing, then compare actual sensor readings. AS-001 and AS-002 release HOLD; host source export pending.
+
+### AS-002-BAT-03 build receipt
+Unsigned build operator-reported PASS for 0972c7bc286b35cd78b36628c02573a8e16ccb06. Next: read-only local artifact inspection, independent review AS-002-BAT-03-REVIEW-01, then test signing and device acceptance if gates pass. Release HOLD.

@@ -29,5 +29,6 @@
 
 ### AS-002-BAT-03
 - [x] Prepare temporary read-only probe and unsigned APK build
-- [ ] Execute build and inspect manifest, DEX and hash evidence
+- [x] Execute unsigned build (operator-reported PASS)
+- [ ] Inspect full manifest, DEX and hash evidence
 - [ ] Independent review; local test signing and device acceptance
