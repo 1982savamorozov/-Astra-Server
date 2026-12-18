@@ -15,3 +15,6 @@ BAT-02 operator-reported compile PASS, official JAR hash matched. Prepared host/
 
 ### AS-002-BAT-03 build receipt
 Unsigned build operator-reported PASS for 0972c7bc286b35cd78b36628c02573a8e16ccb06. Next: read-only local artifact inspection, independent review AS-002-BAT-03-REVIEW-01, then test signing and device acceptance if gates pass. Release HOLD.
+
+### AS-002-BAT-03 inspection receipt
+Unsigned APK hash and manifest operator-reported PASS; DEX verification and independent review pending, signing/installation HOLD. Continue separate host diagnostics: supervised service identities changed during the 24-hour trial; determine whether the supervisor or phone restarted and whether guest uptime was affected. Do not reset the existing acceptance marker or claim uninterrupted uptime. Release HOLD.

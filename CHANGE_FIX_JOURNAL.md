@@ -10,3 +10,5 @@
 2026-12-18 AS-002-BAT-02: operator reported verified SDK and Android compile PASS, 37 JVM assertions; evidence in docs/host/AS-002-BAT-02-evidence.md. AS-002-BAT-03: prepared foreground-only temporary diagnostic and unsigned local APK build script; build and independent review NOT RUN. No signing, installation, server changes or release.
 
 2026-12-18 AS-002-BAT-03: operator reported unsigned build PASS (37 assertions, manifest check, SHA-256); evidence and independent review request AS-002-BAT-03-REVIEW-01 in docs/host/AS-002-BAT-03-evidence.md. Artifact not independently retrieved; signing and runtime HOLD. No server changes.
+
+2026-12-18 AS-002-BAT-03: operator-reported artifact SHA-256, archive member listing and full manifest inspection PASS (no permissions). DEX correspondence and independent review remain pending. Separately, all three native supervised service process IDs changed between acceptance-start and a later sample, suggesting a common restart. Cause and impact on Debian uptime unknown. No uninterrupted 24-hour acceptance; collect read-only supervisor and guest evidence. No signing, installation or server changes.

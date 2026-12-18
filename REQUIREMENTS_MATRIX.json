@@ -13,6 +13,6 @@
     "charge_control": "NOT_CONFIRMED",
     "release": "HOLD",
     "sdk_verification": "OPERATOR_REPORTED_PASS",
-    "probe": "UNSIGNED_BUILD_OPERATOR_REPORTED_PASS"
+    "probe": "UNSIGNED_BUILD_MANIFEST_HASH_OPERATOR_REPORTED_PASS"
   }
 }

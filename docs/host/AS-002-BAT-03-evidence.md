@@ -14,3 +14,6 @@ Return PASS_STATIC_REVIEW_SCOPED, REQUEST_CHANGES or NOT_VERIFIABLE with exact s
 
 ## Remaining
 Artifact inspection, independent review, local test signing, real sensor comparison and integration. Public release HOLD.
+
+## Operator-reported artifact inspection, 2026-12-18
+The SHA-256 matched the unsigned build receipt. Archive listing: AndroidManifest.xml (2028 bytes), resources.arsc (40 bytes), classes.dex (8676 bytes). Manifest: expected test-only package and launcher Activity, min SDK 28, target/compile SDK 36, debuggable=false, allowBackup=false, no requested permissions, no service/provider/receiver declarations. zipalign available. All three native supervised services reported running. This is inspection evidence, not independent review or DEX-to-source correspondence; DEX content verification remains pending. Signing and installation HOLD.

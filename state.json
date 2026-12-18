@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "PROBE_UNSIGNED_BUILD_OPERATOR_REPORTED_PASS",
-      "next": "inspect unsigned artifact; independent review AS-002-BAT-03-REVIEW-01; then test signing and device acceptance",
+      "status": "PROBE_MANIFEST_HASH_PASS_REVIEW_HOLD",
+      "next": "DEX verification and independent review before test signing; in parallel read-only host restart diagnostics and source export",
       "release": "HOLD"
     }
   }
