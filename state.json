@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "BATTERY_READER_CANDIDATE",
-      "next": "verify SDK provenance; compile Android reader; allowlisted host source export",
+      "status": "SDK_COMPILE_CHECK_PREPARED",
+      "next": "execute pinned SDK compile check; capture output; then review device harness and export host source",
       "release": "HOLD"
     }
   }

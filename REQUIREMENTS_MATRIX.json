@@ -11,6 +11,7 @@
     "portable_source": "NOT_EXPORTED",
     "battery_monitor": "READER_CANDIDATE_PURE_JAVA_TESTED",
     "charge_control": "NOT_CONFIRMED",
-    "release": "HOLD"
+    "release": "HOLD",
+    "sdk_verification": "SCRIPT_PREPARED_NOT_RUN"
   }
 }

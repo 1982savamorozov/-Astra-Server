@@ -6,3 +6,6 @@ Owner-approved host toolkit scope. See docs/host/AS-002.md for operator-reported
 
 ### AS-002-BAT-01
 Candidate battery reader in host/battery. Pure Java tests PASS (37 assertions); Android adapter compilation, Flutter integration and device checks pending. Next: verify SDK provenance, compile adapter and export allowlisted host source. AS-001 release HOLD unchanged.
+
+### AS-002-BAT-02
+Prepared host/battery/tools/verify_compile.py. Run from a pinned checkout on device with Python 3 and JDK 17+; network is only for build-time SDK download. Collect SDK_ARCHIVE_VERIFIED, SDK_JAR_SHA256 and AS_002_BAT_02_COMPILE_PASS or exact failure. No runtime acceptance. Existing host and client release gates unchanged.

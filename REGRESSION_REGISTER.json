@@ -13,6 +13,7 @@
     "restore": "PENDING_UPDATED_ARCHIVE",
     "long_running": "NOT_ACCEPTED",
     "battery": "PURE_JAVA_37_PASS_ANDROID_NOT_RUN",
-    "battery_integration": "NOT_RUN"
+    "battery_integration": "NOT_RUN",
+    "android_compile": "PREPARED_NOT_RUN"
   }
 }

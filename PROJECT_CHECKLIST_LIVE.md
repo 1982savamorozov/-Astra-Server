@@ -21,3 +21,8 @@
 - [x] Prepare read-only Android adapter source
 - [ ] Verify SDK, compile and test adapter on device
 - [ ] Integrate into one APK; local history, alerts and explicit background lifecycle
+
+### AS-002-BAT-02
+- [x] Prepare isolated official SDK retrieval and compile verification script
+- [ ] Execute script and verify Android compilation evidence
+- [ ] Build and independently review device test harness; validate real sensor readings
