@@ -125,5 +125,10 @@
 
 ### AS-002-HOST-12
 - [x] Prepare explicit persistent restricted observation-key install/check/revoke and actual recovery adapter call; local fixture RED/GREEN 5/5
-- [ ] Operator provision persistent key in existing approved scope; verify actual recovery observation and retain exact local rollback record
+- [x] Operator provision persistent key in existing approved scope; actual recovery observation AUTHENTICATED (operator receipt); retain local rollback record
 - [ ] Isolated runit lifecycle and review; no recovery dispatch or live supervisor replacement yet
+
+### AS-002-HOST-13
+- [x] Prepare isolated native runit trial; local staging, shell syntax, discovery-boundary mock, log parsing and timeout tests 4/4 PASS
+- [ ] Real device runit disabled/start/stop/restart/logger/supervisor exit trial
+- [ ] Independent review, bounded recovery dispatch, separate guest deployment and boot lifecycle; live services unchanged

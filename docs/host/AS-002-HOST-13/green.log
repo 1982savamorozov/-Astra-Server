@@ -1,0 +1,9 @@
+test_deadline (test_runit_trial.TrialTests.test_deadline) ... ok
+test_isolated_stage (test_runit_trial.TrialTests.test_isolated_stage) ... ok
+test_log (test_runit_trial.TrialTests.test_log) ... ok
+test_select_unique (test_runit_trial.TrialTests.test_select_unique) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.210s
+
+OK

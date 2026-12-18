@@ -8,3 +8,12 @@ SHA-256:
 - red.log 49063dd3a5ba61e196c2aa95efc085145a35dc02b8c3741f5cc5acbd4d9cac24
 - green.log df71c5e4435e433e40dca7b1e457d7121e968aaa311c682e61aeb73a1190ff44
 Primary logs in AS-002-HOST-12. Actual device installation pending; release HOLD.
+
+## Device receipt — 2026-12-18
+Operator provided output from the install procedure for 41e2d3bd12c6573bb0c25c9c0537427c95384c6f:
+```
+RESTRICTED_KEY_ADDED=PASS
+OBSERVATION=AUTHENTICATED
+OBSERVATION_KEY_INSTALLED=PASS
+```
+Interactive administrative passphrase prompt reported. Persistent restricted identity and actual recovery.observe_ssh authentication reported successful. No explicit exit code or checksum output in this excerpt; preceding requested command specified exact source digests and set -e. No actual revoke, post-install negative tests for the persistent credential, service activation, guest workload health, or independent acceptance. Prior temporary credential restriction tests remain evidence for the reused gate. Local rollback material must be retained. Release HOLD.

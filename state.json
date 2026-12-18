@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST11_TEMPORARY_SSH_OPERATOR_PASS_HOST12_PERSISTENT_KEY_PREPARED",
-      "next": "operator install persistent restricted observation identity and actual recovery observation; isolated runit lifecycle and independent review",
+      "status": "HOST12_OPERATOR_PERSISTENT_SSH_PASS_HOST13_RUNIT_TRIAL_PREPARED",
+      "next": "execute isolated native runit watchdog trial on device, preserve workspace on failure; recovery and independent review pending",
       "release": "HOLD"
     }
   }
