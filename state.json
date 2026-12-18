@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-04A",
+  "task": "AS-003-04-04A-FIX01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "ANDROID_CRYPTO_PROBE_PREPARED_CI_PENDING",
+  "status": "ANDROID_PROBE_BUILD_PASS_EMULATOR_STARTUP_RED_DIAGNOSTICS_PENDING",
   "release": "HOLD",
-  "next": "AS-003-04-04B: inspect exact isolated Android CI compile/API28/API36 results; verify dependency authenticity/BC security and licensing; then real Android SSH and restricted credential lifecycle design. Do not integrate or deploy before applicable gates.",
+  "next": "AS-003-04-04A-FIX01: inspect exact diagnostic CI; if emulator fails, use captured startup error to correct root cause or move to approved alternative test environment. No blind retries. Android runtime acceptance remains OPEN.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-04B: inspect exact isolated Android CI compile/API28/API36 results; verify dependency authenticity/BC security and licensing; then real Android SSH and restricted credential lifecycle design. Do not integrate or deploy before applicable gates.",
+    "next": "AS-003-04-04A-FIX01: inspect exact diagnostic CI; if emulator fails, use captured startup error to correct root cause or move to approved alternative test environment. No blind retries. Android runtime acceptance remains OPEN.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-04B: inspect exact isolated Android CI compile/API28/API36 results; verify dependency authenticity/BC security and licensing; then real Android SSH and restricted credential lifecycle design. Do not integrate or deploy before applicable gates.",
+    "next": "AS-003-04-04A-FIX01: inspect exact diagnostic CI; if emulator fails, use captured startup error to correct root cause or move to approved alternative test environment. No blind retries. Android runtime acceptance remains OPEN.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -198,7 +198,7 @@
       }
     },
     "android_crypto_lab": {
-      "status": "ANDROID_CRYPTO_PROBE_PREPARED_CI_PENDING",
+      "status": "ANDROID_PROBE_BUILD_PASS_EMULATOR_STARTUP_RED_DIAGNOSTICS_PENDING",
       "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
       "jsch": "2.28.9",
       "bc": "1.87",
@@ -208,14 +208,23 @@
       "dependency_authenticity": "OPEN",
       "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
       "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
-      "android_ci": "NOT_RUN_AT_COMMIT",
+      "android_ci": "BUILD_PASS_API28_BOOT_TIMEOUT_API36_SKIPPED",
       "api_targets": [
         28,
         36
       ],
       "runtime_assertions": 7,
       "device": "NOT_RUN",
-      "next": "AS-003-04-04B: inspect exact isolated Android CI compile/API28/API36 results; verify dependency authenticity/BC security and licensing; then real Android SSH and restricted credential lifecycle design. Do not integrate or deploy before applicable gates."
+      "next": "AS-003-04-04A-FIX01: inspect exact diagnostic CI; if emulator fails, use captured startup error to correct root cause or move to approved alternative test environment. No blind retries. Android runtime acceptance remains OPEN.",
+      "failed_run": {
+        "id": 50393674915,
+        "job": 155477960397,
+        "source": "5f992db4ceb86713962a46b8239324fa907c289c",
+        "conclusion": "failure",
+        "failure": "adb wait-for-device timeout exit 124; emulator startup root cause unknown"
+      },
+      "bc_jar_sha256_measured": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+      "runtime": "NOT_RUN"
     }
   }
 }

@@ -15,26 +15,52 @@ test -c /dev/kvm
 # Disposable GitHub-hosted runner only.
 sudo chmod 0666 /dev/kvm
 name="astra-crypto-$api"
+log="$RUNNER_TEMP/emulator-$api.log"
+"$emu" -version
+"$emu" -accel-check
 echo no | "$avdmanager" create avd --force --name "$name" --package "$image"
-"$emu" -avd "$name" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel on > "$RUNNER_TEMP/emulator-$api.log" 2>&1 &
+timeout 20s "$adb" start-server
+"$emu" -avd "$name" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel on > "$log" 2>&1 &
 pid=$!
 cleanup() {
-    "$adb" -s emulator-5554 emu kill >/dev/null 2>&1 || true
+    rc=$?
+    trap - EXIT
+    if [[ "$rc" != 0 ]]; then
+        echo "EMULATOR_FAILURE api=$api exit=$rc"
+        timeout 10s "$adb" devices -l || true
+        tail -n 100 "$log" || true
+    fi
+    timeout 10s "$adb" -s emulator-5554 emu kill >/dev/null 2>&1 || true
     kill "$pid" 2>/dev/null || true
+    for attempt in $(seq 1 10); do
+        if ! kill -0 "$pid" 2>/dev/null; then break; fi
+        sleep 1
+    done
+    kill -KILL "$pid" 2>/dev/null || true
     wait "$pid" 2>/dev/null || true
+    exit "$rc"
 }
 trap cleanup EXIT
-timeout 240s "$adb" -s emulator-5554 wait-for-device
 ready=0
-for i in $(seq 1 120); do
-    if [[ "$("$adb" -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; then
+deadline=$((SECONDS + 240))
+while (( SECONDS < deadline )); do
+    if ! kill -0 "$pid" 2>/dev/null; then
+        echo "EMULATOR_EXITED_BEFORE_BOOT"
+        exit 1
+    fi
+    if [[ "$(timeout 5s "$adb" -s emulator-5554 get-state 2>/dev/null || true)" == device ]] &&
+       [[ "$(timeout 5s "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then
         ready=1
         break
     fi
     sleep 2
 done
-[[ "$ready" == 1 ]]
-[[ "$("$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
+if [[ "$ready" != 1 ]]; then
+    echo "EMULATOR_BOOT_DEADLINE"
+    exit 124
+fi
+echo "EMULATOR_BOOT_PASS api=$api"
+[[ "$(timeout 10s "$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
 timeout 60s "$adb" -s emulator-5554 install "$apk"
 timeout 60s "$adb" -s emulator-5554 shell am instrument -w \
     com.atomgroup.astraserver.cryptolab/.CryptoProbe | tee "$RUNNER_TEMP/crypto-$api.txt"

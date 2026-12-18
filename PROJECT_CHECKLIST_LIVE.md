@@ -248,3 +248,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Prepare separate no-network Android crypto probe, validate public RFC8032 reference vector locally
 - [ ] Verify actual CI build and Android API28/36 runtime assertions
 - [ ] Independent dependency/source review and restricted Android SSH integration; POCO/release HOLD
+
+### AS-003-04-04A-FIX01
+- [x] Confirm probe build/signature/permission checks and record Android API28 boot timeout
+- [x] Add bounded startup/process diagnostics and teardown to isolated emulator script
+- [ ] Verify runtime tests or diagnose emulator root cause from new evidence
