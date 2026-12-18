@@ -79,15 +79,20 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "AS003_NATIVE_SOURCE_PREPARED_LOCAL_METRICS_11_PASS",
-    "base": "ac26c34450218c04343883dd21d482085a666fe2",
+    "status": "BUILD_PREFLIGHT_PATCHED_CI_RESULT_PENDING",
+    "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
-    "android_build": "NOT_RUN",
+    "android_build": "NOT_VERIFIED",
     "device": "NOT_RUN",
     "independent_review": "HOLD",
-    "next": "native source/adapter review and actual Gradle build, then authenticated read-only bridge",
-    "release": "HOLD"
+    "next": "verify native-build run for exact candidate; inspect tests/lint/APK evidence; independent review and device acceptance",
+    "release": "HOLD",
+    "kotlin": "2.3.10",
+    "agp": "8.13.2",
+    "gradle": "8.13",
+    "gradle_distribution_checksum": "OFFICIAL_VALUE_MATCH",
+    "ci": "NOT_VERIFIED_AT_PUBLICATION"
   }
 }

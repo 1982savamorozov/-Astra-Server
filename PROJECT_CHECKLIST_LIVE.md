@@ -188,3 +188,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Authenticated read-only local server bridge; explicit host/guest/unknown states
 - [ ] Authorized services, logs, backup/restore; remote SSH/SFTP and supported server management
 - [ ] Existing autonomous boot/recovery, long-running, energy, stable signing and public release acceptance
+
+### AS-003-02 build preflight
+- [x] Confirm Gradle checksum and toolchain compatibility; align Kotlin and Compose plugins to 2.3.10
+- [x] Prepare narrowly scoped branch test CI and artifact signature/identity/permissions/SHA checks; no main merge
+- [ ] Verify actual run, Gradle tests/lint/build and artifact receipt on exact source SHA
+- [ ] Independent native source/adapter review, resolved dependency integrity, real device acceptance; release/recovery HOLD
