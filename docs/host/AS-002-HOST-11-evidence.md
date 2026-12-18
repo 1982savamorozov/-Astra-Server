@@ -46,3 +46,6 @@ Pin parser rejects duplicate rows; editor fixture verifies exact add/remove, mod
 SHA-256 ssh_trial.py: fd7d7abc0eb6153376411eeee5dc7553b8c3292b2cc110967c8bc638bfbf6a84
 Git blob: ac0648cf3d08563c51fc51a0d83eab19e5519c39
 Operator execution and cleanup receipt pending. Release HOLD.
+
+## First operator trial — early failure (2026-12-18)
+Pinned revision 24f10216bb65aebf74eff84c2086f891069052d8. Operator reported SHA-256 OK followed only by SSH_TRIAL=FAIL. No TRUSTED_PIN=PASS, TEMPORARY_KEY_ADDED or cleanup marker. Source review: target validation, known_hosts lookup and pin parsing all occur before the first PASS marker and before temporary keys or remote authorization changes. Exact exception unavailable; cause unknown. Next collect only sanitized lookup counts, status codes and validity flags. Never replace existing host trust with an unauthenticated keyscan. No new key provisioned or real positive/negative session acceptance claimed.

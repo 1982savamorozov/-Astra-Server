@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST11_OWNER_APPROVED_TEMPORARY_SSH_TRIAL_PREPARED",
-      "next": "operator execute pinned temporary SSH trial, verify restrictions and exact cleanup; permanent credential and isolated runit lifecycle pending",
+      "status": "HOST11_TRIAL_EARLY_PREFLIGHT_FAIL",
+      "next": "read-only address and existing trusted pin lookup diagnostics; fix confirmed cause before retrying restricted authorization",
       "release": "HOLD"
     }
   }
