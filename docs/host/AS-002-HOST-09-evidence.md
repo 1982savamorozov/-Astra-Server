@@ -34,3 +34,24 @@ SHA-256 device_probe.py: 3da240904c2d16ce58a3ce6480e0d1ce535334fed988eb5b7af6740
 Git blob: cf10336ab2e3e4ed2a5623e97a5c13993143ae16
 
 Operator: retrieve probe from exact published revision, verify SHA-256, run with native argument in Termux; stream same verified script as stdin to python3 - guest with locally configured mount path and expected source over strict pinned SSH. Record only PASS/FAIL and exit statuses. No actual device execution claimed. No device source values or credentials in repository. Real unattended candidate SSH and wrong-host-key tests, boot recovery, actual guest backup write/restore, independent review and release remain HOLD.
+
+## Operator receipt — 2026-12-18
+
+Operator-provided terminal output for published probe 305d22c0b83c6b3a4d8c60566097b05f1fd94b93; verified download reported OK. Sanitized receipt (no private paths, identity or boot values):
+```
+CONTEXT=native
+PYTHON_311=PASS
+WAITID_WNOWAIT=PASS
+BOOT_ID_READABLE=PASS
+SSH_PRESENT=PASS
+RUNSV_PRESENT=PASS
+NATIVE_EXIT=0
+CONTEXT=guest
+PYTHON_311=PASS
+WAITID_WNOWAIT=PASS
+BOOT_ID_READABLE=PASS
+MOUNT_MATCH=PASS
+SPACE_PREFLIGHT=PASS
+GUEST_EXIT=0
+```
+Manual pinned SSH with interactive key passphrase reported successful. This is operator evidence, not independent review or validation of unattended candidate authentication. Tool presence is not runit lifecycle acceptance. Mount source/capacity is not physical disk identity or write/restore acceptance. Device changes and release remain HOLD.

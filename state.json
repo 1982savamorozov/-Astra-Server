@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "DEVICE_PREFLIGHT_PREPARED_AWAITING_OPERATOR_EVIDENCE",
-      "next": "collect AS-002-HOST-09 native/guest probe results through existing pinned SSH; restricted unattended SSH and isolated guest backup provisioning",
+      "status": "DEVICE_PREFLIGHT_OPERATOR_PASS_BACKUP_TRIAL_PREPARED",
+      "next": "AS-002-HOST-10 execute disposable guest backup trial on configured mount, then restricted unattended SSH and isolated deployment; independent review",
       "release": "HOLD"
     }
   }

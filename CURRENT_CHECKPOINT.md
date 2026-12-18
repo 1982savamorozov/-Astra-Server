@@ -51,3 +51,6 @@ Cumulative developer review of native modules (not independent review). Fixed re
 
 ### AS-002-HOST-09 — device preflight prepared
 Read-only device_probe.py prepared and exercised locally: guest root-mount positive exit 0, wrong-source negative exit 1, native capability probe exit 1 because SSH and runsv absent. No actual device execution. Next collect sanitized Termux and Debian probe outputs over existing pinned SSH, without changing credentials or services; then separately provision restricted unattended SSH and isolated guest backup. Native watcher and guest backup remain separate contexts; no runit installation. Release HOLD.
+
+### AS-002-HOST-09 — operator receipt and AS-002-HOST-10 preparation
+Operator reported verified probe download, native 5/5 PASS, guest 5/5 PASS, both exit 0, manual pinned SSH with passphrase successful. Device preflight complete at operator-evidence level. New device_backup_trial.py exercised locally on root filesystem with exact base modules: six PASS markers, wrong-source negative exit 1. Next execute disposable guest trial on configured mount without elevated permissions or existing backup writes. Actual device write/restore, unattended restricted SSH, runit lifecycle, recovery and independent review remain HOLD.

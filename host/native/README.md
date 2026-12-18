@@ -44,3 +44,6 @@ Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m 
 
 ## AS-002-HOST-09
 `device_probe.py native` reports Python, real waitid capability, boot ID readability and tool presence. `device_probe.py guest <mount> <expected-source>` reports guest capability plus configured mount-source and free-space checks. It does not expose the boot ID or mount source, write to the backup volume, authenticate SSH itself or activate services. See [evidence and operator procedure](../../docs/host/AS-002-HOST-09-evidence.md). Actual device results pending.
+
+## AS-002-HOST-09 receipt / HOST-10 preparation
+Operator reported both capability probes PASS (5/5 each) and manual pinned SSH. Unattended auth remains pending. `device_backup_trial.py` is an explicitly invoked disposable local trial, using a fresh temporary directory on the configured mount and separate local state. No live backup directories or keys are read. Locally tested on root filesystem; actual guest trial pending. See [trial evidence](../../docs/host/AS-002-HOST-10-evidence.md).

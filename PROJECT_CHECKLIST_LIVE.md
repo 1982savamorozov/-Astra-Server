@@ -92,6 +92,11 @@
 
 ### AS-002-HOST-09
 - [x] Prepare and locally exercise read-only platform/mount capability probe
-- [ ] Collect native Termux and guest Debian device results; manually authenticated pinned SSH
+- [x] Collect native Termux and guest Debian device results; manually authenticated pinned SSH (operator-reported PASS)
 - [ ] Dedicated restricted unattended credential, positive/negative candidate SSH tests
 - [ ] Separate native/guest provisioning, isolated backup disk write/restore and service lifecycle; independent review
+
+### AS-002-HOST-10
+- [x] Prepare and locally execute disposable mounted-filesystem backup/restore trial; wrong-source negative
+- [ ] Operator execution inside Debian on configured backup mount, without modifying existing backups
+- [ ] Restricted unattended SSH and separate deployment contexts; independent review
