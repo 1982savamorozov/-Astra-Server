@@ -132,3 +132,5 @@
 - [x] Prepare isolated native runit trial; local staging, shell syntax, discovery-boundary mock, log parsing and timeout tests 4/4 PASS
 - [ ] Real device runit disabled/start/stop/restart/logger/supervisor exit trial
 - [ ] Independent review, bounded recovery dispatch, separate guest deployment and boot lifecycle; live services unchanged
+
+- [ ] Resolve HOST-13 pre-discovery PermissionError using explicit previously configured interface; record actual enumeration errno and runit trial result.

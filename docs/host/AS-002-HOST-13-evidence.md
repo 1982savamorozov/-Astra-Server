@@ -8,3 +8,6 @@ SHA-256:
 - test_runit_trial.py 6c86382fe71848a19e2fd6dab6a56d66dde0c59b40b8c3849fef60f0050bc9b1
 - green.log a1968a1df14d3f849cb4f14c8f93deaa09915ce5e66351c9af0dd7df8918c2c1
 Device operator receipt pending. Independent review/release HOLD.
+
+## First device attempt — early failure (2026-12-18)
+Operator receipt for 18434f6e7e856daf4ac3d8be5e2641bae846d20e: all six source checksum lines OK, RUNIT_ERROR=PermissionError, RUNIT_TRIAL=FAIL, TRIAL_PRESERVED reported. No device-specific workspace path published. No DISCOVERY_MATCH or supervisor start marker; if output complete, failure occurred before trial staging and runsv launch. The likely source is socket.if_nameindex() on Android; actual errno not captured. The already implemented --interface option bypasses enumeration and still verifies candidate address and pinned SSH. Use previously established local interface (not published), inspect whether the preserved workspace contains a trial directory before retry, and capture only enumeration status/errno and trial markers. No source changes or tests claimed this turn. No reboot, root, key change or live service activation. Release HOLD.
