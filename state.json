@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-06A",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "ANDROID_REAL_SSH_API28_API36_PASS_SCOPED",
+  "status": "VAULT_CANDIDATE_PREPARED_LOCAL_FORMAT_PASS_CI_PENDING",
   "release": "HOLD",
-  "next": "AS-003-04-06A: implement and test isolated Android Keystore-backed authenticated encrypted credential storage and profile binding, with fail-closed invalidation/decryption and deletion. Keep plaintext fixture keys out of persistent product storage. Preserve accepted Android SSH/crypto/JVM evidence. Independent provenance/review and physical POCO acceptance remain gates before product integration/deployment.",
+  "next": "AS-003-04-06B: verify exact vault CI build, JVM check, 4+14 actual Android assertions per API, process stop and cleanup receipts. Diagnose actual failures only; independent review, lifecycle/remote enrollment and physical device gates remain open before product integration.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-06A: implement and test isolated Android Keystore-backed authenticated encrypted credential storage and profile binding, with fail-closed invalidation/decryption and deletion. Keep plaintext fixture keys out of persistent product storage. Preserve accepted Android SSH/crypto/JVM evidence. Independent provenance/review and physical POCO acceptance remain gates before product integration/deployment.",
+    "next": "AS-003-04-06B: verify exact vault CI build, JVM check, 4+14 actual Android assertions per API, process stop and cleanup receipts. Diagnose actual failures only; independent review, lifecycle/remote enrollment and physical device gates remain open before product integration.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-06A: implement and test isolated Android Keystore-backed authenticated encrypted credential storage and profile binding, with fail-closed invalidation/decryption and deletion. Keep plaintext fixture keys out of persistent product storage. Preserve accepted Android SSH/crypto/JVM evidence. Independent provenance/review and physical POCO acceptance remain gates before product integration/deployment.",
+    "next": "AS-003-04-06B: verify exact vault CI build, JVM check, 4+14 actual Android assertions per API, process stop and cleanup receipts. Diagnose actual failures only; independent review, lifecycle/remote enrollment and physical device gates remain open before product integration.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -339,6 +339,31 @@
         "jsch_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
         "bc_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
       }
+    },
+    "android_vault_lab": {
+      "status": "VAULT_CANDIDATE_PREPARED_LOCAL_FORMAT_PASS_CI_PENDING",
+      "base": "6772cf6fed6d7c85df6b455d0dd9b1cec9760903",
+      "format": "AES_256_GCM_IV96_TAG128_AAD_PROFILE_V1",
+      "wrapping": "ANDROID_KEYSTORE_PER_PROFILE_NONEXPORTABLE_REQUIRED",
+      "local_format": {
+        "checks": 18,
+        "green": "PASS",
+        "red": "MISSING_IMPLEMENTATION_EXIT1_AND_AAD_REMOVED_EXPECTED_REJECTION_EXIT1",
+        "source_blob": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
+        "test_blob": "6615f3c2930e226e70c4bdf3d2fb80b1f142ce7e"
+      },
+      "api_targets": [
+        28,
+        36
+      ],
+      "expected_enroll_checks": 4,
+      "expected_reopen_checks": 14,
+      "ci": "NOT_RUN_AT_COMMIT",
+      "device": "NOT_RUN",
+      "remote_revocation": "NOT_IMPLEMENTED",
+      "hardware": "NOT_ATTESTED",
+      "review": "HOLD",
+      "next": "AS-003-04-06B: verify exact vault CI build, JVM check, 4+14 actual Android assertions per API, process stop and cleanup receipts. Diagnose actual failures only; independent review, lifecycle/remote enrollment and physical device gates remain open before product integration."
     }
   }
 }

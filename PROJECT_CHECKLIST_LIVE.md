@@ -277,5 +277,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Independent dependency/source review and authenticated encrypted credential storage implementation before product import
 
 ### AS-003-04-06A — isolated secure credential storage
-- [ ] Android Keystore-backed authenticated encryption, per-profile binding and fail-closed credential lifecycle
+- [x] Implement isolated Android Keystore-backed wrapping candidate, profile binding and fail-closed local lifecycle; local envelope tests PASS
 - [ ] Actual Android runtime tests, independent review and subsequent physical device acceptance
+- [x] Verify local Java format RED/GREEN and exact two tested source blobs
+- [ ] Verify actual API28/36 enrollment, force-stop/reopen, negative cases and local cleanup CI receipts
+- [ ] Remote enrollment/revocation, device-lock behavior, fault recovery and independent review before product integration
