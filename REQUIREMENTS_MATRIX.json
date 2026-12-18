@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-07B: inspect exact bound SSH integration CI build and three phase receipts per API, process stop, exact public enrollment/revocation, local/remote separation, server receipt and cleanup. Fix only actual defects. Prior accepted evidence preserved. Product import/deployment and physical device gates remain blocked by independent review/provenance and lifecycle acceptance.",
+    "next": "AS-003-04-07B-FIX01: inspect exact new bound SSH CI runtime receipts for API28/36. Only accept actual phase results and exact server revoke/cleanup evidence; independent review remains HOLD.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -418,7 +418,7 @@
       }
     },
     "android_bound_ssh_lab": {
-      "status": "BOUND_SSH_CANDIDATE_PREPARED_LOCAL_AUTHORIZATION_PASS_CI_PENDING",
+      "status": "BOUND_SSH_BUILD_PASS_FIXTURE_NAME_RED_FIX01_PENDING",
       "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
       "source_blobs": {
         "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
@@ -444,10 +444,26 @@
         "connect": 3,
         "revoked": 5
       },
-      "ci": "NOT_RUN_AT_COMMIT",
+      "ci": "FAIL_50406183250_DOCKER_NAME_RUNTIME_NOT_RUN",
       "device": "NOT_RUN",
       "review": "HOLD",
-      "next": "AS-003-04-07B: inspect exact bound SSH integration CI build and three phase receipts per API, process stop, exact public enrollment/revocation, local/remote separation, server receipt and cleanup. Fix only actual defects. Prior accepted evidence preserved. Product import/deployment and physical device gates remain blocked by independent review/provenance and lifecycle acceptance."
+      "next": "AS-003-04-07B-FIX01: inspect exact new bound SSH CI runtime receipts for API28/36. Only accept actual phase results and exact server revoke/cleanup evidence; independent review remains HOLD.",
+      "failed_run": {
+        "id": 50406183250,
+        "job": 155520897749,
+        "source": "c0d16194d6e24dd71855d2f536503926a9c3a336",
+        "conclusion": "failure",
+        "build": "PASS",
+        "failure": "Docker exit125 invalid container name astra-bound-ssh-lab-$",
+        "api28": "NOT_RUN",
+        "api36": "SKIPPED"
+      },
+      "fix01": {
+        "scope": "CONTAINER_NAME_ONLY",
+        "root_cause": "JS_REPLACEMENT_DOLLAR_COLLAPSE_REPRODUCED",
+        "local_red": "INVALID_NAME_REJECTED",
+        "local_green": "BASHPID_NUMERIC_NAME_PASS"
+      }
     }
   }
 }

@@ -9,8 +9,9 @@ image="$3"
 [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 umask 077
+name="astra-bound-ssh-lab-${BASHPID}"
+[[ "$name" =~ ^astra-bound-ssh-lab-[0-9]+$ ]] || { echo "INVALID_FIXTURE_NAME"; exit 1; }
 work="$(mktemp -d)"
-name="astra-bound-ssh-lab-$"
 cleanup() {
     docker rm -f "$name" >/dev/null 2>&1 || true
     rm -rf -- "$work"

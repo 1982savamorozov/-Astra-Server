@@ -288,3 +288,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Actual runtime receipts, local deletion and separate server revocation tests; independent review and device/product gates remain open
 - [x] Verify local exact authorization/revocation helper (four methods), RED/GREEN and seven source blob guards
 - [ ] Verify actual API28/36 three-phase integration, enrollment/revocation and cleanup receipts
+
+### AS-003-04-07B-FIX01
+- [x] Record first CI build PASS and Docker name failure before runtime (50406183250)
+- [x] Reproduce JS replacement and validate corrected Bash name; preflight before allocation
+- [ ] Verify actual bound SSH runtime on API28/36 and server cleanup
