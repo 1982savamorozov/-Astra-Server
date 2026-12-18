@@ -273,5 +273,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Isolated real Android SSH and restricted credential lifecycle candidate; product integration and device gates remain open
 - [x] Prepare isolated Android SSH candidate and developer dependency screening; document separate credential lifecycle design
 - [x] Verify new raw SSH receipt local parser fixtures and exact candidate blobs
-- [ ] Verify actual API28/36 real SSH CI and server/cleanup receipts
+- [x] Verify actual API28/36 real SSH CI and server/cleanup receipts (50402040077; 9/9 on each API)
 - [ ] Independent dependency/source review and authenticated encrypted credential storage implementation before product import
+
+### AS-003-04-06A — isolated secure credential storage
+- [ ] Android Keystore-backed authenticated encryption, per-profile binding and fail-closed credential lifecycle
+- [ ] Actual Android runtime tests, independent review and subsequent physical device acceptance

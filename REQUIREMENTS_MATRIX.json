@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-05B: inspect exact Android SSH CI build, nine cases per API and server receipts/cleanup; investigate actual failures only. Independent authenticity/review and secure credential implementation remain mandatory before product transport import.",
+    "next": "AS-003-04-06A: implement and test isolated Android Keystore-backed authenticated encrypted credential storage and profile binding, with fail-closed invalidation/decryption and deletion. Keep plaintext fixture keys out of persistent product storage. Preserve accepted Android SSH/crypto/JVM evidence. Independent provenance/review and physical POCO acceptance remain gates before product integration/deployment.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -307,7 +307,7 @@
       }
     },
     "android_ssh_lab": {
-      "status": "ANDROID_REAL_SSH_CANDIDATE_PREPARED_CI_PENDING",
+      "status": "ANDROID_REAL_SSH_API28_API36_PASS_SCOPED",
       "base": "8793d1192771c634156c7bdf5b6cca86efc3417e",
       "source_blobs": {
         "decoder": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
@@ -329,9 +329,37 @@
         36
       ],
       "expected_cases_per_api": 9,
-      "ci": "NOT_RUN_AT_COMMIT",
+      "ci": "PASS_50402040077",
       "device": "NOT_RUN",
-      "next": "AS-003-04-05B: inspect exact Android SSH CI build, nine cases per API and server receipts/cleanup; investigate actual failures only. Independent authenticity/review and secure credential implementation remain mandatory before product transport import."
+      "next": "AS-003-04-06A: implement and test isolated Android Keystore-backed authenticated encrypted credential storage and profile binding, with fail-closed invalidation/decryption and deletion. Keep plaintext fixture keys out of persistent product storage. Preserve accepted Android SSH/crypto/JVM evidence. Independent provenance/review and physical POCO acceptance remain gates before product integration/deployment.",
+      "runtime": "API28_9_OF_9_API36_9_OF_9",
+      "ci_receipt": {
+        "id": 50402040077,
+        "job": 155506738884,
+        "source": "078b5f6070ccd0b50e228e2c04122db28192c6ca",
+        "conclusion": "success",
+        "architecture": "x86_64",
+        "api28": {
+          "checks": 9,
+          "instrumentation_code": -1,
+          "receipt": "PASS",
+          "app_data_cleanup": "PASS",
+          "forced_command": "PASS",
+          "server_receipt": "PASS",
+          "container_cleanup": "PASS"
+        },
+        "api36": {
+          "checks": 9,
+          "instrumentation_code": -1,
+          "receipt": "PASS",
+          "app_data_cleanup": "PASS",
+          "forced_command": "PASS",
+          "server_receipt": "PASS",
+          "container_cleanup": "PASS"
+        },
+        "jsch_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+        "bc_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
+      }
     }
   }
 }
