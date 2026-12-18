@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-04B-RECEIPT-01",
+  "task": "AS-003-04-05A",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "OWNER_APPROVED_RECEIPT_CORRECTION_LOCAL_FIXTURES_PASS_CI_PENDING",
+  "status": "ANDROID_CRYPTO_API28_API36_RUNTIME_PASS_SCOPED",
   "release": "HOLD",
-  "next": "AS-003-04-04B-RECEIPT-01: inspect exact CI raw receipts for API28 and API36; only accept with explicit ANDROID_CRYPTO_RECEIPT_PASS for both and successful workflow. Then continue dependency provenance review and isolated Android SSH integration design; preserve accepted evidence, no production deployment.",
+  "next": "AS-003-04-05A: dependency authenticity/security/license review and isolated Android real-SSH integration candidate (separate lab package, disposable loopback fixture, no real credentials). Preserve proven primitive and JVM evidence. Design separate restricted status credential lifecycle and verify actual Android SSH sessions before product transport integration; no POCO or production deployment without applicable gates.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-04B-RECEIPT-01: inspect exact CI raw receipts for API28 and API36; only accept with explicit ANDROID_CRYPTO_RECEIPT_PASS for both and successful workflow. Then continue dependency provenance review and isolated Android SSH integration design; preserve accepted evidence, no production deployment.",
+    "next": "AS-003-04-05A: dependency authenticity/security/license review and isolated Android real-SSH integration candidate (separate lab package, disposable loopback fixture, no real credentials). Preserve proven primitive and JVM evidence. Design separate restricted status credential lifecycle and verify actual Android SSH sessions before product transport integration; no POCO or production deployment without applicable gates.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-04B-RECEIPT-01: inspect exact CI raw receipts for API28 and API36; only accept with explicit ANDROID_CRYPTO_RECEIPT_PASS for both and successful workflow. Then continue dependency provenance review and isolated Android SSH integration design; preserve accepted evidence, no production deployment.",
+    "next": "AS-003-04-05A: dependency authenticity/security/license review and isolated Android real-SSH integration candidate (separate lab package, disposable loopback fixture, no real credentials). Preserve proven primitive and JVM evidence. Design separate restricted status credential lifecycle and verify actual Android SSH sessions before product transport integration; no POCO or production deployment without applicable gates.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -198,24 +198,24 @@
       }
     },
     "android_crypto_lab": {
-      "status": "OWNER_APPROVED_RECEIPT_CORRECTION_LOCAL_FIXTURES_PASS_CI_PENDING",
+      "status": "ANDROID_CRYPTO_API28_API36_RUNTIME_PASS_SCOPED",
       "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
       "jsch": "2.28.9",
       "bc": "1.87",
       "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
       "tag_verification": "UNSIGNED",
       "commit_verification": "UNKNOWN_KEY",
-      "dependency_authenticity": "OPEN",
+      "dependency_authenticity": "OPEN_DIGEST_CONSISTENCY_ONLY",
       "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
       "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
-      "android_ci": "RAW_RECEIPT_CORRECTION_PENDING",
+      "android_ci": "PASS_50399655708",
       "api_targets": [
         28,
         36
       ],
       "runtime_assertions": 7,
       "device": "NOT_RUN",
-      "next": "AS-003-04-04B-RECEIPT-01: inspect exact CI raw receipts for API28 and API36; only accept with explicit ANDROID_CRYPTO_RECEIPT_PASS for both and successful workflow. Then continue dependency provenance review and isolated Android SSH integration design; preserve accepted evidence, no production deployment.",
+      "next": "AS-003-04-05A: dependency authenticity/security/license review and isolated Android real-SSH integration candidate (separate lab package, disposable loopback fixture, no real credentials). Preserve proven primitive and JVM evidence. Design separate restricted status credential lifecycle and verify actual Android SSH sessions before product transport integration; no POCO or production deployment without applicable gates.",
       "failed_run": {
         "id": 50393674915,
         "job": 155477960397,
@@ -224,7 +224,7 @@
         "failure": "adb wait-for-device timeout exit 124; emulator startup root cause unknown"
       },
       "bc_jar_sha256_measured": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
-      "runtime": "PRIOR_API28_OBSERVED_PASS_API36_NOT_RUN",
+      "runtime": "API28_7_OF_7_API36_7_OF_7_FULL_RECEIPTS_PASS",
       "fix01_run": {
         "id": 50395327004,
         "job": 155483696728,
@@ -262,6 +262,27 @@
         "local": "PASS",
         "source_blob": "483ce9916e358a5a263e5af134432353e03ef065",
         "test_blob": "9194d4d472059e904eadb2fce707cba9271f5ed4"
+      },
+      "receipt_run": {
+        "id": 50399655708,
+        "job": 155498531006,
+        "source": "b613dd8bbe96b5296a82b47074c34312fbb79826",
+        "conclusion": "success",
+        "api28": {
+          "boot": "PASS",
+          "checks": 7,
+          "instrumentation_code": -1,
+          "receipt": "PASS"
+        },
+        "api36": {
+          "boot": "PASS",
+          "checks": 7,
+          "instrumentation_code": -1,
+          "receipt": "PASS"
+        },
+        "architecture": "x86_64",
+        "jsch_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+        "bc_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
       }
     }
   }

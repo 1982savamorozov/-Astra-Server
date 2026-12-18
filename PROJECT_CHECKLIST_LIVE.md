@@ -246,7 +246,7 @@ No history rewrite or deletion is authorized; the current independent battery re
 ### AS-003-04-04A Android crypto lab
 - [x] Inspect pinned upstream source and tag provenance; record missing independent artifact authentication
 - [x] Prepare separate no-network Android crypto probe, validate public RFC8032 reference vector locally
-- [ ] Verify actual CI build and Android API28/36 runtime assertions
+- [x] Verify actual CI build and Android API28/36 runtime assertions (50399655708)
 - [ ] Independent dependency/source review and restricted Android SSH integration; POCO/release HOLD
 
 ### AS-003-04-04A-FIX01
@@ -265,5 +265,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 
 ### AS-003-04-04B-RECEIPT-01
 - [x] Confirm AOSP pretty/raw result behavior and locally test strict receipt validation (3 positive, 13 negative)
-- [ ] Verify actual raw instrumentation receipts API28 and API36 on exact CI
+- [x] Verify actual raw instrumentation receipts API28 and API36 on exact CI 50399655708
 - [ ] Independent dependency/source review and isolated Android SSH integration; POCO/release HOLD
+
+### AS-003-04-05A
+- [ ] Independent dependency/source provenance, security and license review
+- [ ] Isolated real Android SSH and restricted credential lifecycle candidate; product integration and device gates remain open
