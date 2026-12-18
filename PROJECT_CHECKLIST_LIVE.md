@@ -261,4 +261,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 ### AS-003-04-04A-FIX03
 - [x] Implement explicit shared AVD directory and preflight discovery receipt
 - [x] Inspect FIX03 exact log: AVD discovery/boot/install and API28 seven primitive assertions observed PASS; workflow receipt FAIL; API36 skipped
-- [ ] HOLD: owner-approved revised approach to instrumentation receipt and API36 acceptance; no fourth retry
+- [x] Owner approved revised approach to instrumentation receipt and remaining API36 acceptance
+
+### AS-003-04-04B-RECEIPT-01
+- [x] Confirm AOSP pretty/raw result behavior and locally test strict receipt validation (3 positive, 13 negative)
+- [ ] Verify actual raw instrumentation receipts API28 and API36 on exact CI
+- [ ] Independent dependency/source review and isolated Android SSH integration; POCO/release HOLD

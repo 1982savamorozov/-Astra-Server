@@ -75,8 +75,6 @@ fi
 echo "EMULATOR_BOOT_PASS api=$api"
 [[ "$(timeout 10s "$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r')" == "$api" ]]
 timeout 60s "$adb" -s emulator-5554 install "$apk"
-timeout 60s "$adb" -s emulator-5554 shell am instrument -w \
-    com.atomgroup.astraserver.cryptolab/.CryptoProbe | tee "$RUNNER_TEMP/crypto-$api.txt"
-grep -Fx "ASTRA_ANDROID_CRYPTO_PASS api=$api checks=7" "$RUNNER_TEMP/crypto-$api.txt"
-grep -Fx "INSTRUMENTATION_CODE: -1" "$RUNNER_TEMP/crypto-$api.txt"
-if grep -Eq 'ASTRA_ANDROID_CRYPTO_FAIL|INSTRUMENTATION_FAILED' "$RUNNER_TEMP/crypto-$api.txt"; then exit 1; fi
+timeout 60s "$adb" -s emulator-5554 shell am instrument -w -r \
+    com.atomgroup.astraserver.cryptolab/.CryptoProbe 2>&1 | tee "$RUNNER_TEMP/crypto-$api.txt"
+python3 "$(dirname "$0")/verify_receipt.py" "$api" "$RUNNER_TEMP/crypto-$api.txt"

@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "HOLD_APPROACH_REVIEW: three emulator lab fixes attempted; API28 seven assertions observed PASS but CI receipt incomplete; API36 not run. Obtain owner approval of targeted instrumentation receipt correction and remaining API36 testing before further execution.",
+    "next": "AS-003-04-04B-RECEIPT-01: inspect exact CI raw receipts for API28 and API36; only accept with explicit ANDROID_CRYPTO_RECEIPT_PASS for both and successful workflow. Then continue dependency provenance review and isolated Android SSH integration design; preserve accepted evidence, no production deployment.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -219,7 +219,7 @@
       }
     },
     "android_crypto_lab": {
-      "status": "HOLD_APPROACH_REVIEW_API28_ASSERTIONS_OBSERVED_CI_RECEIPT_RED",
+      "status": "OWNER_APPROVED_RECEIPT_CORRECTION_LOCAL_FIXTURES_PASS_CI_PENDING",
       "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
       "jsch": "2.28.9",
       "bc": "1.87",
@@ -229,14 +229,14 @@
       "dependency_authenticity": "OPEN",
       "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
       "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
-      "android_ci": "FAIL_50398543528_RECEIPT",
+      "android_ci": "RAW_RECEIPT_CORRECTION_PENDING",
       "api_targets": [
         28,
         36
       ],
       "runtime_assertions": 7,
       "device": "NOT_RUN",
-      "next": "HOLD_APPROACH_REVIEW: three emulator lab fixes attempted; API28 seven assertions observed PASS but CI receipt incomplete; API36 not run. Obtain owner approval of targeted instrumentation receipt correction and remaining API36 testing before further execution.",
+      "next": "AS-003-04-04B-RECEIPT-01: inspect exact CI raw receipts for API28 and API36; only accept with explicit ANDROID_CRYPTO_RECEIPT_PASS for both and successful workflow. Then continue dependency provenance review and isolated Android SSH integration design; preserve accepted evidence, no production deployment.",
       "failed_run": {
         "id": 50393674915,
         "job": 155477960397,
@@ -245,7 +245,7 @@
         "failure": "adb wait-for-device timeout exit 124; emulator startup root cause unknown"
       },
       "bc_jar_sha256_measured": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
-      "runtime": "API28_7_ASSERTIONS_OBSERVED_PASS_INCOMPLETE_RECEIPT_API36_NOT_RUN",
+      "runtime": "PRIOR_API28_OBSERVED_PASS_API36_NOT_RUN",
       "fix01_run": {
         "id": 50395327004,
         "job": 155483696728,
@@ -275,6 +275,14 @@
         "api28": "ASTRA_ANDROID_CRYPTO_PASS api=28 checks=7",
         "instrumentation_code": "NOT_OBSERVED",
         "api36": "SKIPPED"
+      },
+      "approach_review": "OWNER_APPROVED_2026_12_19",
+      "receipt_validator": {
+        "positive": 3,
+        "negative": 13,
+        "local": "PASS",
+        "source_blob": "483ce9916e358a5a263e5af134432353e03ef065",
+        "test_blob": "9194d4d472059e904eadb2fce707cba9271f5ed4"
       }
     }
   }

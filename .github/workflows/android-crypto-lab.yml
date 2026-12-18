@@ -24,6 +24,9 @@ jobs:
         with:
           distribution: zulu
           java-version: '17'
+      - name: Verify raw instrumentation receipt fixtures
+        working-directory: host/android-crypto-lab
+        run: python3 -m unittest -v test_verify_receipt
       - name: Build separate offline probe
         run: |
           set -euo pipefail
