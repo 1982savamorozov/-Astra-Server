@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "RECOVERY_RESERVATION_SSH_CANDIDATE_TESTED_PROBE_REVIEW_HOLD",
-      "next": "portable backup writer/scheduler and serialized worker integration; real SSH/recovery and boot identity validation; independent probe review",
+      "status": "BACKUP_CANDIDATE_LOCAL_TESTED_PROBE_REVIEW_HOLD",
+      "next": "review candidate gaps; inventory/mount preflight, persistent scheduling and serialized worker integration; real SSH/recovery; independent probe review",
       "release": "HOLD"
     }
   }

@@ -65,3 +65,9 @@
 - [ ] Real OpenSSH effective configuration and positive/negative session tests with dedicated restricted key
 - [ ] Trusted boot identity and serialized observation/dispatch, actual recovery, flapping/power-loss tests
 - [ ] Portable backup writer/scheduler and disabled worker integration; independent review
+
+### AS-002-HOST-05
+- [x] Allowlisted regular-file snapshot writer with isolated verification, lock and managed rotation
+- [x] 9 local tests PASS including archive restore, failure, corruption, concurrency and scheduler delay logic
+- [ ] Mount identity, storage capacity, bounded worker duration, persistent schedule and metadata/application data design
+- [ ] Integrate and independently review disabled workers; actual Android/Debian and power-loss tests

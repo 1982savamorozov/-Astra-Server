@@ -29,6 +29,8 @@
     "guest_source_inventory": "RECONSTRUCTED_SHA256_MATCH_5_OF_5",
     "guest_shell_syntax": "PASS_3_OF_3",
     "guest_policy_restore": "LOCAL_UNITTEST_7_PASS_LIVE_NOT_RUN",
-    "durable_recovery": "SQLITE_LOCAL_10_PASS_DISPATCH_AND_ANDROID_PENDING"
+    "durable_recovery": "SQLITE_LOCAL_10_PASS_DISPATCH_AND_ANDROID_PENDING",
+    "backup_writer": "LOCAL_9_PASS_FIXTURE_ARCHIVE_RESTORE_ROTATION_SCHEDULER_WAIT_MOCKED",
+    "backup_runtime": "NOT_RUN_MOUNT_METADATA_PERSISTENT_SCHEDULE_PENDING"
   }
 }
