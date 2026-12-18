@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-03B-FIX02: verify exact CI result and receipt; this is second fix following real SSH failures. If unsuccessful diagnose evidence, after three failed fixes stop for approach review. Dependency independent integrity and Android provider compatibility HOLD.",
+    "next": "AS-003-04-04: independently verify pinned JSch artifact provenance/dependency integrity and design isolated Android Ed25519/provider compatibility probe (API28 floor and actual POCO Android version); then review separate restricted status credential lifecycle, before any app transport integration or real-device authorization. Preserve accepted JVM evidence; no blind rebuild or production changes.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -165,17 +165,17 @@
       }
     },
     "ssh_lab": {
-      "status": "REAL_SSH_POSITIVE_PASS_NEGATIVE_CLASSIFICATION_FIX_PENDING",
+      "status": "REAL_SSH_JVM_LOOPBACK_PASS",
       "base": "4b7adade7d3983fe03083451dd18e175ab6994de",
       "library": "com.github.mwiede:jsch:2.28.9",
       "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
       "local_limits": "15_OF_15_PASS",
       "red": "OVERFLOW_GUARD_MUTATION_FAILED",
-      "real_ssh": "POSITIVE_SESSION_PASS_WRONG_PIN_ASSERTION_RED",
+      "real_ssh": "PASS_9_SESSIONS_FORCED_COMMAND_RECEIPT_CLEANUP",
       "lab_ci": "PASS_50386060485",
       "android": "NOT_INTEGRATED",
-      "dependency_integrity": "CI_DIGEST_MEASURED_INDEPENDENT_VERIFICATION_OPEN",
-      "next": "AS-003-04-03B-FIX02: verify exact CI result and receipt; this is second fix following real SSH failures. If unsuccessful diagnose evidence, after three failed fixes stop for approach review. Dependency independent integrity and Android provider compatibility HOLD.",
+      "dependency_integrity": "CONSISTENT_CI_SHA256_INDEPENDENT_PROVENANCE_OPEN",
+      "next": "AS-003-04-04: independently verify pinned JSch artifact provenance/dependency integrity and design isolated Android Ed25519/provider compatibility probe (API28 floor and actual POCO Android version); then review separate restricted status credential lifecycle, before any app transport integration or real-device authorization. Preserve accepted JVM evidence; no blind rebuild or production changes.",
       "lab_ci_receipt": {
         "id": 50386060485,
         "job": 155451333359,
@@ -200,7 +200,23 @@
         "collector": "SSH_FIXTURE_UNPRIVILEGED_COLLECTOR_PASS",
         "failure": "RealSshCheck.kt:28 wrong-pin assertion; actual category unknown"
       },
-      "jsch_jar_sha256_measured": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98"
+      "jsch_jar_sha256_measured": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+      "limits": "17_OF_17_PASS_CI",
+      "fix02_run": {
+        "id": 50392567413,
+        "job": 155474106694,
+        "source": "caec9633819a70a6ab37df8dcbe501cec054bcab",
+        "conclusion": "success",
+        "limit_checks": 17,
+        "session_checks": 9,
+        "forced_command": "PASS",
+        "server_receipt": "PASS",
+        "container_removal": "PASS",
+        "collector": "PASS",
+        "openssh": "1:9.6p1-3ubuntu13.20",
+        "fixture_image": "sha256:f917ef109185a4f5921ded49b4b89c1cd9c47227da634fb589e1de3b1a79f5a4",
+        "jsch_jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98"
+      }
     }
   }
 }
