@@ -32,5 +32,11 @@
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
     "pr_reviews": 0
+  },
+  "documentation_continuity": {
+    "status": "CANONICAL_GITHUB_HANDOFF_POLICY_RECORDED",
+    "next": "existing independent BAT-03/BAT-04 review remains next; documentation consolidation before stable release",
+    "release_documentation_review": "PENDING",
+    "history_rewrite": "NOT_AUTHORIZED"
   }
 }

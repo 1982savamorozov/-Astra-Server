@@ -55,5 +55,12 @@
     "workload_management": "PENDING_VERIFICATION",
     "autonomous_boot_recovery": "HOLD_AVF_UNKNOWN",
     "stability": "PENDING_ACCEPTANCE"
+  },
+  "documentation_continuity": {
+    "canonical_handoff": "GITHUB_OWNER_CONFIRMED",
+    "per_task_sync": "REQUIRED",
+    "public_safe_content": "REQUIRED",
+    "pre_release_documentation_review": "PENDING",
+    "history_rewrite": "NOT_AUTHORIZED"
   }
 }

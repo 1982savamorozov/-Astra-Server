@@ -167,3 +167,10 @@
 
 - [x] Reconcile handoff with GitHub: BAT-04 code unchanged across two subsequent documentation commits; no repeat of prior accepted tests
 - [ ] Obtain independent BAT-03/BAT-04 review on exact revisions; independent executor not available in current chat, PR #1 draft and no reviews at reconciliation
+
+### Handoff and release documentation maintenance
+- [x] Record canonical GitHub handoff and per-task synchronization policy
+- [ ] Before stable release: review public working documents, consolidate obsolete agent-only instructions without losing technical requirements, evidence, contributor guidance or license/source information; keep any private operational material outside the public repository
+- [ ] Verify a new maintainer can recover the exact current task and build/test/release instructions from GitHub without chat history
+
+No history rewrite or deletion is authorized; the current independent battery review, recovery and release gates are unchanged.

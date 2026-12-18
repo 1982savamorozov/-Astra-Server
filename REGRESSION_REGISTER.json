@@ -63,5 +63,10 @@
     "offline_independent_operation": "PENDING_END_TO_END",
     "full_workload_restore": "NOT_RUN",
     "long_running_acceptance": "PENDING_24_72_168_HOUR_EVIDENCE"
+  },
+  "documentation_continuity": {
+    "new_maintainer_handoff": "PENDING_VERIFICATION",
+    "public_release_documentation_review": "PENDING",
+    "no_sensitive_public_evidence": "REQUIRED"
   }
 }
