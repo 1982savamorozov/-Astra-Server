@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST11_FIX01_PIN_PARSER_RED_GREEN_DEVICE_RETRY_PENDING",
-      "next": "operator retry temporary restricted SSH trial on exact new revision; actual restrictions and cleanup evidence",
+      "status": "HOST11_TEMPORARY_SSH_OPERATOR_PASS_HOST12_PERSISTENT_KEY_PREPARED",
+      "next": "operator install persistent restricted observation identity and actual recovery observation; isolated runit lifecycle and independent review",
       "release": "HOLD"
     }
   }

@@ -1,0 +1,10 @@
+test_admin_transport (test_observation_key.KeyTests.test_admin_transport) ... ok
+test_altered_entry_not_reported_revoked (test_observation_key.KeyTests.test_altered_entry_not_reported_revoked) ... ok
+test_exact_add_remove (test_observation_key.KeyTests.test_exact_add_remove) ... ok
+test_record_no_overwrite (test_observation_key.KeyTests.test_record_no_overwrite) ... ok
+test_restrictions_required (test_observation_key.KeyTests.test_restrictions_required) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.324s
+
+OK

@@ -59,3 +59,21 @@ SHA-256:
 - red.log b191cee4cb4d9120a713f0ca7a6db2ca19b3eb210e60926d598ed1a15543deba
 - green.log a7a815e323fd8fa73ead2269e60cf1721e43f5164873d39d11fb47844537e873
 Primary logs in AS-002-HOST-11-FIX01. No trust relaxation, global SSH changes or release.
+
+## FIX01 — successful device receipt (2026-12-18)
+Operator-provided output for 67e1f919b3a0aff07f2320df5779645941839640, checksum OK:
+```
+TRUSTED_PIN=PASS
+TEMPORARY_KEY_ADDED=PASS
+UNATTENDED=PASS
+OTHER_COMMAND_DENIED=PASS
+SHELL_DENIED=PASS
+SFTP_DENIED=PASS
+WRONG_KEY_DENIED=PASS
+WRONG_PIN_DENIED=PASS
+PTY_DENIED=PASS
+FORWARDING_DENIED=PASS
+TEMPORARY_KEY_REMOVED=PASS
+SSH_TRIAL=PASS
+```
+Manual administrative key passphrase prompts occurred for add/remove. All eleven checks reported PASS plus summary; exact temporary authorization removal reported, no persistent key installed by trial. No raw identity data. Real operator evidence, not independent review; actual recovery.py integration and service lifecycle remain pending. No repeat of these restriction tests without relevant change or new acceptance need.

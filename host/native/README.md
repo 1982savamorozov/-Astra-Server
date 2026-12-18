@@ -62,3 +62,6 @@ Owner approved one restricted observation key. `ssh_trial.py` uses the existing 
 
 ### HOST-11-FIX01
 Mixed ordinary known_hosts algorithms no longer cause false rejection when exactly one valid ED25519 record exists. Marked records and ambiguous ED25519 still fail closed. Local RED/GREEN 6/6 via python3 -m unittest -v test_ssh_trial. Device retry pending; existing host trust and temporary key restrictions unchanged.
+
+## AS-002-HOST-11 receipt / HOST-12
+Temporary restricted SSH trial passed all eleven checks on operator device, including removal. `observation_key.py install|check|revoke <address> <user> <alias> <admin-key> <known-hosts>` explicitly provisions one separate persistent observation identity and validates the real recovery adapter when executed on device. State under private ~/.ssh/astra-observer is never overwritten; retain it for exact revocation. No root, service activation, global config changes or arbitrary commands. Do not edit authorized_keys concurrently. Local 5/5 fixture tests only; actual device installation pending. See [HOST-12 evidence](../../docs/host/AS-002-HOST-12-evidence.md).

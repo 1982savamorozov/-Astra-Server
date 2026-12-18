@@ -110,15 +110,20 @@
 
 ### AS-002-HOST-11
 - [x] Inspect existing SSH effective configuration and SSH file modes read-only (operator receipt)
-- [ ] Verify unique ED25519 host pin and effective client options without exporting identity material
-- [ ] Design and verify isolated restricted unattended credential and negative authentication tests before any live authorization change
+- [x] Verify unique ED25519 host pin and real strict client authentication (operator-reported PASS)
+- [x] Verify temporary restricted unattended credential and negative authentication tests; exact removal (operator-reported PASS)
 - [ ] Real isolated runit lifecycle, recovery dispatch gates and independent review
 
 - [x] Obtain explicit owner authorization before addition of a separate restricted observation key (2026-12-18); scope and rollback documented.
 
 - [x] Prepare temporary expiring restricted credential trial; local pin parser, editor fixture and command gate checks pass
-- [ ] Operator real SSH positive/negative trial and exact entry removal; permanent credential provisioning and recovery integration pending
+- [x] Operator real SSH positive/negative trial and exact entry removal (11/11 PASS); permanent credential provisioning and recovery integration pending
 
 - [x] Diagnose early HOST-11 failure; fix mixed-algorithm lookup with behavioral RED/GREEN 6/6; preserve trusted host pin and existing keys.
 
-- [ ] HOST-11-FIX01 operator retry: verify actual pin/SSH restrictions and temporary entry removal.
+- [x] HOST-11-FIX01 operator retry: actual pin/SSH restrictions and temporary entry removal reported PASS.
+
+### AS-002-HOST-12
+- [x] Prepare explicit persistent restricted observation-key install/check/revoke and actual recovery adapter call; local fixture RED/GREEN 5/5
+- [ ] Operator provision persistent key in existing approved scope; verify actual recovery observation and retain exact local rollback record
+- [ ] Isolated runit lifecycle and review; no recovery dispatch or live supervisor replacement yet
