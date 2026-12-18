@@ -1,0 +1,109 @@
+package com.atomgroup.astraserver
+
+import android.os.Bundle
+import android.os.BatteryManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+                Surface(modifier = Modifier.fillMaxSize()) { HostDashboard() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HostDashboard() {
+    val context = LocalContext.current.applicationContext
+    var request by remember { mutableIntStateOf(0) }
+    var loading by remember { mutableStateOf(true) }
+    var snapshot by remember { mutableStateOf<HostSnapshot?>(null) }
+    LaunchedEffect(request) {
+        snapshot = withContext(Dispatchers.IO) { AndroidHostReader.read(context) }
+        loading = false
+    }
+    val sample = snapshot
+    val battery = sample?.battery
+    val unknown = stringResource(R.string.unavailable)
+    Column(
+        Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.host_scope), style = MaterialTheme.typography.bodyMedium)
+        Button(enabled = !loading, onClick = {
+            loading = true
+            snapshot = null
+            request++
+        }) { Text(stringResource(if (loading) R.string.loading else R.string.refresh)) }
+
+        Section(stringResource(R.string.host)) {
+            Metric(stringResource(R.string.memory), capacityText(sample?.memory))
+            Metric(stringResource(R.string.storage), capacityText(sample?.storage))
+            Metric(stringResource(R.string.uptime), sample?.uptime?.let {
+                stringResource(R.string.uptime_value, it / 3600, it % 3600 / 60)
+            } ?: unknown)
+        }
+        Section(stringResource(R.string.battery)) {
+            Metric(stringResource(R.string.charge), battery?.levelPercent?.let { stringResource(R.string.percent, it) } ?: unknown)
+            Metric(stringResource(R.string.temperature), battery?.temperatureC?.let { stringResource(R.string.celsius, it) } ?: unknown)
+            Metric(stringResource(R.string.voltage), battery?.voltageMv?.let { stringResource(R.string.millivolts, it) } ?: unknown)
+            Metric(stringResource(R.string.current), battery?.currentUa?.let { stringResource(R.string.microamps, it) } ?: unknown)
+            Metric(stringResource(R.string.average_current), battery?.averageCurrentUa?.let { stringResource(R.string.microamps, it) } ?: unknown)
+            Metric(stringResource(R.string.charging_status), stringResource(when (battery?.status) {
+                BatteryManager.BATTERY_STATUS_CHARGING -> R.string.charging
+                BatteryManager.BATTERY_STATUS_DISCHARGING -> R.string.discharging
+                BatteryManager.BATTERY_STATUS_NOT_CHARGING -> R.string.not_charging
+                BatteryManager.BATTERY_STATUS_FULL -> R.string.full
+                else -> R.string.unavailable
+            }))
+            Text(stringResource(R.string.battery_note), style = MaterialTheme.typography.bodySmall)
+        }
+        Section(stringResource(R.string.local_server)) {
+            Metric("Termux", stringResource(R.string.not_connected))
+            Metric("Debian AVF", stringResource(R.string.not_connected))
+            Text(stringResource(R.string.server_note), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun capacityText(capacity: Capacity?): String =
+    if (capacity == null) stringResource(R.string.unavailable)
+    else stringResource(R.string.capacity_value, capacity.usedBytes / 1073741824.0, capacity.totalBytes / 1073741824.0)
+
+@Composable
+private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(title, style = MaterialTheme.typography.titleLarge)
+            content()
+        }
+    }
+}
+
+@Composable
+private fun Metric(label: String, value: String) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(label, style = MaterialTheme.typography.bodySmall)
+        Text(value, style = MaterialTheme.typography.bodyLarge)
+    }
+}

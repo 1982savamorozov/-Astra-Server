@@ -1,5 +1,7 @@
 # Astra Server
 
+**Current development target (AS-003): an independent native Android application, Kotlin/Jetpack Compose, in [native-app/](native-app/README.md).** The owner approved replacing the whole ServerBox overlay with selective reuse of useful open-source components. The existing overlay and its CI evidence below are historical reference, not the current release target. Host toolkit remains intact. No native APK built or released yet.
+
 **Your servers. Your control. Zero ads.**
 
 Independent open-source Android server management based on [ServerBox](https://github.com/lollipopkit/ServerBox) v1.0.2129. Intended to retain SSH, SFTP, monitoring, Docker, Podman, systemd and Tailscale, without sponsor buttons, other-app promotions or remote diagnostic uploads. No mandatory subscriptions are planned.

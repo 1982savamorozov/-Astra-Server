@@ -179,3 +179,12 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Reproduce inherited custom signature permission mismatch and patch declaration/request/sender/receiver; developer exact-source static RED 3/8, GREEN 8/8
 - [ ] Execute new post-overlay identity check and affected Android build after independent review; verify merged manifest, side-by-side installation and protected broadcast behavior
 - [ ] Review remaining identifiers/deep links; independent battery review and stable release HOLD
+
+### AS-003 native app (active; previous overlay UI tasks superseded, historical evidence retained)
+- [x] Record owner-approved independent native architecture and initial reuse candidates
+- [x] Create native Android source project; host read-only dashboard and existing battery adapter integration candidate; pure Kotlin metrics RED/GREEN 11/11
+- [ ] Independent native source/adapter review, dependency integrity, actual native Gradle compile/lint/test and test APK verification
+- [ ] Real-device host metrics, battery, RU/EN, lifecycle acceptance; no legacy APK rebuild required
+- [ ] Authenticated read-only local server bridge; explicit host/guest/unknown states
+- [ ] Authorized services, logs, backup/restore; remote SSH/SFTP and supported server management
+- [ ] Existing autonomous boot/recovery, long-running, energy, stable signing and public release acceptance

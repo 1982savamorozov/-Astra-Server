@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Astra Server</string>
+    <string name="host_scope">Локальные данные Android. Они не подтверждают состояние Linux-сервера.</string>
+    <string name="unavailable">Недоступно</string>
+    <string name="loading">Чтение…</string>
+    <string name="refresh">Обновить</string>
+    <string name="host">Android-хост</string>
+    <string name="memory">ОЗУ: занято / всего</string>
+    <string name="storage">Раздел данных: занято / всего</string>
+    <string name="uptime">Время работы Android</string>
+    <string name="uptime_value">%1$d ч %2$d мин</string>
+    <string name="capacity_value">%1$.1f / %2$.1f ГиБ</string>
+    <string name="battery">Батарея</string>
+    <string name="charge">Заряд</string>
+    <string name="temperature">Температура</string>
+    <string name="voltage">Напряжение</string>
+    <string name="current">Ток</string>
+    <string name="average_current">Средний ток</string>
+    <string name="charging_status">Состояние зарядки</string>
+    <string name="charging">Заряжается</string>
+    <string name="discharging">Разряжается</string>
+    <string name="not_charging">Не заряжается</string>
+    <string name="full">Заряжена</string>
+    <string name="percent">%1$.1f %%</string>
+    <string name="celsius">%1$.1f °C</string>
+    <string name="millivolts">%1$d мВ</string>
+    <string name="microamps">%1$d мкА</string>
+    <string name="battery_note">Только чтение. Знак тока не определяет состояние зарядки. Управления зарядом нет.</string>
+    <string name="local_server">Локальный Linux-сервер</string>
+    <string name="not_connected">Подключение ещё не реализовано</string>
+    <string name="server_note">Состояние гостевой системы неизвестно до реализации проверенного подключения.</string>
+</resources>

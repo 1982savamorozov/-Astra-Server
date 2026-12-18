@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Astra Server</string>
+    <string name="host_scope">Local Android readings. They do not prove Linux server health.</string>
+    <string name="unavailable">Unavailable</string>
+    <string name="loading">Reading…</string>
+    <string name="refresh">Refresh</string>
+    <string name="host">Android host</string>
+    <string name="memory">RAM used / total</string>
+    <string name="storage">App data volume used / total</string>
+    <string name="uptime">Android uptime</string>
+    <string name="uptime_value">%1$d h %2$d min</string>
+    <string name="capacity_value">%1$.1f / %2$.1f GiB</string>
+    <string name="battery">Battery</string>
+    <string name="charge">Charge</string>
+    <string name="temperature">Temperature</string>
+    <string name="voltage">Voltage</string>
+    <string name="current">Current</string>
+    <string name="average_current">Average current</string>
+    <string name="charging_status">Charging status</string>
+    <string name="charging">Charging</string>
+    <string name="discharging">Discharging</string>
+    <string name="not_charging">Not charging</string>
+    <string name="full">Full</string>
+    <string name="percent">%1$.1f %%</string>
+    <string name="celsius">%1$.1f °C</string>
+    <string name="millivolts">%1$d mV</string>
+    <string name="microamps">%1$d µA</string>
+    <string name="battery_note">Read-only snapshot. Current sign is not charging status. No charge control.</string>
+    <string name="local_server">Local Linux server</string>
+    <string name="not_connected">Connection not implemented</string>
+    <string name="server_note">Guest state is unknown until an authenticated connection is implemented.</string>
+</resources>
