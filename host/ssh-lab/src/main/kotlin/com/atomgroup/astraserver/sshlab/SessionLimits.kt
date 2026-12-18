@@ -45,6 +45,7 @@ internal class DeadlineSocket(private val budgetMs: Long) : AutoCloseable {
         Thread(r, "astra-ssh-lab-deadline").apply { isDaemon = true }
     }
     private val alarm = timer.schedule({ socket.close() }, budgetMs, TimeUnit.MILLISECONDS)
+    fun expired(): Boolean = System.nanoTime() - start >= TimeUnit.MILLISECONDS.toNanos(budgetMs)
     fun remainingMs(): Int {
         val remaining = TimeUnit.MILLISECONDS.toNanos(budgetMs) - (System.nanoTime() - start)
         if (remaining <= 0 || socket.isClosed) throw SocketTimeoutException("STATUS_DEADLINE")

@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-03B-FIX01: verify exact new SSH CI including unprivileged collector preflight and session outcomes. If still failing, use sanitized category to isolate cause, do not relax security or rerun blindly.",
+    "next": "AS-003-04-03B-FIX02: verify exact CI result and receipt; this is second fix following real SSH failures. If unsuccessful diagnose evidence, after three failed fixes stop for approach review. Dependency independent integrity and Android provider compatibility HOLD.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -165,17 +165,17 @@
       }
     },
     "ssh_lab": {
-      "status": "REAL_SSH_RED_FIXTURE_PERMISSION_FIX_PENDING_CI",
+      "status": "REAL_SSH_POSITIVE_PASS_NEGATIVE_CLASSIFICATION_FIX_PENDING",
       "base": "4b7adade7d3983fe03083451dd18e175ab6994de",
       "library": "com.github.mwiede:jsch:2.28.9",
       "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
       "local_limits": "15_OF_15_PASS",
       "red": "OVERFLOW_GUARD_MUTATION_FAILED",
-      "real_ssh": "RED_50386998272_FIRST_VALID_SESSION",
+      "real_ssh": "POSITIVE_SESSION_PASS_WRONG_PIN_ASSERTION_RED",
       "lab_ci": "PASS_50386060485",
       "android": "NOT_INTEGRATED",
-      "dependency_integrity": "MEASUREMENT_PENDING_INDEPENDENT_VERIFICATION_OPEN",
-      "next": "AS-003-04-03B-FIX01: verify exact new SSH CI including unprivileged collector preflight and session outcomes. If still failing, use sanitized category to isolate cause, do not relax security or rerun blindly.",
+      "dependency_integrity": "CI_DIGEST_MEASURED_INDEPENDENT_VERIFICATION_OPEN",
+      "next": "AS-003-04-03B-FIX02: verify exact CI result and receipt; this is second fix following real SSH failures. If unsuccessful diagnose evidence, after three failed fixes stop for approach review. Dependency independent integrity and Android provider compatibility HOLD.",
       "lab_ci_receipt": {
         "id": 50386060485,
         "job": 155451333359,
@@ -190,7 +190,17 @@
         "conclusion": "failure",
         "failure": "RealSshCheck.kt:23; first positive session; original failure category unavailable"
       },
-      "fixture_permission_regression": "LOCAL_RED_MODE_0600_EXIT_2_GREEN_MODE_0644_UNPRIVILEGED_EXEC"
+      "fixture_permission_regression": "LOCAL_RED_MODE_0600_EXIT_2_GREEN_MODE_0644_UNPRIVILEGED_EXEC",
+      "fix01_run": {
+        "id": 50387988733,
+        "job": 155458056317,
+        "source": "de9c4b6cf2673ae6fc5a9aa5825dde5fb239e7ec",
+        "conclusion": "failure",
+        "positive": "REAL_SSH_VALID_PASS",
+        "collector": "SSH_FIXTURE_UNPRIVILEGED_COLLECTOR_PASS",
+        "failure": "RealSshCheck.kt:28 wrong-pin assertion; actual category unknown"
+      },
+      "jsch_jar_sha256_measured": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98"
     }
   }
 }

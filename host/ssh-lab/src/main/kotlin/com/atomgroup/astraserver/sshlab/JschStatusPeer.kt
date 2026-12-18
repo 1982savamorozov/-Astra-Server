@@ -4,6 +4,7 @@ import com.atomgroup.astraserver.LinuxStatus
 import com.atomgroup.astraserver.LinuxStatusDecoder
 import com.jcraft.jsch.ChannelExec
 import com.jcraft.jsch.JSch
+import com.jcraft.jsch.JSchHostKeyException
 import com.jcraft.jsch.Session
 import com.jcraft.jsch.SocketFactory
 import java.io.ByteArrayInputStream
@@ -98,11 +99,13 @@ internal object JschStatusPeer {
             } catch (_: InterruptedException) {
                 Thread.currentThread().interrupt()
                 LabResult.Failure.CANCELLED
+            } catch (_: JSchHostKeyException) {
+                LabResult.Failure.PIN_MISMATCH
             } catch (_: SocketTimeoutException) {
                 LabResult.Failure.DEADLINE_OR_CLOSED
             } catch (_: Exception) {
                 if (stdout.overflow || stderr.overflow) LabResult.Failure.OUTPUT_REJECTED
-                else if (deadline.socket.isClosed) LabResult.Failure.DEADLINE_OR_CLOSED
+                else if (deadline.expired()) LabResult.Failure.DEADLINE_OR_CLOSED
                 else LabResult.Failure.SESSION_FAILED
             } finally {
                 // Close I/O first; do not allow cleanup exceptions to return raw peer/key information.

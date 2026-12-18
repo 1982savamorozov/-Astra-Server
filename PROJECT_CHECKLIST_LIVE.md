@@ -233,3 +233,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Record failed first real SSH CI and reproduce fixture read permission defect RED/GREEN
 - [x] Fix public collector file mode; add unprivileged fixture preflight and sanitized failure category
 - [ ] Verify actual SSH CI and all session/receipt/cleanup checks; no device/release acceptance
+
+### AS-003-04-03B-FIX02
+- [x] Verify FIX01 unprivileged collector and positive real SSH session; record wrong-pin test failure and measured JSch digest
+- [x] Correct typed host-key rejection classification and distinguish elapsed deadline from socket closure
+- [ ] Verify 17 limit checks and real SSH suite on exact new CI, including negative receipt; independent review and Android acceptance HOLD

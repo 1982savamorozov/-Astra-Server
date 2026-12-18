@@ -16,7 +16,10 @@ fun main() {
     }
     fun failure(name: String, expected: LabResult.Failure) {
         val result = read(name)
-        check(result == expected) { "Unexpected failure category: $name, expected $expected" }
+        check(result == expected) {
+            "Unexpected failure category: $name, expected $expected, got " +
+                if (result is LabResult.Failure) result.name else "UNEXPECTED_DATA"
+        }
         println("REAL_SSH_" + name.uppercase() + "_PASS")
     }
     val good = read("good")
@@ -25,10 +28,11 @@ fun main() {
     }
     println("REAL_SSH_VALID_PASS")
     val wrongPin = read("good", pin("wrong_host"))
-    check(wrongPin == LabResult.Failure.SESSION_FAILED || wrongPin == LabResult.Failure.PIN_MISMATCH)
+    check(wrongPin == LabResult.Failure.PIN_MISMATCH) {
+        "WRONG_PIN_FAILED category=" + if (wrongPin is LabResult.Failure) wrongPin.name else "UNEXPECTED_DATA"
+    }
     println("REAL_SSH_WRONG_PIN_PASS")
-    check(read("wrong_key") == LabResult.Failure.SESSION_FAILED)
-    println("REAL_SSH_WRONG_KEY_PASS")
+    failure("wrong_key", LabResult.Failure.SESSION_FAILED)
     check(read("good", scope = "termux") == LabResult.Failure.INVALID_STATUS)
     println("REAL_SSH_WRONG_SCOPE_PASS")
     failure("stdout", LabResult.Failure.OUTPUT_REJECTED)
