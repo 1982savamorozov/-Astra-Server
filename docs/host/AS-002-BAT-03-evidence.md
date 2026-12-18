@@ -17,3 +17,14 @@ Artifact inspection, independent review, local test signing, real sensor compari
 
 ## Operator-reported artifact inspection, 2026-12-18
 The SHA-256 matched the unsigned build receipt. Archive listing: AndroidManifest.xml (2028 bytes), resources.arsc (40 bytes), classes.dex (8676 bytes). Manifest: expected test-only package and launcher Activity, min SDK 28, target/compile SDK 36, debuggable=false, allowBackup=false, no requested permissions, no service/provider/receiver declarations. zipalign available. All three native supervised services reported running. This is inspection evidence, not independent review or DEX-to-source correspondence; DEX content verification remains pending. Signing and installation HOLD.
+
+## Repeat build, operator-reported evidence
+2026-12-18. Operator reports a clean checkout of the same source revision (0972c7bc286b35cd78b36628c02573a8e16ccb06), 37 JVM assertions and manifest checks passing, and byte equality of each of the three APK member payloads. Second unsigned APK SHA-256: 9429cbc5ef94ab4e97efc6abdfa1397585e85dc267879a990e486ada271d4a1f.
+
+| Member | SHA-256 (both builds) |
+|---|---|
+| AndroidManifest.xml | 4cab7fdcafffadea9c3e3322df27f9437f68cc473b6f2beca144353dd6f4e7a2 |
+| resources.arsc | 1fa3cb291285348ec1b33c85e7317d989467707f4791c4e5302f2d312d1e18c8 |
+| classes.dex | 7589db609dddd59013ae91a227cf3a54b15d27ae97b338defeffa3c82808fb83 |
+
+APK_CONTENT_REBUILD_PASS. Member payload reproducibility is supported by operator evidence; the full APK byte hashes differ, possibly due to ZIP metadata (not verified). Independent DEX inspection, toolchain trust, independent review and runtime acceptance are not established by this comparison. Signing and installation HOLD. Do not repeat this same build comparison without a material change.

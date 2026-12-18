@@ -31,7 +31,8 @@
 - [x] Prepare temporary read-only probe and unsigned APK build
 - [x] Execute unsigned build (operator-reported PASS)
 - [x] Inspect full manifest, archive member list and hash (operator-reported PASS)
-- [ ] Verify DEX contents and source correspondence
+- [x] Compare all three member payloads across repeat builds (operator-reported PASS)
+- [ ] Independently inspect DEX and source correspondence
 - [ ] Independent review; local test signing and device acceptance
 
 - [ ] AS-002 host stability: investigate service identity change during trial and document impact

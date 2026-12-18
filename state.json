@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "PROBE_MANIFEST_HASH_PASS_REVIEW_HOLD",
-      "next": "DEX verification and independent review before test signing; correlate internet-loss hypothesis and native restart using read-only host logs; export host source",
+      "status": "PROBE_MEMBER_REBUILD_PASS_REVIEW_HOLD",
+      "next": "independent probe review before signing; parallel allowlisted host source inventory and native restart diagnostics",
       "release": "HOLD"
     }
   }
