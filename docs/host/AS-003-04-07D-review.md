@@ -40,3 +40,5 @@ The nested `as_r04.full_module_ci` value remained `PENDING` in `state.json`, `RE
 
 `SCOPED_REMEDIATION_REVIEW_PASS` for AS-R01..AS-R04 only.  
 `INDEPENDENT_ACCEPTANCE_PENDING`; `FULL_PR_APPROVAL_NOT_GRANTED`.
+
+2026-12-19 review submission boundary: GitHub confirms PR #1 author is atomgroup2026, the same account used by the connected GitHub integration. No separate reviewer identity/request is configured in the project records. Therefore no formal GitHub APPROVE/COMMENT review event was submitted from the author's own account and no independent acceptance is claimed. The targeted technical review report is saved at docs/host/AS-003-04-07D-review.md. A separate reviewer account must inspect the exact remediation range and receipts before the original REQUEST_CHANGES gate can close. PR remains Draft; no merge or release.

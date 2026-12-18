@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-07E",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "SCOPED_REMEDIATION_REVIEW_PASS_INDEPENDENT_ACCEPTANCE_PENDING",
+  "status": "SCOPED_REMEDIATION_REVIEW_PASS_SEPARATE_REVIEWER_REQUIRED",
   "release": "HOLD",
-  "next": "AS-003-04-07E: obtain targeted re-review from the designated independent reviewer for AS-R01..AS-R04 at the current full branch SHA, using CI runs 50409030671 and 50410432422. Keep the original REQUEST_CHANGES verdict until explicit reviewer acceptance. After that, handle dependency provenance/license review and separately plan native-app integration plus physical POCO lifecycle acceptance. No broad regression rerun.",
+  "next": "AS-003-04-07E: assign/request a separate GitHub reviewer identity for targeted AS-R01..AS-R04 acceptance. Keep original REQUEST_CHANGES until explicit review. Then dependency provenance/license review, product APK integration and physical POCO acceptance; no merge/release/recovery.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-07E: obtain targeted re-review from the designated independent reviewer for AS-R01..AS-R04 at the current full branch SHA, using CI runs 50409030671 and 50410432422. Keep the original REQUEST_CHANGES verdict until explicit reviewer acceptance. After that, handle dependency provenance/license review and separately plan native-app integration plus physical POCO lifecycle acceptance. No broad regression rerun.",
+    "next": "AS-003-04-07E: assign/request a separate GitHub reviewer identity for targeted AS-R01..AS-R04 acceptance. Keep original REQUEST_CHANGES until explicit review. Then dependency provenance/license review, product APK integration and physical POCO acceptance; no merge/release/recovery.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -446,7 +446,7 @@
       },
       "device": "NOT_RUN",
       "review": "REQUEST_CHANGES_TARGETED_REVIEW_PENDING",
-      "next": "AS-003-04-07E: obtain targeted re-review from the designated independent reviewer for AS-R01..AS-R04 at the current full branch SHA, using CI runs 50409030671 and 50410432422. Keep the original REQUEST_CHANGES verdict until explicit reviewer acceptance. After that, handle dependency provenance/license review and separately plan native-app integration plus physical POCO lifecycle acceptance. No broad regression rerun.",
+      "next": "AS-003-04-07E: assign/request a separate GitHub reviewer identity for targeted AS-R01..AS-R04 acceptance. Keep original REQUEST_CHANGES until explicit review. Then dependency provenance/license review, product APK integration and physical POCO acceptance; no merge/release/recovery.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -567,7 +567,10 @@
         "reviewed_head": "fcc09a87554aeae9ccc756d3517afbcafceda929",
         "findings": "AS_R01_R04_NO_NEW_CODE_DEFECT",
         "review_report": "docs/host/AS-003-04-07D-review.md",
-        "reviewer_limit": "SAME_CHATGPT_WORKSTREAM_NOT_EXTERNAL_INDEPENDENT_ACCEPTANCE"
+        "reviewer_limit": "SAME_CHATGPT_WORKSTREAM_NOT_EXTERNAL_INDEPENDENT_ACCEPTANCE",
+        "formal_github_review": "NOT_SUBMITTED_SAME_ACCOUNT_AS_PR_AUTHOR",
+        "separate_reviewer": "NOT_CONFIGURED",
+        "report": "docs/host/AS-003-04-07D-review.md"
       }
     },
     "independent_review_01": {

@@ -311,3 +311,4 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Correct stale AS-R04 CI status in state/requirements/regression registers
 - [ ] Obtain designated independent reviewer acceptance; original REQUEST_CHANGES remains active
 - [ ] Product APK integration, physical POCO acceptance, dependency provenance/license review remain open
+- [ ] Assign a separate GitHub reviewer account; self-review was not submitted because PR author and connected account are both atomgroup2026
