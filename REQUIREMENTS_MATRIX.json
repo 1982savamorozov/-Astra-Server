@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-04: independently verify pinned JSch artifact provenance/dependency integrity and design isolated Android Ed25519/provider compatibility probe (API28 floor and actual POCO Android version); then review separate restricted status credential lifecycle, before any app transport integration or real-device authorization. Preserve accepted JVM evidence; no blind rebuild or production changes.",
+    "next": "AS-003-04-04B: inspect exact isolated Android CI compile/API28/API36 results; verify dependency authenticity/BC security and licensing; then real Android SSH and restricted credential lifecycle design. Do not integrate or deploy before applicable gates.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -217,6 +217,26 @@
         "fixture_image": "sha256:f917ef109185a4f5921ded49b4b89c1cd9c47227da634fb589e1de3b1a79f5a4",
         "jsch_jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98"
       }
+    },
+    "android_crypto_lab": {
+      "status": "ANDROID_CRYPTO_PROBE_PREPARED_CI_PENDING",
+      "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
+      "jsch": "2.28.9",
+      "bc": "1.87",
+      "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
+      "tag_verification": "UNSIGNED",
+      "commit_verification": "UNKNOWN_KEY",
+      "dependency_authenticity": "OPEN",
+      "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
+      "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
+      "android_ci": "NOT_RUN_AT_COMMIT",
+      "api_targets": [
+        28,
+        36
+      ],
+      "runtime_assertions": 7,
+      "device": "NOT_RUN",
+      "next": "AS-003-04-04B: inspect exact isolated Android CI compile/API28/API36 results; verify dependency authenticity/BC security and licensing; then real Android SSH and restricted credential lifecycle design. Do not integrate or deploy before applicable gates."
     }
   }
 }

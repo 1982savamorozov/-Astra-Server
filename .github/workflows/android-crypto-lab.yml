@@ -1,0 +1,43 @@
+name: Astra Server isolated Android crypto lab
+on:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'host/android-crypto-lab/**'
+      - '!host/android-crypto-lab/README.md'
+      - '.github/workflows/android-crypto-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-crypto-lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  offline-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Build separate offline probe
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 2 -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.13-bin.zip
+          echo "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78  $RUNNER_TEMP/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          "$RUNNER_TEMP/gradle-8.13/bin/gradle" -p host/android-crypto-lab --no-daemon :app:assembleDebug
+          apk=host/android-crypto-lab/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
+          if grep -Fq android.permission.INTERNET "$RUNNER_TEMP/probe-permissions.txt"; then exit 1; fi
+          sha256sum "$apk"
+      - name: Android API 28 runtime
+        run: bash host/android-crypto-lab/run-emulator.sh 28 host/android-crypto-lab/app/build/outputs/apk/debug/app-debug.apk
+      - name: Android API 36 runtime
+        run: bash host/android-crypto-lab/run-emulator.sh 36 host/android-crypto-lab/app/build/outputs/apk/debug/app-debug.apk

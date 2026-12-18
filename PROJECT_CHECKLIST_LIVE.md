@@ -242,3 +242,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 ### AS-003-04-04 next
 - [ ] Independent artifact/dependency integrity and Android crypto compatibility probe
 - [ ] Review separate restricted status credential and authenticated adapter integration before device deployment
+
+### AS-003-04-04A Android crypto lab
+- [x] Inspect pinned upstream source and tag provenance; record missing independent artifact authentication
+- [x] Prepare separate no-network Android crypto probe, validate public RFC8032 reference vector locally
+- [ ] Verify actual CI build and Android API28/36 runtime assertions
+- [ ] Independent dependency/source review and restricted Android SSH integration; POCO/release HOLD

@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Astra Crypto Lab" />
+    <instrumentation android:name=".CryptoProbe" android:targetPackage="com.atomgroup.astraserver.cryptolab"
+        android:label="Astra offline crypto probe" />
+</manifest>
