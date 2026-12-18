@@ -136,6 +136,7 @@
 - [x] Resolve HOST-13 pre-discovery PermissionError with explicit configured interface (operator errno 13, RUNIT_TRIAL=PASS).
 
 ### AS-002-HOST-14
-- [ ] Recover exact existing launch adapter contract and verify presence/absence evidence read-only; identify safe behavior when VM status is unknown
+- [x] Identify legacy launcher from operator-provided hash and relevant snippets; activity request is not VM lifecycle proof
+- [ ] Read-only device capability check for trusted AVF state; fail closed on UNKNOWN/denied/ambiguous state
 - [ ] Design serialized bounded recovery dispatch integrating durable reservation; prove fixture execution and refusal paths without stopping guest
 - [ ] Independent review before real recovery action or live migration; keep existing services unchanged

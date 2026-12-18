@@ -71,3 +71,6 @@ Operator reported persistent restricted identity installed and actual recovery a
 
 ## AS-002-HOST-13 device receipt
 Operator reported enumeration EACCES (errno 13), then all seven isolated native runit lifecycle checks PASS with an explicit interface. Use explicitly configured interface on platforms that deny enumeration; no permission escalation. The test did not activate production services or recovery, and did not verify boot or sustained uptime. HOST-14 must establish a safe launch contract; transport unreachability is not proof that the VM has stopped. See [receipt](../../docs/host/AS-002-HOST-13-evidence.md).
+
+## AS-002-HOST-14 launcher inspection
+Existing legacy watchdog requests Android Terminal activity startup on repeated failures; this is not a trusted VM status or idempotent launch contract. The new candidate remains observation-only. Restricted AVF status API accessibility and device behavior must be established before enabling recovery. See [HOST-14 evidence](../../docs/host/AS-002-HOST-14-evidence.md).

@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST13_ISOLATED_NATIVE_RUNIT_OPERATOR_PASS_HOST14_LAUNCH_CONTRACT_GATE",
-      "next": "HOST-14 targeted read-only launch-adapter inspection, safe serialized recovery design and fixture execution before independent review; no live activation",
+      "status": "HOST14_LEGACY_LAUNCH_IDENTIFIED_TRUSTED_VM_STATE_GATE",
+      "next": "read-only unprivileged AVF list capability probe; no recovery dispatch unless trusted guest-specific status and safe launch contract established",
       "release": "HOLD"
     }
   }
