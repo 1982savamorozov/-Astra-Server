@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-04A-FIX01: inspect exact diagnostic CI; if emulator fails, use captured startup error to correct root cause or move to approved alternative test environment. No blind retries. Android runtime acceptance remains OPEN.",
+    "next": "AS-003-04-04A-FIX02: inspect actual CI logs for libpulse0 preflight, emulator boot and API28/36 crypto assertions. Do not retry blindly; if three fixes fail, review approach before proceeding. No Android integration before required gates.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -219,7 +219,7 @@
       }
     },
     "android_crypto_lab": {
-      "status": "ANDROID_PROBE_BUILD_PASS_EMULATOR_STARTUP_RED_DIAGNOSTICS_PENDING",
+      "status": "ANDROID_EMULATOR_MISSING_LIBPULSE_FIX_PENDING_CI",
       "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
       "jsch": "2.28.9",
       "bc": "1.87",
@@ -229,14 +229,14 @@
       "dependency_authenticity": "OPEN",
       "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
       "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
-      "android_ci": "BUILD_PASS_API28_BOOT_TIMEOUT_API36_SKIPPED",
+      "android_ci": "BUILD_PASS_EMULATOR_LOADER_RED_RUNTIME_NOT_RUN",
       "api_targets": [
         28,
         36
       ],
       "runtime_assertions": 7,
       "device": "NOT_RUN",
-      "next": "AS-003-04-04A-FIX01: inspect exact diagnostic CI; if emulator fails, use captured startup error to correct root cause or move to approved alternative test environment. No blind retries. Android runtime acceptance remains OPEN.",
+      "next": "AS-003-04-04A-FIX02: inspect actual CI logs for libpulse0 preflight, emulator boot and API28/36 crypto assertions. Do not retry blindly; if three fixes fail, review approach before proceeding. No Android integration before required gates.",
       "failed_run": {
         "id": 50393674915,
         "job": 155477960397,
@@ -245,7 +245,15 @@
         "failure": "adb wait-for-device timeout exit 124; emulator startup root cause unknown"
       },
       "bc_jar_sha256_measured": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
-      "runtime": "NOT_RUN"
+      "runtime": "NOT_RUN",
+      "fix01_run": {
+        "id": 50395327004,
+        "job": 155483696728,
+        "source": "04e66b7c2512c9aa56af977ab24516c546da9ef2",
+        "conclusion": "failure",
+        "failure": "qemu-system-x86_64 missing libpulse.so.0; exit 127; API36 skipped"
+      },
+      "runner_fix": "UBUNTU_LIBPULSE0_ONLY"
     }
   }
 }

@@ -252,4 +252,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 ### AS-003-04-04A-FIX01
 - [x] Confirm probe build/signature/permission checks and record Android API28 boot timeout
 - [x] Add bounded startup/process diagnostics and teardown to isolated emulator script
-- [ ] Verify runtime tests or diagnose emulator root cause from new evidence
+- [x] Diagnose emulator startup failure from FIX01 evidence: missing libpulse.so.0, exit 127
+
+### AS-003-04-04A-FIX02
+- [x] Verify missing library package from Ubuntu official file list; add temporary runner-only libpulse0 installation and presence check
+- [ ] Verify actual API28/36 runtime results; no Android compatibility claim before PASS
