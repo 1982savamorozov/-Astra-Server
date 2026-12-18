@@ -14,3 +14,6 @@ The native test workflow supports manual dispatch once available on the default 
  
 ## Next
 Review native candidate and existing battery adapter for new integration; actual build/lint, real-device UI/telemetry acceptance. Then authenticated read-only native/guest status using existing infrastructure; strict host pinning, least privilege and no public management port. Only then add authorized service operations, logs, backups and remote SSH/SFTP. Existing autonomy, recovery, signing, public distribution gates remain open.
+
+## First native test build (2026-12-18)
+CI tests, lint, compilation, debug APK verification and upload succeeded for exact source `94eaeedd808e9a40e6092943bc5ad7ee78532066`: [run](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50381615166). Test artifact expires 2026-12-25 20:29 UTC. Not a stable release or independent review; actual device acceptance remains pending.

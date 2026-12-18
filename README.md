@@ -1,6 +1,6 @@
 # Astra Server
 
-**Current development target (AS-003): an independent native Android application, Kotlin/Jetpack Compose, in [native-app/](native-app/README.md).** The owner approved replacing the whole ServerBox overlay with selective reuse of useful open-source components. The existing overlay and its CI evidence below are historical reference, not the current release target. Host toolkit remains intact. No native APK built or released yet.
+**Current development target (AS-003): an independent native Android application, Kotlin/Jetpack Compose, in [native-app/](native-app/README.md).** The owner approved replacing the whole ServerBox overlay with selective reuse of useful open-source components. The existing overlay and its CI evidence below are historical reference, not the current release target. Host toolkit remains intact. First native debug APK built successfully in [CI](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50381615166); device acceptance and stable release still HOLD.
 
 **Your servers. Your control. Zero ads.**
 

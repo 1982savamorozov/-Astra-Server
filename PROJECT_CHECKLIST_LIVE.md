@@ -192,8 +192,13 @@ No history rewrite or deletion is authorized; the current independent battery re
 ### AS-003-02 build preflight
 - [x] Confirm Gradle checksum and toolchain compatibility; align Kotlin and Compose plugins to 2.3.10
 - [x] Prepare narrowly scoped branch test CI and artifact signature/identity/permissions/SHA checks; no main merge
-- [ ] Verify actual run, Gradle tests/lint/build and artifact receipt on exact source SHA
+- [x] Verify actual run, Gradle tests/lint/build and artifact metadata/log receipt on exact source SHA (CI 50381615166)
 - [ ] Independent native source/adapter review, resolved dependency integrity, real device acceptance; release/recovery HOLD
 
 - [x] Diagnose first actual CI failure: sdkmanager not on PATH; apply minimal absolute-path fix
-- [ ] Verify FIX01 CI run; previous run failed before compilation
+- [x] Verify FIX01 CI run; previous run failed before compilation, new run GREEN
+
+### AS-003-03 next
+- [ ] Independent native source/adapter and dependency review; inspect exact CI APK bytes, SHA-256 and signing identity before installation
+- [ ] Verify authorized isolated test installation, actual Android metrics and battery values, RU/EN and lifecycle on POCO; no live service changes
+- [ ] Preserve accepted build without rerun unless material source or toolchain change

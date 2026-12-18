@@ -73,27 +73,42 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "SDKMANAGER_PATH_FIX_CI_PENDING",
+    "status": "NATIVE_CI_BUILD_SUCCESS_VERIFIED_LOG_AND_METADATA",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
-    "android_build": "NOT_VERIFIED",
+    "android_build": "PASS_CI",
     "device": "NOT_RUN",
     "independent_review": "HOLD",
-    "next": "verify FIX01 scoped push run; inspect actual build/test/lint/artifact",
+    "next": "AS-003-03 independent native/adapter review and artifact inspection, then authorized POCO dashboard acceptance",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
     "gradle": "8.13",
     "gradle_distribution_checksum": "OFFICIAL_VALUE_MATCH",
-    "ci": "RED_50381404043_EXIT_127_FIX01_PENDING",
+    "ci": "GREEN_50381615166",
     "first_run": {
       "id": 50381404043,
       "job": 155434847265,
       "source": "28332b7f9921184982adc531ffb2cbf0e0f99573",
       "conclusion": "failure",
       "failure": "sdkmanager command not found; Gradle SHA-256 PASS"
-    }
+    },
+    "unit_tests": "PASS_CI",
+    "lint": "PASS_CI",
+    "apk_checks": "PASS_CI",
+    "successful_run": {
+      "id": 50381615166,
+      "job": 155435609654,
+      "source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+      "conclusion": "success",
+      "artifact_id": 17264262264,
+      "artifact_name": "Astra-Server-NATIVE-TEST",
+      "artifact_archive_sha256": "1958dc2d0a8408bf485eefdbaa54dc868e9bfcc67e6182bca3d6d731defeb38a",
+      "artifact_size_bytes": 9183976,
+      "expires_at": "2026-12-25T20:29:24Z"
+    },
+    "artifact_independent_inspection": "PENDING"
   }
 }
