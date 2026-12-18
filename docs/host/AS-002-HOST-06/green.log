@@ -1,0 +1,16 @@
+test_backup_integration (test_worker.WorkerTests.test_backup_integration) ... ok
+test_explicit_init_and_private_state (test_worker.WorkerTests.test_explicit_init_and_private_state) ... ok
+test_lock (test_worker.WorkerTests.test_lock) ... ok
+test_outside_mount (test_worker.WorkerTests.test_outside_mount) ... ok
+test_persistent_success_and_retry (test_worker.WorkerTests.test_persistent_success_and_retry) ... ok
+test_process_exit_reservation (test_worker.WorkerTests.test_process_exit_reservation) ... ok
+test_reservation_survives_aborted_job (test_worker.WorkerTests.test_reservation_survives_aborted_job) ... ok
+test_rollback_and_missing_state (test_worker.WorkerTests.test_rollback_and_missing_state) ... ok
+test_separate_state (test_worker.WorkerTests.test_separate_state) ... ok
+test_space_preflight (test_worker.WorkerTests.test_space_preflight) ... ok
+test_unknown_status (test_worker.WorkerTests.test_unknown_status) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.049s
+
+OK

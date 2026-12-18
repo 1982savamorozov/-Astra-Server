@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "BACKUP_CANDIDATE_LOCAL_TESTED_PROBE_REVIEW_HOLD",
-      "next": "review candidate gaps; inventory/mount preflight, persistent scheduling and serialized worker integration; real SSH/recovery; independent probe review",
+      "status": "BACKUP_PERSISTENT_SCHEDULE_INTEGRATED_LOCAL_TESTED_PROBE_REVIEW_HOLD",
+      "next": "bounded worker executable, inert supervisor staging, inventory and real mount provisioning; real SSH/recovery and independent probe review",
       "release": "HOLD"
     }
   }

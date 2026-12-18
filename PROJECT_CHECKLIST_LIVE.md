@@ -71,3 +71,9 @@
 - [x] 9 local tests PASS including archive restore, failure, corruption, concurrency and scheduler delay logic
 - [ ] Mount identity, storage capacity, bounded worker duration, persistent schedule and metadata/application data design
 - [ ] Integrate and independently review disabled workers; actual Android/Debian and power-loss tests
+
+### AS-002-HOST-06
+- [x] Persistent schedule and retry reservation, storage capacity/device preflight, backup_tick integration
+- [x] Local 11 tests PASS including child-process exit and actual archive/restore; mount predicate mocked
+- [ ] Foreground executable, bounded worker duration, sanitized error reporting, trusted boot/time and mount provisioning, inert supervisor activation plan
+- [ ] Real device lifecycle, SSH/recovery and independent review

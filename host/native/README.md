@@ -32,3 +32,6 @@ Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m 
 
 ## AS-002-HOST-05
 `backup.py` writes allowlisted regular-file configuration archives compatible with `guest.stage_restore`, verifies by isolated restore before commit and rotates only managed verified copies. `run_scheduler` is opt-in foreground scheduling logic with proposed 24h/1h intervals, default retention 7. Run `python3 -m unittest -v test_backup`. Trusted private roots and explicit provisioning are required; the marker is not physical mount attestation. No live restore, credentials, metadata/app data preservation, durable schedule or deployment. See [evidence](../../docs/host/AS-002-HOST-05-evidence.md).
+
+## AS-002-HOST-06
+`worker.py` connects a private explicitly provisioned SQLite schedule to the existing backup writer. `backup_tick` checks a configured mount/device and available space before writing. Run `python3 -m unittest -v test_worker`. Mount predicate mocked in tests; no actual device identity proof. State directory must be separate from backup root. Trusted epoch time required; rollback fails closed. Start-based retry reservation prevents immediate duplicate jobs after restart, but not exactly-once across snapshot commit and receipt. No executable worker or service activation yet. See [evidence](../../docs/host/AS-002-HOST-06-evidence.md).
