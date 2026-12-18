@@ -87,7 +87,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-06B: verify exact vault CI build, JVM check, 4+14 actual Android assertions per API, process stop and cleanup receipts. Diagnose actual failures only; independent review, lifecycle/remote enrollment and physical device gates remain open before product integration.",
+    "next": "AS-003-04-07A: isolated end-to-end encrypted credential-to-SSH integration design and candidate, reusing exact accepted vault/transport sources, disposable SSH identities and loopback fixture; verify no plaintext persistent key and correct profile/pin binding, process restart, local deletion and separately scoped server revocation receipt. Do not import into product or provision POCO before independent provenance/review, lifecycle and applicable device gates. Preserve accepted evidence.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -368,7 +368,7 @@
       }
     },
     "android_vault_lab": {
-      "status": "VAULT_CANDIDATE_PREPARED_LOCAL_FORMAT_PASS_CI_PENDING",
+      "status": "ANDROID_VAULT_API28_API36_RUNTIME_PASS_SCOPED",
       "base": "6772cf6fed6d7c85df6b455d0dd9b1cec9760903",
       "format": "AES_256_GCM_IV96_TAG128_AAD_PROFILE_V1",
       "wrapping": "ANDROID_KEYSTORE_PER_PROFILE_NONEXPORTABLE_REQUIRED",
@@ -385,12 +385,43 @@
       ],
       "expected_enroll_checks": 4,
       "expected_reopen_checks": 14,
-      "ci": "NOT_RUN_AT_COMMIT",
+      "ci": "PASS_50404384186",
       "device": "NOT_RUN",
       "remote_revocation": "NOT_IMPLEMENTED",
       "hardware": "NOT_ATTESTED",
       "review": "HOLD",
-      "next": "AS-003-04-06B: verify exact vault CI build, JVM check, 4+14 actual Android assertions per API, process stop and cleanup receipts. Diagnose actual failures only; independent review, lifecycle/remote enrollment and physical device gates remain open before product integration."
+      "next": "AS-003-04-07A: isolated end-to-end encrypted credential-to-SSH integration design and candidate, reusing exact accepted vault/transport sources, disposable SSH identities and loopback fixture; verify no plaintext persistent key and correct profile/pin binding, process restart, local deletion and separately scoped server revocation receipt. Do not import into product or provision POCO before independent provenance/review, lifecycle and applicable device gates. Preserve accepted evidence.",
+      "runtime": "API28_18_OF_18_API36_18_OF_18",
+      "ci_receipt": {
+        "id": 50404384186,
+        "job": 155514679520,
+        "source": "160d71701379400cb34702f3b53036c1a41466ca",
+        "conclusion": "success",
+        "architecture": "x86_64",
+        "jvm_format_checks": 18,
+        "api28": {
+          "enroll_checks": 4,
+          "verify_checks": 14,
+          "instrumentation_codes": [
+            -1,
+            -1
+          ],
+          "receipts": "PASS",
+          "process_stop": "PASS",
+          "app_removed": "PASS"
+        },
+        "api36": {
+          "enroll_checks": 4,
+          "verify_checks": 14,
+          "instrumentation_codes": [
+            -1,
+            -1
+          ],
+          "receipts": "PASS",
+          "process_stop": "PASS",
+          "app_removed": "PASS"
+        }
+      }
     }
   }
 }

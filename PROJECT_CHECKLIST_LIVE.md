@@ -280,5 +280,9 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Implement isolated Android Keystore-backed wrapping candidate, profile binding and fail-closed local lifecycle; local envelope tests PASS
 - [ ] Actual Android runtime tests, independent review and subsequent physical device acceptance
 - [x] Verify local Java format RED/GREEN and exact two tested source blobs
-- [ ] Verify actual API28/36 enrollment, force-stop/reopen, negative cases and local cleanup CI receipts
+- [x] Verify actual API28/36 enrollment, force-stop/reopen, negative cases and local cleanup CI receipts (50404384186; 18/18 each API)
 - [ ] Remote enrollment/revocation, device-lock behavior, fault recovery and independent review before product integration
+
+### AS-003-04-07A — isolated encrypted credential to SSH integration
+- [ ] Integrate accepted vault/transport in disposable test package with exact source guards; verify encrypted-only credential persistence and bound SSH identity
+- [ ] Actual runtime receipts, local deletion and separate server revocation tests; independent review and device/product gates remain open
