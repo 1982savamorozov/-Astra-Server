@@ -1,5 +1,5 @@
 {
-  "about_widget": "PREPARED_NOT_RUN",
+  "about_widget": "BASELINE_RUN_50161218144_SUCCESS_NEW_BUILD_PENDING",
   "ssh_sftp": "NOT_RUN",
   "monitoring": "NOT_RUN",
   "side_by_side": "NOT_RUN",
@@ -13,7 +13,7 @@
     "restore": "PENDING_UPDATED_ARCHIVE",
     "long_running": "NOT_ACCEPTED_NATIVE_RESTART_CAUSE_UNKNOWN",
     "battery": "JVM_37_AND_ANDROID_COMPILE_OPERATOR_REPORTED_PASS_RUNTIME_PENDING",
-    "battery_integration": "NOT_RUN",
+    "battery_integration": "SINGLE_APK_OVERLAY_CANDIDATE_LOCAL_OVERLAY_6_PASS_FLUTTER_ANDROID_NOT_RUN",
     "android_compile": "OPERATOR_REPORTED_PASS",
     "probe_build": "OPERATOR_REPORTED_PASS",
     "probe_review": "PENDING",

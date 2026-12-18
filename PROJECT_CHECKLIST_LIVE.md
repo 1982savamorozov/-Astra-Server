@@ -1,7 +1,7 @@
 # Checklist
 - [x] Pin upstream revision and verify seven source file anchors
 - [x] Prepare overlay and test expectations
-- [ ] Execute Flutter regression and ARM64 build
+- [x] Execute baseline Flutter regression and ARM64 disposable test build (GitHub Actions run 50161218144, prior revision; new integrated build pending)
 - [ ] Verify signature, package, SHA-256 and source correspondence
 - [ ] Independent review
 - [ ] Poco install, SSH/SFTP, monitoring, systemd, localization, no promotional UI or diagnostic uploads
@@ -141,3 +141,10 @@
 - [ ] Classify suppressed AVF list error once without escalating privileges; close inaccessible route and retain observation-only if no trusted state
 - [ ] Design serialized bounded recovery dispatch integrating durable reservation; prove fixture execution and refusal paths without stopping guest
 - [ ] Independent review before real recovery action or live migration; keep existing services unchanged
+
+### AS-002-BAT-04
+- [x] Reconcile baseline CI metadata, do not repeat baseline build
+- [x] Prepare pinned single-APK source overlay, manual read-only Android/Flutter battery page, RU/EN, no new manifest permissions
+- [x] Local overlay helper and real Git fixture RED/GREEN 6/6; verify source patch includes added files
+- [ ] Independent review of exact candidate and pending BAT-03 gate; run new affected Flutter widget tests, compile Android/ARM64 integration on reviewed candidate
+- [ ] Device acceptance of readings, unavailable values, locale, accessibility and existing functionality; stable signing and release HOLD

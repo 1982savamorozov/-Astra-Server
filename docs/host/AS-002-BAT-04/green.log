@@ -1,0 +1,11 @@
+test_existing_destination (test_overlay_additions.AdditionTests.test_existing_destination) ... ok
+test_full_overlay (test_overlay_additions.AdditionTests.test_full_overlay) ... ok
+test_prepared_without_writes (test_overlay_additions.AdditionTests.test_prepared_without_writes) ... ok
+test_symlink_parent (test_overlay_additions.AdditionTests.test_symlink_parent) ... ok
+test_traversal (test_overlay_additions.AdditionTests.test_traversal) ... ok
+test_wrong_blob (test_overlay_additions.AdditionTests.test_wrong_blob) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.922s
+
+OK

@@ -4,7 +4,7 @@
 
 Independent open-source Android server management based on [ServerBox](https://github.com/lollipopkit/ServerBox) v1.0.2129. Intended to retain SSH, SFTP, monitoring, Docker, Podman, systemd and Tailscale, without sponsor buttons, other-app promotions or remote diagnostic uploads. No mandatory subscriptions are planned.
 
-**Status: source overlay prepared; no APK built, tested or released yet.** The upstream functionality, privacy claims and Android compatibility must be verified before release. System-level ads from Android/HyperOS are outside this project's control.
+**Status: baseline ARM64 disposable test APK build succeeded in GitHub Actions (run 50161218144, revision fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5). New battery integration candidate not yet built or independently reviewed. No release.** The upstream functionality, privacy claims and Android compatibility must be verified before release. System-level ads from Android/HyperOS are outside this project's control.
 
 ## Русский
 
@@ -23,3 +23,6 @@ Android package: com.atomgroup.astraserver (separate installation intended, not 
 ## Autonomous Android host (AS-002)
 
 Astra Server also includes a planned, separately maintained Android-host server toolkit for local Termux and Debian AVF operation. POCO M6 Pro is a test device, not a required product dependency. See [host checkpoint](docs/host/AS-002.md). Device trials are not a public release or proof of compatibility on other phones. No root, external VPS, or mandatory internet connection for local services.
+
+### Local battery (AS-002-BAT-04)
+Candidate Android-only Battery settings page in the same APK: manual read, RU/EN, signed current and unavailable values, no added permissions, storage, network calls, background monitor or charge control. Flutter/native build and device validation pending. See [integration evidence](docs/host/AS-002-BAT-04-evidence.md). Recovery dispatch remains HOLD independently of this component.

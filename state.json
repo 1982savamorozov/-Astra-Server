@@ -2,13 +2,13 @@
   "project": "Astra Server",
   "task": "AS-001",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "BUILD_PREPARED",
+  "status": "BASELINE_CI_TEST_BUILD_SUCCESS_METADATA_VERIFIED",
   "release": "HOLD",
-  "next": "manual CI dispatch",
+  "next": "review battery integrated candidate and run new affected build, not repeat baseline",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST14_AVF_LIST_FAILED_VM_STATE_UNKNOWN_RECOVERY_HOLD",
-      "next": "single read-only classification of AVF list failure; retain observation-only if inaccessible; continue independent review and APK integration without repeated accepted trials",
+      "status": "BAT04_SINGLE_APK_BATTERY_OVERLAY_PREPARED_LOCAL_6_PASS",
+      "next": "independent exact-revision BAT-04 and BAT-03 review, then actual affected Flutter tests/Android build/device acceptance; AVF recovery remains HOLD",
       "release": "HOLD"
     }
   }

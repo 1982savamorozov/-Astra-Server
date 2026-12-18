@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from overlay_additions import prepare
+
 def main():
     root = Path(sys.argv[1]).resolve()
     spec = json.loads(Path(__file__).with_name("patches.json").read_text())
@@ -25,7 +27,12 @@ def main():
                 raise SystemExit(f"ANCHOR_MISMATCH: {name}")
             content = content.replace(op["old"], op["new"], 1)
         changed[path] = content.encode("utf-8")
+    additions = prepare(root, Path(__file__).resolve().parent, spec.get("additions", {}))
+    if set(changed) & set(additions):
+        raise SystemExit("ADDITION_COLLISION")
+    changed.update(additions)
     for path, data in changed.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
         print("PATCHED", path.relative_to(root))
 if __name__ == "__main__":
