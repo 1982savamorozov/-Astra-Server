@@ -199,6 +199,10 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Verify FIX01 CI run; previous run failed before compilation, new run GREEN
 
 ### AS-003-03 next
-- [ ] Independent native source/adapter and dependency review; inspect exact CI APK bytes, SHA-256 and signing identity before installation
+- [x] Inspect actual CI APK bytes, SHA-256, v2 signature, signed manifest and DEX headers/descriptors (developer scoped inspection; no full source equivalence claim)
+- [ ] Independent native source/adapter and resolved dependency review before installation
 - [ ] Verify authorized isolated test installation, actual Android metrics and battery values, RU/EN and lifecycle on POCO; no live service changes
 - [ ] Preserve accepted build without rerun unless material source or toolchain change
+
+- [x] Inspect existing observer command boundary: /usr/bin/true only; no workload health claim
+- [ ] AS-003-04 isolated read-only status contract and authenticated transport selection; do not broaden existing key or deploy before review/acceptance

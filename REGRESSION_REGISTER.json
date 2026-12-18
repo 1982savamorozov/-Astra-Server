@@ -79,15 +79,15 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "NATIVE_CI_BUILD_SUCCESS_VERIFIED_LOG_AND_METADATA",
+    "status": "NATIVE_APK_DEVELOPER_BINARY_INSPECTION_PASS_REVIEW_HOLD",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
-    "device": "NOT_RUN",
+    "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-03 independent native/adapter review and artifact inspection, then authorized POCO dashboard acceptance",
+    "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -115,6 +115,19 @@
       "artifact_size_bytes": 9183976,
       "expires_at": "2026-12-25T20:29:24Z"
     },
-    "artifact_independent_inspection": "PENDING"
+    "artifact_independent_inspection": "DEVELOPER_LOCAL_BINARY_CRYPTO_MANIFEST_INSPECTION_PASS_NOT_INDEPENDENT_REVIEW",
+    "artifact_inspection": {
+      "source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+      "artifact_id": 17264262264,
+      "apk_sha256": "c1a18f0709974ed650aa4f605707aeaa84c7287db10eadff2557a55a34b22add",
+      "apk_size_bytes": 26087117,
+      "debug_certificate_sha256": "da5c672886a7141e0393f039b33d7fe6d1c4ace5e2055f971a04922aef606da7",
+      "apk_v2_signature": "PASS_RSA_PKCS1_SHA256_AND_CONTENT_DIGEST",
+      "tamper": "REJECTED",
+      "zip_crc": "PASS_111_APK_ENTRIES",
+      "manifest": "PASS_SCOPED_WITH_DUMP_PROTECTED_PROFILEINSTALLER",
+      "dex_headers": "PASS_5",
+      "expected_dex_descriptors": "PASS_6_NOT_SOURCE_EQUIVALENCE"
+    }
   }
 }

@@ -17,3 +17,6 @@ Review native candidate and existing battery adapter for new integration; actual
 
 ## First native test build (2026-12-18)
 CI tests, lint, compilation, debug APK verification and upload succeeded for exact source `94eaeedd808e9a40e6092943bc5ad7ee78532066`: [run](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50381615166). Test artifact expires 2026-12-25 20:29 UTC. Not a stable release or independent review; actual device acceptance remains pending.
+
+## Actual artifact verification
+Downloaded exact CI artifact and locally verified archive/APK SHA-256, v2 RSA signature and protected content digest, tamper rejection, signed manifest and DEX header checks. See [AS-003-03 evidence](../docs/host/AS-003-03-evidence.md). Not independent source review or device acceptance.

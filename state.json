@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-03",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "NATIVE_CI_BUILD_SUCCESS_VERIFIED_LOG_AND_METADATA",
+  "status": "NATIVE_APK_DEVELOPER_BINARY_INSPECTION_PASS_REVIEW_HOLD",
   "release": "HOLD",
-  "next": "AS-003-03 independent native/adapter review and artifact inspection, then authorized POCO dashboard acceptance",
+  "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,18 +22,19 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-03 independent native/adapter review and artifact inspection, then authorized POCO dashboard acceptance",
+    "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
     "recovery": "HOLD",
     "release": "HOLD"
   },
   "review_gate": {
-    "status": "HOLD_INDEPENDENT_NATIVE_REVIEW_AND_ARTIFACT_INSPECTION",
+    "status": "HOLD_INDEPENDENT_NATIVE_SOURCE_AND_DEPENDENCY_REVIEW",
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
     "pr_reviews": 0,
     "bat04_fix01_base": "dee533ce0636447297bc0da1ead21bc138ec00a0",
-    "native_source": "94eaeedd808e9a40e6092943bc5ad7ee78532066"
+    "native_source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+    "artifact_inspection": "DEVELOPER_BINARY_INSPECTION_PASS"
   },
   "documentation_continuity": {
     "status": "CANONICAL_GITHUB_HANDOFF_POLICY_RECORDED",
@@ -51,15 +52,15 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "NATIVE_CI_BUILD_SUCCESS_VERIFIED_LOG_AND_METADATA",
+    "status": "NATIVE_APK_DEVELOPER_BINARY_INSPECTION_PASS_REVIEW_HOLD",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
-    "device": "NOT_RUN",
+    "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-03 independent native/adapter review and artifact inspection, then authorized POCO dashboard acceptance",
+    "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -87,6 +88,19 @@
       "artifact_size_bytes": 9183976,
       "expires_at": "2026-12-25T20:29:24Z"
     },
-    "artifact_independent_inspection": "PENDING"
+    "artifact_independent_inspection": "DEVELOPER_LOCAL_BINARY_CRYPTO_MANIFEST_INSPECTION_PASS_NOT_INDEPENDENT_REVIEW",
+    "artifact_inspection": {
+      "source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+      "artifact_id": 17264262264,
+      "apk_sha256": "c1a18f0709974ed650aa4f605707aeaa84c7287db10eadff2557a55a34b22add",
+      "apk_size_bytes": 26087117,
+      "debug_certificate_sha256": "da5c672886a7141e0393f039b33d7fe6d1c4ace5e2055f971a04922aef606da7",
+      "apk_v2_signature": "PASS_RSA_PKCS1_SHA256_AND_CONTENT_DIGEST",
+      "tamper": "REJECTED",
+      "zip_crc": "PASS_111_APK_ENTRIES",
+      "manifest": "PASS_SCOPED_WITH_DUMP_PROTECTED_PROFILEINSTALLER",
+      "dex_headers": "PASS_5",
+      "expected_dex_descriptors": "PASS_6_NOT_SOURCE_EQUIVALENCE"
+    }
   }
 }
