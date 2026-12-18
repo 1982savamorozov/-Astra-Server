@@ -18,3 +18,6 @@ Unsigned build operator-reported PASS for 0972c7bc286b35cd78b36628c02573a8e16ccb
 
 ### AS-002-BAT-03 inspection receipt
 Unsigned APK hash and manifest operator-reported PASS; DEX verification and independent review pending, signing/installation HOLD. Continue separate host diagnostics: supervised service identities changed during the 24-hour trial; determine whether the supervisor or phone restarted and whether guest uptime was affected. Do not reset the existing acceptance marker or claim uninterrupted uptime. Release HOLD.
+
+### AS-002 host stability update
+Guest monotonic uptime is consistent with survival of the native supervisor restart; native restart cause remains open. Operator reports internet loss, an unverified hypothesis rather than established causation. Inspect log coverage including rotations and obtain Android exit history when available. Preserve original acceptance marker. See docs/host/AS-002-stability.md. APK review/signing HOLD unchanged.

@@ -1,0 +1,7 @@
+# AS-002 host stability investigation
+
+2026-12-18; operator-provided console evidence, not independent runtime acceptance.
+
+All three runit-managed native service PIDs changed during the initial acceptance window. Watchdog startup messages and subsequent successful SSH banner and clock checks show that supervision resumed. A later guest monotonic uptime reading of 7782 seconds and wall time imply a guest start before the acceptance marker and before the supervisor restart, consistent with no guest reboot during the observed event. The guest SSH service was active. This does not establish uninterrupted application availability or the exact cause of the native restart. Historical guest boot wall-clock timestamps are unreliable because time may be corrected after startup.
+
+The operator reports an internet connectivity loss. A Wi-Fi or VPN reconnect could explain loss of wireless ADB, but an internet outage alone is not an established cause of the native service PID changes. The timing and causal relationship remain unverified. ADB was disconnected at the attempted Android exit-history inspection. Determine the native restart cause using the rotated watchdog logs, supervisor uptime and Android process exit information when available. Preserve the original acceptance marker and report gaps rather than treating missing samples as success. No changes to the running host, no raw private device logs, no acceptance of 24/72/168-hour operation.

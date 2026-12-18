@@ -11,7 +11,7 @@
     "authenticated_health": "PENDING",
     "boot_without_manual_launch": "PENDING_CONFIRMATION",
     "restore": "PENDING_UPDATED_ARCHIVE",
-    "long_running": "NOT_ACCEPTED_SERVICE_IDENTITY_CHANGED_CAUSE_UNKNOWN",
+    "long_running": "NOT_ACCEPTED_NATIVE_RESTART_CAUSE_UNKNOWN",
     "battery": "JVM_37_AND_ANDROID_COMPILE_OPERATOR_REPORTED_PASS_RUNTIME_PENDING",
     "battery_integration": "NOT_RUN",
     "android_compile": "OPERATOR_REPORTED_PASS",
@@ -19,6 +19,7 @@
     "probe_review": "PENDING",
     "probe_runtime": "NOT_RUN",
     "probe_manifest_hash": "OPERATOR_REPORTED_PASS",
-    "probe_dex_correspondence": "PENDING"
+    "probe_dex_correspondence": "PENDING",
+    "guest_survival_during_native_restart": "OPERATOR_UPTIME_EVIDENCE_CONSISTENT"
   }
 }

@@ -13,6 +13,7 @@
     "charge_control": "NOT_CONFIRMED",
     "release": "HOLD",
     "sdk_verification": "OPERATOR_REPORTED_PASS",
-    "probe": "UNSIGNED_BUILD_MANIFEST_HASH_OPERATOR_REPORTED_PASS"
+    "probe": "UNSIGNED_BUILD_MANIFEST_HASH_OPERATOR_REPORTED_PASS",
+    "host_stability": "GUEST_SURVIVAL_INDICATED_NATIVE_RESTART_CAUSE_OPEN"
   }
 }

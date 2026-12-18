@@ -35,3 +35,6 @@
 - [ ] Independent review; local test signing and device acceptance
 
 - [ ] AS-002 host stability: investigate service identity change during trial and document impact
+
+  - [x] Record guest uptime evidence spanning observed native restart (operator-reported)
+  - [ ] Correlate reported internet loss with local log gaps and Android exit history; establish cause
