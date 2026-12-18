@@ -24,5 +24,10 @@
 
 ### AS-002-BAT-02
 - [x] Prepare isolated official SDK retrieval and compile verification script
-- [ ] Execute script and verify Android compilation evidence
+- [x] Execute script and verify Android compilation evidence (operator-reported PASS)
 - [ ] Build and independently review device test harness; validate real sensor readings
+
+### AS-002-BAT-03
+- [x] Prepare temporary read-only probe and unsigned APK build
+- [ ] Execute build and inspect manifest, DEX and hash evidence
+- [ ] Independent review; local test signing and device acceptance

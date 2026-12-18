@@ -6,3 +6,5 @@
 2026-12-18 AS-002-BAT-01: owner confirmed one final Astra Server APK. Added read-only battery snapshot and Android adapter candidate, no separate product. Local JDK 21 test: 37 assertions pass; missing-class compilation RED. Android compile/device tests not run. No APK, no charge control, no CI. Host source export remains open.
 
 2026-12-18 AS-002-BAT-02: prepared isolated SDK API 36 acquisition and compile check. Official Google metadata must supply archive size and checksum; old device SDK is not trusted or modified. Script not executed yet; Android compile and device runtime remain pending. No APK, no CI, no server changes.
+
+2026-12-18 AS-002-BAT-02: operator reported verified SDK and Android compile PASS, 37 JVM assertions; evidence in docs/host/AS-002-BAT-02-evidence.md. AS-002-BAT-03: prepared foreground-only temporary diagnostic and unsigned local APK build script; build and independent review NOT RUN. No signing, installation, server changes or release.

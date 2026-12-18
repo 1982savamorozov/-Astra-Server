@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "SDK_COMPILE_CHECK_PREPARED",
-      "next": "execute pinned SDK compile check; capture output; then review device harness and export host source",
+      "status": "PROBE_UNSIGNED_BUILD_PREPARED",
+      "next": "execute pinned probe build; review before signing/installing; export host source",
       "release": "HOLD"
     }
   }

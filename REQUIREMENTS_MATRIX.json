@@ -9,9 +9,9 @@
     "scope": "OWNER_APPROVED",
     "local_host": "OPERATOR_REPORTED",
     "portable_source": "NOT_EXPORTED",
-    "battery_monitor": "READER_CANDIDATE_PURE_JAVA_TESTED",
+    "battery_monitor": "ANDROID_COMPILE_OPERATOR_REPORTED_PASS",
     "charge_control": "NOT_CONFIRMED",
     "release": "HOLD",
-    "sdk_verification": "SCRIPT_PREPARED_NOT_RUN"
+    "sdk_verification": "OPERATOR_REPORTED_PASS"
   }
 }

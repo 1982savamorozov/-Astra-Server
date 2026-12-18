@@ -9,3 +9,6 @@ Candidate battery reader in host/battery. Pure Java tests PASS (37 assertions); 
 
 ### AS-002-BAT-02
 Prepared host/battery/tools/verify_compile.py. Run from a pinned checkout on device with Python 3 and JDK 17+; network is only for build-time SDK download. Collect SDK_ARCHIVE_VERIFIED, SDK_JAR_SHA256 and AS_002_BAT_02_COMPILE_PASS or exact failure. No runtime acceptance. Existing host and client release gates unchanged.
+
+### AS-002-BAT-03
+BAT-02 operator-reported compile PASS, official JAR hash matched. Prepared host/battery/probe and tools/build_probe.sh. Next: execute pinned unsigned build using verified local JAR, review exact source and APK before signing/installing, then compare actual sensor readings. AS-001 and AS-002 release HOLD; host source export pending.
