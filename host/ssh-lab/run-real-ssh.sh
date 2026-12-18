@@ -45,7 +45,19 @@ while True:
         time.sleep(0.2)
 PY
 docker exec "$name" dpkg-query -W openssh-server
-timeout --kill-after=10s 240s "$gradle_bin" -p "$repo/host/ssh-lab" --no-daemon checkRealSsh recordJschDigest
+# Prove the public collector is readable and runnable by the actual SSH account.
+# Keep metrics out of the public job log.
+docker exec "$name" stat -c 'COLLECTOR_MODE=%a' /opt/astra/status_snapshot.py
+docker exec --user astra "$name" /usr/bin/python3 -I /opt/astra/status_snapshot.py debian > "$work/collector.json"
+python3 - "$work/collector.json" <<'PY'
+import json, sys
+with open(sys.argv[1], encoding="ascii") as stream:
+    value = json.load(stream)
+assert value["version"] == 1 and value["scope"] == "debian"
+assert type(value["uptime_s"]) is int and value["uptime_s"] >= 0
+print("SSH_FIXTURE_UNPRIVILEGED_COLLECTOR_PASS")
+PY
+timeout --kill-after=10s 240s "$gradle_bin" -p "$repo/host/ssh-lab" --no-daemon recordJschDigest checkRealSsh
 # Independently attempt a different command using OpenSSH, not the Kotlin adapter.
 printf '[127.0.0.1]:%s %s\n' "$port" "$(cat "$work/client/host.pub")" > "$work/client/known_hosts"
 set +e

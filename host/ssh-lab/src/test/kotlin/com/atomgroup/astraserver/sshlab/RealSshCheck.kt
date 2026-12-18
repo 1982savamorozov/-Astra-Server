@@ -20,7 +20,9 @@ fun main() {
         println("REAL_SSH_" + name.uppercase() + "_PASS")
     }
     val good = read("good")
-    check(good is LabResult.Data && good.status.scope == "debian" && good.status.uptimeSeconds != null)
+    check(good is LabResult.Data && good.status.scope == "debian" && good.status.uptimeSeconds != null) {
+        "VALID_SESSION_FAILED category=" + if (good is LabResult.Failure) good.name else "INVALID_METRICS"
+    }
     println("REAL_SSH_VALID_PASS")
     val wrongPin = read("good", pin("wrong_host"))
     check(wrongPin == LabResult.Failure.SESSION_FAILED || wrongPin == LabResult.Failure.PIN_MISMATCH)

@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-03B",
+  "task": "AS-003-04-03B-FIX01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "REAL_SSH_FIXTURE_PREPARED_CI_PENDING",
+  "status": "REAL_SSH_RED_FIXTURE_PERMISSION_FIX_PENDING_CI",
   "release": "HOLD",
-  "next": "AS-003-04-03C: inspect exact real OpenSSH CI result, address reproducible defects only; verify dependency digest and Android crypto compatibility before importing transport into APK. No installation, recovery or release.",
+  "next": "AS-003-04-03B-FIX01: verify exact new SSH CI including unprivileged collector preflight and session outcomes. If still failing, use sanitized category to isolate cause, do not relax security or rerun blindly.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-03C: inspect exact real OpenSSH CI result, address reproducible defects only; verify dependency digest and Android crypto compatibility before importing transport into APK. No installation, recovery or release.",
+    "next": "AS-003-04-03B-FIX01: verify exact new SSH CI including unprivileged collector preflight and session outcomes. If still failing, use sanitized category to isolate cause, do not relax security or rerun blindly.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-03C: inspect exact real OpenSSH CI result, address reproducible defects only; verify dependency digest and Android crypto compatibility before importing transport into APK. No installation, recovery or release.",
+    "next": "AS-003-04-03B-FIX01: verify exact new SSH CI including unprivileged collector preflight and session outcomes. If still failing, use sanitized category to isolate cause, do not relax security or rerun blindly.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -144,24 +144,32 @@
       }
     },
     "ssh_lab": {
-      "status": "REAL_SSH_FIXTURE_PREPARED_CI_PENDING",
+      "status": "REAL_SSH_RED_FIXTURE_PERMISSION_FIX_PENDING_CI",
       "base": "4b7adade7d3983fe03083451dd18e175ab6994de",
       "library": "com.github.mwiede:jsch:2.28.9",
       "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
       "local_limits": "15_OF_15_PASS",
       "red": "OVERFLOW_GUARD_MUTATION_FAILED",
-      "real_ssh": "FIXTURE_AUTHORED_NOT_RUN",
+      "real_ssh": "RED_50386998272_FIRST_VALID_SESSION",
       "lab_ci": "PASS_50386060485",
       "android": "NOT_INTEGRATED",
-      "dependency_integrity": "SHA256_MEASUREMENT_PREPARED_INDEPENDENT_VERIFICATION_PENDING",
-      "next": "AS-003-04-03C: inspect exact real OpenSSH CI result, address reproducible defects only; verify dependency digest and Android crypto compatibility before importing transport into APK. No installation, recovery or release.",
+      "dependency_integrity": "MEASUREMENT_PENDING_INDEPENDENT_VERIFICATION_OPEN",
+      "next": "AS-003-04-03B-FIX01: verify exact new SSH CI including unprivileged collector preflight and session outcomes. If still failing, use sanitized category to isolate cause, do not relax security or rerun blindly.",
       "lab_ci_receipt": {
         "id": 50386060485,
         "job": 155451333359,
         "source": "ab16810758af1547074a48c9dd42427fe37e1ed9",
         "conclusion": "success",
         "limits": "15_OF_15_PASS"
-      }
+      },
+      "failed_run": {
+        "id": 50386998272,
+        "job": 155454663704,
+        "source": "abf069bdb20094ec22816b5b7a0970dc3a4f45bb",
+        "conclusion": "failure",
+        "failure": "RealSshCheck.kt:23; first positive session; original failure category unavailable"
+      },
+      "fixture_permission_regression": "LOCAL_RED_MODE_0600_EXIT_2_GREEN_MODE_0644_UNPRIVILEGED_EXEC"
     }
   }
 }

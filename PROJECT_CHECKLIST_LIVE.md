@@ -228,3 +228,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Prepare isolated real OpenSSH scenarios, forced command and cleanup fixture
 - [ ] Verify actual real SSH run, receipt, dependency digest and cleanup
 - [ ] Independent dependency/source review and Android provider compatibility; POCO and release HOLD
+
+### AS-003-04-03B-FIX01
+- [x] Record failed first real SSH CI and reproduce fixture read permission defect RED/GREEN
+- [x] Fix public collector file mode; add unprivileged fixture preflight and sanitized failure category
+- [ ] Verify actual SSH CI and all session/receipt/cleanup checks; no device/release acceptance

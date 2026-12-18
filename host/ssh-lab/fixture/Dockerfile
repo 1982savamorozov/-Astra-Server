@@ -8,7 +8,7 @@ RUN printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d \
     && passwd -d astra \
     && mkdir -p /run/sshd /run/astra /opt/astra \
     && chmod 0755 /run/astra
-COPY status_snapshot.py /opt/astra/status_snapshot.py
+COPY --chmod=0644 status_snapshot.py /opt/astra/status_snapshot.py
 COPY sshd_config /etc/astra-sshd.conf
 COPY command.sh /usr/local/bin/astra-fixture
 COPY entrypoint.sh /usr/local/bin/astra-fixture-entrypoint
