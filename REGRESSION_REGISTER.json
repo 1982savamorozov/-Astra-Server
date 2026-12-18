@@ -12,6 +12,7 @@
     "boot_without_manual_launch": "PENDING_CONFIRMATION",
     "restore": "PENDING_UPDATED_ARCHIVE",
     "long_running": "NOT_ACCEPTED",
-    "battery": "NOT_RUN"
+    "battery": "PURE_JAVA_37_PASS_ANDROID_NOT_RUN",
+    "battery_integration": "NOT_RUN"
   }
 }

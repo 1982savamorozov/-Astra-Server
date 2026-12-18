@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "DOCUMENTATION_CHECKPOINT",
-      "next": "allowlisted source export and regression plan",
+      "status": "BATTERY_READER_CANDIDATE",
+      "next": "verify SDK provenance; compile Android reader; allowlisted host source export",
       "release": "HOLD"
     }
   }

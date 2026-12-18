@@ -9,7 +9,7 @@
     "scope": "OWNER_APPROVED",
     "local_host": "OPERATOR_REPORTED",
     "portable_source": "NOT_EXPORTED",
-    "battery_monitor": "NOT_IMPLEMENTED",
+    "battery_monitor": "READER_CANDIDATE_PURE_JAVA_TESTED",
     "charge_control": "NOT_CONFIRMED",
     "release": "HOLD"
   }

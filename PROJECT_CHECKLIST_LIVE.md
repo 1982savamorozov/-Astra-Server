@@ -15,3 +15,9 @@
 - [ ] Implement and test local battery monitor without ADB/root
 - [ ] Determine whether safe physical charge control is supported; do not simulate battery state
 - [ ] Review 24/72/168-hour device evidence and security; publish reviewed toolkit
+
+### AS-002-BAT-01
+- [x] Implement pure Java snapshot and execute 37 assertions
+- [x] Prepare read-only Android adapter source
+- [ ] Verify SDK, compile and test adapter on device
+- [ ] Integrate into one APK; local history, alerts and explicit background lifecycle

@@ -1,0 +1,20 @@
+# AS-002-BAT-01 — Local battery reader
+
+Candidate component for the single Astra Server Android APK (not a separate user-facing product). Pure Java data model and Android pull adapter. No dependencies, network calls, background service, charge-control action, or stored telemetry. The adapter is not yet wired into the Flutter application.
+
+The snapshot carries nullable fields, percent, degrees Celsius, millivolts, signed microamperes, raw Android status/plug flags, wall-clock and monotonic sample times. These timestamps mark collection, not sensor update time. Sticky values and current properties may have different update times. Temperature outside -100..150 C is rejected as a broad sanity bound, not a safety threshold. Current is reported with its original sign; do not infer charging from it until device calibration. Zero is distinct from unsupported. Pre-28 target apps report current fields as unavailable.
+
+## Reproduce pure Java tests (JDK 17+)
+From this directory:
+```sh
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+javac --release 8 -d "$out" src/main/java/com/atomgroup/astraserver/battery/BatterySample.java tests/BatterySampleTest.java
+java -cp "$out" com.atomgroup.astraserver.battery.BatterySampleTest
+```
+Observed locally: OpenJDK 21, 37 assertions passed. Initial compile without implementation failed as expected; this is a missing-implementation RED, not a runtime failure test. Android adapter compilation and device tests NOT RUN. The SDK found on the device has not been independently provenance-verified. No APK assembled or signed.
+
+## Integration gates
+Use a verified Android SDK, compile the adapter, verify measurements against system battery state, handle unavailable reads and vendor sign differences, then integrate via the existing Android/Flutter bridge. Design bounded local history and explicit background start/stop before enabling sampling. Keep the final app unified. Charge control remains unsupported/unverified.
+
+References: https://developer.android.com/reference/android/os/BatteryManager and https://developer.android.com/reference/android/content/Context#registerReceiver(android.content.BroadcastReceiver,%20android.content.IntentFilter).
