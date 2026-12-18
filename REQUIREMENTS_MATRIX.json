@@ -32,5 +32,12 @@
     "dynamic_network": "OPERATOR_REPORTED_EXPLICIT_INTERFACE_DISCOVERY_PASS_ENUMERATION_EACCES",
     "recovery_dispatch": "HOLD_AVF_LIST_EXIT1_VM_STATE_UNKNOWN",
     "battery_integration": "SINGLE_APK_OVERLAY_CANDIDATE_LOCAL_OVERLAY_6_PASS_FLUTTER_ANDROID_NOT_RUN"
+  },
+  "public_distribution": {
+    "objective": "OWNER_CONFIRMED_PUBLIC_DOWNLOAD",
+    "portable_defaults": "PENDING_VERIFICATION",
+    "public_evidence": "SANITIZED_ONLY",
+    "license": "AGPL-3.0",
+    "stable_release": "HOLD"
   }
 }

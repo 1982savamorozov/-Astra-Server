@@ -43,5 +43,11 @@
     "ssh_effective_config": "OPERATOR_REPORTED_READ_ONLY_PUBLICKEY_ENABLED_PASSWORD_ROOT_DISABLED_PER_KEY_RESTRICTIONS_PENDING",
     "unattended_ssh": "OPERATOR_REPORTED_TEMPORARY_RESTRICTED_SSH_11_PASS_CLEANUP",
     "persistent_observation_key": "OPERATOR_REPORTED_INSTALLED_ACTUAL_RECOVERY_SSH_AUTHENTICATED"
+  },
+  "public_distribution": {
+    "public_data_review": "PENDING_RELEASE_REVIEW",
+    "portable_defaults": "PENDING",
+    "stable_signing_upgrade": "NOT_RUN",
+    "published_apk_integrity": "NOT_RUN"
   }
 }

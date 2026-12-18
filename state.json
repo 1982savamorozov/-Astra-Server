@@ -11,5 +11,12 @@
       "next": "independent exact-revision BAT-04 and BAT-03 review, then actual affected Flutter tests/Android build/device acceptance; AVF recovery remains HOLD",
       "release": "HOLD"
     }
+  },
+  "public_distribution": {
+    "status": "OWNER_CONFIRMED_PUBLIC_DOWNLOAD",
+    "repository_visibility": "PUBLIC_VERIFIED",
+    "license": "AGPL-3.0",
+    "release": "HOLD",
+    "next": "existing BAT-03/BAT-04 independent review; release gates and portable documentation pending"
   }
 }

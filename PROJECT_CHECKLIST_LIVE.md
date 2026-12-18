@@ -148,3 +148,10 @@
 - [x] Local overlay helper and real Git fixture RED/GREEN 6/6; verify source patch includes added files
 - [ ] Independent review of exact candidate and pending BAT-03 gate; run new affected Flutter widget tests, compile Android/ARM64 integration on reviewed candidate
 - [ ] Device acceptance of readings, unavailable values, locale, accessibility and existing functionality; stable signing and release HOLD
+
+### Public distribution (owner-confirmed 2026-12-18)
+- [x] Record public download objective and public-repository data exclusions
+- [ ] Verify portable defaults, public evidence sanitization and absence of embedded owner-specific configuration or secrets
+- [ ] Document supported devices/Android versions, permissions, privacy, install/update/uninstall and known limitations
+- [ ] Verify stable signing and upgrade compatibility, independent review, real-device acceptance, complete corresponding source and upstream notices
+- [ ] Publish approved stable APK via GitHub Releases with version, SHA-256 and exact source revision; release HOLD until gates pass

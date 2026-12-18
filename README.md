@@ -26,3 +26,8 @@ Astra Server also includes a planned, separately maintained Android-host server 
 
 ### Local battery (AS-002-BAT-04)
 Candidate Android-only Battery settings page in the same APK: manual read, RU/EN, signed current and unavailable values, no added permissions, storage, network calls, background monitor or charge control. Flutter/native build and device validation pending. See [integration evidence](docs/host/AS-002-BAT-04-evidence.md). Recovery dispatch remains HOLD independently of this component.
+
+## Public downloads / Публичное скачивание
+Astra Server is intended to be freely available to everyone as an open-source Android app. Stable APK downloads are planned via [GitHub Releases](https://github.com/1982savamorozov/-Astra-Server/releases), with version, APK SHA-256, signing identity, corresponding source and installation instructions. No stable release is claimed yet; disposable CI builds are test-only.
+
+Astra Server предназначен для свободного публичного скачивания и использования, а не только для телефона владельца. Поддерживаемые устройства, ограничения Android, разрешения, установка и обновление будут документированы по результатам проверок. POCO — тестовое устройство. Стабильный релиз пока не выпущен.
