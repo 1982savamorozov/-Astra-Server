@@ -27,3 +27,6 @@ Operator-reported APK_CONTENT_REBUILD_PASS for revision 0972c7bc286b35cd78b36628
 
 ### AS-002-HOST-01
 Four native scripts collected via operator output and reconstructed hashes matched 4/4. Portable source candidate in host/native; 10 local tests PASS. Not a replacement for installed watchdog. Next: allowlisted runit and guest helper source export, authenticated read-only adapter, durable recovery limits, backup/restore and boot candidate tests. Keep host runtime unchanged and original acceptance marker intact. Independent battery probe review/signing HOLD.
+
+### AS-002-HOST-02
+Runit inventory 6/6 SHA-256 reconstruction PASS. Staging-only supervisor renderer and seven local tests in host/native. Next: collect restricted guest helper/backup source and units without keys or logs; implement authenticated read-only observation and persistent recovery limits, backup scheduler and restore tests. No active service migration. Battery probe independent review and long-duration acceptance HOLD.

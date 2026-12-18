@@ -46,3 +46,9 @@
 - [ ] Collect remaining allowlisted supervisor and guest helper sources
 - [ ] Implement/test authenticated SSH observation, bounded persistent recovery, backup restoration and boot integration
 - [ ] Independent review and isolated Android runtime validation before any live replacement
+
+### AS-002-HOST-02
+- [x] Collect six supervisor script texts and match reported SHA-256 digests
+- [x] Create inert supervisor staging renderer; 7 local tests PASS
+- [ ] Collect restricted guest helper and backup unit sources
+- [ ] Implement reviewed workers and test actual supervisor, log rotation and lifecycle in isolation

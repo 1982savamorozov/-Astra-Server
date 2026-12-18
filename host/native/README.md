@@ -20,3 +20,6 @@ Observed in isolated Linux environment: 10 tests passed, including negative subn
 - Boot: relies on Termux wake lock and services initialization; no proof of reliable first-unlock boot or whole-app termination recovery. Preserve active setup until reviewed.
 
 Next: collect allowlisted runit service definitions and restricted guest helper source, excluding keys and unrelated scripts; design authenticated read-only observation and separately authorized clock synchronization. Then backup/restore and boot candidates. No installation, signing, production changes, paid resources or release acceptance. Battery probe independent review still HOLD.
+
+## AS-002-HOST-02
+Supervisor renderer in supervisor.py returns an inert staging plan for two Astra-owned services. It does not install or activate anything. See [inventory and evidence](../../docs/host/AS-002-HOST-02-evidence.md). Seven local test methods passed. Actual worker integration, backup scheduling, runit and Android validation remain pending.

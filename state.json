@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "NATIVE_CORE_CANDIDATE_TESTED_PROBE_REVIEW_HOLD",
-      "next": "collect remaining allowlisted supervisor and guest helper source; build authenticated read-only adapter and durable recovery limits; backup/boot migration; independent probe review",
+      "status": "SUPERVISOR_STAGING_CANDIDATE_TESTED_PROBE_REVIEW_HOLD",
+      "next": "collect restricted guest helper and backup units; authenticated observation and durable recovery; backup/restore and supervisor lifecycle tests; independent probe review",
       "release": "HOLD"
     }
   }

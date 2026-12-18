@@ -23,6 +23,8 @@
     "guest_survival_during_native_restart": "OPERATOR_UPTIME_EVIDENCE_CONSISTENT",
     "probe_member_rebuild": "OPERATOR_REPORTED_PASS_3_OF_3",
     "native_source_inventory": "RECONSTRUCTED_SHA256_MATCH_4_OF_4",
-    "native_core": "LOCAL_UNITTEST_10_PASS_ANDROID_NOT_RUN"
+    "native_core": "LOCAL_UNITTEST_10_PASS_ANDROID_NOT_RUN",
+    "supervisor_source_inventory": "RECONSTRUCTED_SHA256_MATCH_6_OF_6",
+    "supervisor_renderer": "LOCAL_UNITTEST_7_PASS_RUNIT_NOT_RUN"
   }
 }
