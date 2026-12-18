@@ -297,7 +297,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 ### AS-003-INDEPENDENT-REVIEW-01 — REQUEST_CHANGES
 - [x] Record independent review of c0d16194; preserve scoped accepted components
 - [x] AS-R01: FIX01 run 50407527383 successful runtime API28/36 (12 assertions each)
-- [ ] AS-R02: exact rejected authentication evidence for A after revoke
-- [ ] AS-R03: shared helper local 3/3 PASS, legacy wrappers corrected, bound wrapper and actual cleanup receipt pending
+- [x] AS-R02: implement exact server auth receipt validator; five local fixture methods PASS; actual runtime pending
+- [x] AS-R03: all three wrappers use shared cleanup verifier; three local stubbed cases PASS; actual bound cleanup receipt pending
 - [x] AS-R04: candidate byte limit and four targeted validator tests PASS; deployment not authorized
 - [ ] Targeted independent review of fixes and dependency publisher authenticity/license inventory
+- [ ] Verify strengthened bound CI authentication and cleanup receipts on API28/36

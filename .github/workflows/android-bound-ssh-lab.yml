@@ -7,6 +7,7 @@ on:
       - 'host/android-bound-ssh-lab/**'
       - '!host/android-bound-ssh-lab/README.md'
       - 'host/ssh-lab/fixture/**'
+      - 'host/lab-support/**'
       - 'host/ssh-lab/src/main/**'
       - 'host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultFormat.java'
       - 'host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultStore.java'
@@ -32,7 +33,9 @@ jobs:
           java-version: '17'
       - name: Verify exact fixture enrollment and revocation
         working-directory: host/android-bound-ssh-lab
-        run: python3 -m unittest -v test_fixture_authorization
+        run: python3 -m unittest -v test_fixture_authorization test_ssh_auth_receipt
+      - name: Verify container cleanup receipt negative cases
+        run: bash host/lab-support/test-fixture-cleanup.sh
       - name: Build separate SSH probe
         run: |
           set -euo pipefail
@@ -63,6 +66,9 @@ jobs:
           context="$(mktemp -d)"
           trap 'rm -rf -- "$context"' EXIT
           cp host/ssh-lab/fixture/* "$context/"
+          grep -Fx "LogLevel ERROR" "$context/sshd_config"
+          sed -i 's/^LogLevel ERROR$/LogLevel VERBOSE/' "$context/sshd_config"
+          grep -Fx "LogLevel VERBOSE" "$context/sshd_config"
           cp host/native/status_snapshot.py "$context/"
           docker build --pull --iidfile "$RUNNER_TEMP/astra-bound-ssh-image" "$context"
       - name: Android API 28 runtime

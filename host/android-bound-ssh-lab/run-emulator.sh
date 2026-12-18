@@ -119,12 +119,16 @@ timeout 20s "$adb" -s emulator-5554 shell am force-stop "$package"
 processes="$(timeout 10s "$adb" -s emulator-5554 shell ps -A -o NAME | tr -d '\r')"
 if grep -Fxq "$package" <<< "$processes"; then exit 1; fi
 echo "BOUND_SSH_PROCESS_STOP_PASS api=$api"
+timeout 10s docker logs "$server" > "$client/auth-before" 2>&1
 run_phase connect 3
+timeout 10s docker logs "$server" > "$client/auth-connected" 2>&1
 timeout 10s docker exec "$server" cat /run/astra/authorized_keys > "$client/before-revoke"
 python3 "$lab/fixture_authorization.py" revoke "$client/a.pub" "$client/b.pub" "$client/before-revoke" > "$client/revoked"
 install_authorized "$client/revoked"
 echo "BOUND_SSH_REMOTE_REVOKE_EXACT_PASS api=$api"
 run_phase revoked 5
+timeout 10s docker logs "$server" > "$client/auth-revoked" 2>&1
+python3 "$lab/ssh_auth_receipt.py" "$client/auth-before" "$client/auth-connected" "$client/auth-revoked" "$client/a.pub" "$client/b.pub"
 # Local B deletion must not be confused with remote revocation.
 timeout 10s docker exec "$server" cat /run/astra/authorized_keys > "$client/after-local-delete"
 cmp "$client/revoked" "$client/after-local-delete"

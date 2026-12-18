@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-07B-REVIEW-FIX02",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_CHANGES_OPEN",
+  "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_FIX02_CI_PENDING",
   "release": "HOLD",
-  "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
+  "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
+    "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
+    "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -397,7 +397,7 @@
       }
     },
     "android_bound_ssh_lab": {
-      "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_CHANGES_OPEN",
+      "status": "BOUND_SSH_RUNTIME_PASS_SCOPED_REVIEW_FIX02_CI_PENDING",
       "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
       "source_blobs": {
         "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
@@ -423,10 +423,10 @@
         "connect": 3,
         "revoked": 5
       },
-      "ci": "PASS_50407527383_REVIEW_RECEIPT_LIMITS",
+      "ci": "FIX02_AUTH_AND_CLEANUP_RECEIPTS_PENDING",
       "device": "NOT_RUN",
-      "review": "REQUEST_CHANGES",
-      "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment.",
+      "review": "REQUEST_CHANGES_FIXES_PREPARED",
+      "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -460,6 +460,23 @@
         },
         "authentication_cause": "UNPROVEN",
         "container_absence": "WEAK_LEGACY_RECEIPT"
+      },
+      "review_fix02": {
+        "auth_receipt": {
+          "local_methods": 5,
+          "local": "PASS_SYNTHETIC_LOGS",
+          "source_blob": "172cc32b9901249479c3d08d27caf04e9e096cbf",
+          "test_blob": "746b59be4d3eab04b30c870d4e226448a2e73402",
+          "runtime": "NOT_RUN_AT_COMMIT"
+        },
+        "cleanup": {
+          "local_checks": 3,
+          "local": "PASS_STUBBED_DOCKER",
+          "source_blob": "7bcadbec7668a0e2c3bf5486cbc528448cf042cd",
+          "test_blob": "65c2c954e0996b03cb87227b34b55ef2c3cf5691",
+          "all_wrappers": "CORRECTED",
+          "runtime": "NOT_RUN_AT_COMMIT"
+        }
       }
     },
     "independent_review_01": {
@@ -473,11 +490,12 @@
         },
         "AS_R02": {
           "priority": "P2",
-          "status": "OPEN_AUTH_CAUSE"
+          "status": "FIXED_LOCAL_RECEIPT_TEST_PASS_CI_PENDING",
+          "local_methods": 5
         },
         "AS_R03": {
           "priority": "P2",
-          "status": "LEGACY_WRAPPERS_FIXED_LOCAL_STUB_TEST_PASS_BOUND_PENDING",
+          "status": "ALL_WRAPPERS_FIXED_LOCAL_STUB_TEST_PASS_CI_PENDING",
           "local_checks": 3
         },
         "AS_R04": {
@@ -487,7 +505,7 @@
         }
       },
       "reviewer_scope": "OWNER_SUPPLIED_INDEPENDENT_STATIC_REPORT",
-      "next": "AS-003-04-07B-REVIEW-FIX02: tighten bound fixture auth receipts for exact public key, integrate shared cleanup helper and run only affected bound CI; inspect actual R02/R03 evidence and obtain targeted independent re-review. AS-R04 local candidate tested, no deployment."
+      "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate."
     }
   }
 }

@@ -55,5 +55,5 @@ print("SSH_FIXTURE_UNPRIVILEGED_COLLECTOR_PASS")
 PY
 bash "$repo/host/android-bound-ssh-lab/run-emulator.sh" "$api" "$apk"
 docker rm -f "$name" >/dev/null
-! docker inspect "$name" >/dev/null 2>&1
+bash "$repo/host/lab-support/verify-container-removed.sh" "$name"
 echo "BOUND_SSH_FIXTURE_REMOVED_PASS api=$api"
