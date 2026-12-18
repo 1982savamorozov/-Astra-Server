@@ -100,3 +100,5 @@
 - [x] Prepare and locally execute disposable mounted-filesystem backup/restore trial; wrong-source negative
 - [ ] Operator execution inside Debian on configured backup mount, without modifying existing backups
 - [ ] Restricted unattended SSH and separate deployment contexts; independent review
+
+- [ ] Resolve HOST-10 temporary-directory creation failure with least-privilege isolated staging; no change to live backup permissions.

@@ -29,3 +29,12 @@ SHA-256 device_backup_trial.py: c87ad3b3bf81d852e0832f479ba165cccac87e1acfdb9f00
 Git blob: d7c668511aed98ce47a20c4133fe517191d70279
 
 Operator transfer only exact pinned verified files: backup.py, device_backup_trial.py, device_probe.py, guest.py, service.py, worker.py. Use existing strict pinned SSH and temporary guest workspace; execute trial with locally configured mount/source. Report only status markers and exit. Existing live services and backup directories remain unchanged. No unattended auth or release claim.
+
+## Operator receipt — 2026-12-18
+Tested published revision d516d8d2b5cc0b36131f563ffd1db746e794eb2e. Sanitized output:
+```
+worker.py: OK
+MOUNT_PREFLIGHT=PASS
+MOUNT_WRITE=FAIL
+```
+Interactive passphrase prompt reported. No backup/restore success or cleanup marker. Source matches mount and capacity preflight; temporary-directory creation raised OSError, exact errno unavailable. No inference of physical disk failure or confirmed permission denial. Next inspect effective access and service identity read-only. Retain protected mount and existing backup directory permissions. Do not escalate trial automatically.

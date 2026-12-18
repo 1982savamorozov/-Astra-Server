@@ -54,3 +54,6 @@ Read-only device_probe.py prepared and exercised locally: guest root-mount posit
 
 ### AS-002-HOST-09 — operator receipt and AS-002-HOST-10 preparation
 Operator reported verified probe download, native 5/5 PASS, guest 5/5 PASS, both exit 0, manual pinned SSH with passphrase successful. Device preflight complete at operator-evidence level. New device_backup_trial.py exercised locally on root filesystem with exact base modules: six PASS markers, wrong-source negative exit 1. Next execute disposable guest trial on configured mount without elevated permissions or existing backup writes. Actual device write/restore, unattended restricted SSH, runit lifecycle, recovery and independent review remain HOLD.
+
+### AS-002-HOST-10 — device trial blocked
+Operator reported MOUNT_PREFLIGHT=PASS and MOUNT_WRITE=FAIL on the pinned trial. The trial stopped at temporary directory creation before backup or restore. Exact OSError not reported; permissions, read-only mount or other filesystem restriction remain possible. Next read-only inspection of mount flags, directory ownership/mode, effective access and existing backup service identity. Do not change permissions, run downloaded code as root, or retry until cause is established. Release HOLD.
