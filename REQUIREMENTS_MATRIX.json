@@ -39,5 +39,14 @@
     "public_evidence": "SANITIZED_ONLY",
     "license": "AGPL-3.0",
     "stable_release": "HOLD"
+  },
+  "smartphone_server": {
+    "objective": "OWNER_CONFIRMED_PRIMARY_AUTONOMOUS_SERVER_WITH_SINGLE_MANAGEMENT_APK",
+    "reference_device": "POCO_TEST_PLATFORM",
+    "local_runtime": "EXISTING_TERMUX_DEBIAN_AVF",
+    "local_management": "PENDING_INTEGRATION",
+    "workload_management": "PENDING_VERIFICATION",
+    "autonomous_boot_recovery": "HOLD_AVF_UNKNOWN",
+    "stability": "PENDING_ACCEPTANCE"
   }
 }

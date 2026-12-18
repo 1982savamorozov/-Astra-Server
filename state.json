@@ -18,5 +18,12 @@
     "license": "AGPL-3.0",
     "release": "HOLD",
     "next": "existing BAT-03/BAT-04 independent review; release gates and portable documentation pending"
+  },
+  "smartphone_server": {
+    "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
+    "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
+    "next": "existing BAT-03/BAT-04 independent review, then integrated build and local management acceptance",
+    "recovery": "HOLD",
+    "release": "HOLD"
   }
 }

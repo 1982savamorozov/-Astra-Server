@@ -99,3 +99,6 @@ Owner instructed proceed to next stage; AVF error classification deferred, recov
 
 ### Public distribution policy — owner clarification 2026-12-18
 Owner confirmed public repository and intended download availability for everyone. Public visibility and AGPL-3.0 metadata verified via GitHub; release workflow currently manual dispatch and disposable test signing. Documentation only: public portable product, sanitized public evidence, stable signing and corresponding source requirements recorded. No build, device or live service change. Prior BAT-03/BAT-04 independent review remains next; AVF recovery remains HOLD. Stable release HOLD.
+
+### Primary smartphone server outcome — owner clarification 2026-12-18
+Owner explicitly defined the final product as a full usable server on POCO with an application to manage it. Recorded as the primary end-to-end acceptance objective, compatible with the existing public product, single APK and native/guest separation. Management scope and acceptance checklist clarified; implementation, UI bridge, real workloads, autonomous boot/recovery and full stability not yet verified. No architecture replacement or live changes. Continue existing BAT-03/BAT-04 independent review before new affected build; AVF recovery and stable release HOLD.

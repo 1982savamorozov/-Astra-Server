@@ -49,5 +49,12 @@
     "portable_defaults": "PENDING",
     "stable_signing_upgrade": "NOT_RUN",
     "published_apk_integrity": "NOT_RUN"
+  },
+  "smartphone_server": {
+    "single_apk_local_management": "NOT_RUN",
+    "workload_lifecycle": "NOT_RUN",
+    "offline_independent_operation": "PENDING_END_TO_END",
+    "full_workload_restore": "NOT_RUN",
+    "long_running_acceptance": "PENDING_24_72_168_HOUR_EVIDENCE"
   }
 }

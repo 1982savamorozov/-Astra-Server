@@ -155,3 +155,12 @@
 - [ ] Document supported devices/Android versions, permissions, privacy, install/update/uninstall and known limitations
 - [ ] Verify stable signing and upgrade compatibility, independent review, real-device acceptance, complete corresponding source and upstream notices
 - [ ] Publish approved stable APK via GitHub Releases with version, SHA-256 and exact source revision; release HOLD until gates pass
+
+### End-to-end smartphone server acceptance (owner objective 2026-12-18)
+- [x] Record primary objective: autonomous POCO Linux server managed through the single Astra Server APK
+- [ ] Verify local authenticated management connection and host/guest status distinction, including unknown/offline states
+- [ ] Integrate actual monitoring, authorized service/workload management, logs and SSH/SFTP in the single UI; verify permission boundaries
+- [ ] Verify configuration and workload-data backup/restore with documented coverage and safe rollback
+- [ ] Verify local service operation without UI, PC, external VPS or internet; verify supported boot/restart/recovery and explicitly document unsupported cases
+- [ ] Verify battery/thermal/storage observability and resource use; charge-control support must be proven or marked unavailable
+- [ ] Complete existing 24/72/168-hour stability evidence, real device acceptance and independent review before claiming autonomous-server readiness
