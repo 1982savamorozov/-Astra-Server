@@ -158,6 +158,10 @@
         {
           "old": "                    \"takeOpenedLink\" -> {\n",
           "new": "                    \"astraBatterySnapshot\" -> {\n                        if (method.arguments != null) {\n                            result.error(\"BATTERY_ARGUMENTS\", null, null)\n                        } else {\n                            try {\n                                val sample = com.atomgroup.astraserver.battery.AndroidBatteryReader.read(applicationContext)\n                                result.success(mapOf<String, Any?>(\n                                    \"present\" to sample.present,\n                                    \"levelPercent\" to sample.levelPercent,\n                                    \"temperatureC\" to sample.temperatureC,\n                                    \"voltageMv\" to sample.voltageMv,\n                                    \"currentUa\" to sample.currentUa,\n                                    \"averageCurrentUa\" to sample.averageCurrentUa,\n                                    \"status\" to sample.status,\n                                    \"plugged\" to sample.plugged,\n                                    \"wallTimeMs\" to sample.wallTimeMs,\n                                    \"elapsedTimeMs\" to sample.elapsedTimeMs,\n                                ))\n                            } catch (_: RuntimeException) {\n                                result.error(\"BATTERY_UNAVAILABLE\", null, null)\n                            }\n                        }\n                    }\n                    \"takeOpenedLink\" -> {\n"
+        },
+        {
+          "old": "private val INTERNAL_BROADCAST_PERMISSION = \"tech.lolli.toolbox.permission.INTERNAL_BROADCAST\"",
+          "new": "private val INTERNAL_BROADCAST_PERMISSION = \"com.atomgroup.astraserver.permission.INTERNAL_BROADCAST\""
         }
       ]
     },
@@ -171,6 +175,28 @@
         {
           "old": "        // A tab of its own rather than a row leading out of the general\n",
           "new": "        if (isAndroid)\n          SettingsNode.leaf(\n            id: 'app.astraBattery',\n            title: l10n.localeName.startsWith('ru') ? 'Батарея' : 'Battery',\n            icon: Icons.battery_std,\n            keywords: 'battery temperature voltage current батарея заряд температура',\n            page: () => const AstraBatteryPage(),\n          ),\n        // A tab of its own rather than a row leading out of the general\n"
+        }
+      ]
+    },
+    "android/app/src/main/AndroidManifest.xml": {
+      "blob": "020924ce7c49323bc7148612f1f179db97e50635",
+      "operations": [
+        {
+          "old": "<permission\n        android:name=\"tech.lolli.toolbox.permission.INTERNAL_BROADCAST\"\n        android:protectionLevel=\"signature\" />",
+          "new": "<permission\n        android:name=\"com.atomgroup.astraserver.permission.INTERNAL_BROADCAST\"\n        android:protectionLevel=\"signature\" />"
+        },
+        {
+          "old": "<uses-permission android:name=\"tech.lolli.toolbox.permission.INTERNAL_BROADCAST\" />",
+          "new": "<uses-permission android:name=\"com.atomgroup.astraserver.permission.INTERNAL_BROADCAST\" />"
+        }
+      ]
+    },
+    "android/app/src/main/kotlin/tech/lolli/toolbox/ForegroundService.kt": {
+      "blob": "62af694dc5c9948521e73fc41d77d7401fa7cb9e",
+      "operations": [
+        {
+          "old": "sendBroadcast(stopAllIntent, \"tech.lolli.toolbox.permission.INTERNAL_BROADCAST\")",
+          "new": "sendBroadcast(stopAllIntent, \"com.atomgroup.astraserver.permission.INTERNAL_BROADCAST\")"
         }
       ]
     }

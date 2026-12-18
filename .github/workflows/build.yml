@@ -25,6 +25,7 @@ jobs:
           set -euo pipefail
           python3 -m unittest -v test_overlay_additions
           python3 apply_personal.py upstream
+          python3 verify_android_identity.py upstream
           git -C upstream add -N -- android/app/src/main/java/com/atomgroup/astraserver/battery/AndroidBatteryReader.java android/app/src/main/java/com/atomgroup/astraserver/battery/BatterySample.java lib/view/page/setting/astra_battery.dart test/widget/astra_battery_page_test.dart
           git -C upstream diff --check
           mkdir -p result

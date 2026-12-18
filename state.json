@@ -7,8 +7,8 @@
   "next": "review battery integrated candidate and run new affected build, not repeat baseline",
   "parallel_tasks": {
     "AS002": {
-      "status": "BAT04_SINGLE_APK_BATTERY_OVERLAY_PREPARED_LOCAL_6_PASS",
-      "next": "independent exact-revision BAT-04 and BAT-03 review, then actual affected Flutter tests/Android build/device acceptance; AVF recovery remains HOLD",
+      "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
+      "next": "independent BAT-03/BAT-04 including FIX01 review, then affected integration CI and device acceptance",
       "release": "HOLD"
     }
   },
@@ -31,12 +31,22 @@
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
-    "pr_reviews": 0
+    "pr_reviews": 0,
+    "bat04_fix01_base": "dee533ce0636447297bc0da1ead21bc138ec00a0"
   },
   "documentation_continuity": {
     "status": "CANONICAL_GITHUB_HANDOFF_POLICY_RECORDED",
     "next": "existing independent BAT-03/BAT-04 review remains next; documentation consolidation before stable release",
     "release_documentation_review": "PENDING",
     "history_rewrite": "NOT_AUTHORIZED"
+  },
+  "battery_fix01": {
+    "status": "FIX01_DEVELOPER_STATIC_GREEN_8_OF_8",
+    "base": "dee533ce0636447297bc0da1ead21bc138ec00a0",
+    "old_static": "3_OF_8",
+    "new_static": "8_OF_8",
+    "ci": "NOT_RUN",
+    "device": "NOT_RUN",
+    "independent_review": "HOLD"
   }
 }

@@ -174,3 +174,8 @@
 - [ ] Verify a new maintainer can recover the exact current task and build/test/release instructions from GitHub without chat history
 
 No history rewrite or deletion is authorized; the current independent battery review, recovery and release gates are unchanged.
+
+### AS-002-BAT-04-FIX01
+- [x] Reproduce inherited custom signature permission mismatch and patch declaration/request/sender/receiver; developer exact-source static RED 3/8, GREEN 8/8
+- [ ] Execute new post-overlay identity check and affected Android build after independent review; verify merged manifest, side-by-side installation and protected broadcast behavior
+- [ ] Review remaining identifiers/deep links; independent battery review and stable release HOLD

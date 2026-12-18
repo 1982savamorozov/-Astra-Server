@@ -49,6 +49,15 @@
       "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
       "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
       "pr_reviews": 0
+    },
+    "android_internal_permission": {
+      "status": "FIX01_DEVELOPER_STATIC_GREEN_8_OF_8",
+      "base": "dee533ce0636447297bc0da1ead21bc138ec00a0",
+      "old_static": "3_OF_8",
+      "new_static": "8_OF_8",
+      "ci": "NOT_RUN",
+      "device": "NOT_RUN",
+      "independent_review": "HOLD"
     }
   },
   "public_distribution": {
