@@ -19,3 +19,7 @@ Use the manually dispatched **Astra Server ARM64 test build** in Actions. It che
 Based on [ServerBox at 5f808fec62b85d22a403725646f488ca9e0ea537](https://github.com/lollipopkit/ServerBox/tree/5f808fec62b85d22a403725646f488ca9e0ea537) by lollipopkit and contributors. Original notices and AGPL-3.0 retained. The complete corresponding source is the pinned upstream tree plus its pinned recursive submodules, this overlay and build scripts; provide complete corresponding source and notices with any binary distribution. No affiliation with OpenAI or the upstream authors is claimed. Name uniqueness is not established.
 
 Android package: com.atomgroup.astraserver (separate installation intended, not yet tested).
+
+## Autonomous Android host (AS-002)
+
+Astra Server also includes a planned, separately maintained Android-host server toolkit for local Termux and Debian AVF operation. POCO M6 Pro is a test device, not a required product dependency. See [host checkpoint](docs/host/AS-002.md). Device trials are not a public release or proof of compatibility on other phones. No root, external VPS, or mandatory internet connection for local services.

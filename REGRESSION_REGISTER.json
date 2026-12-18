@@ -3,5 +3,15 @@
   "ssh_sftp": "NOT_RUN",
   "monitoring": "NOT_RUN",
   "side_by_side": "NOT_RUN",
-  "diagnostics": "NOT_RUN"
+  "diagnostics": "NOT_RUN",
+  "AS002": {
+    "dynamic_network": "OPERATOR_REPORTED_PASS",
+    "clock_sync": "OPERATOR_REPORTED_PASS",
+    "config_archive_integrity": "OPERATOR_REPORTED_PASS",
+    "authenticated_health": "PENDING",
+    "boot_without_manual_launch": "PENDING_CONFIRMATION",
+    "restore": "PENDING_UPDATED_ARCHIVE",
+    "long_running": "NOT_ACCEPTED",
+    "battery": "NOT_RUN"
+  }
 }

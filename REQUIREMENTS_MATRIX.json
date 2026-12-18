@@ -4,5 +4,13 @@
   "diagnostic_uploads_disabled": "PENDING_RUNTIME",
   "arm64": "NOT_RUN",
   "ssh_sftp": "NOT_RUN",
-  "release": "HOLD"
+  "release": "HOLD",
+  "AS002": {
+    "scope": "OWNER_APPROVED",
+    "local_host": "OPERATOR_REPORTED",
+    "portable_source": "NOT_EXPORTED",
+    "battery_monitor": "NOT_IMPLEMENTED",
+    "charge_control": "NOT_CONFIRMED",
+    "release": "HOLD"
+  }
 }

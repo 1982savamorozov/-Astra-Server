@@ -6,3 +6,12 @@
 - [ ] Independent review
 - [ ] Poco install, SSH/SFTP, monitoring, systemd, localization, no promotional UI or diagnostic uploads
 - [ ] Stable signing and public release
+
+## AS-002 — autonomous host toolkit
+- [x] Record owner-approved scope in Astra Server
+- [ ] Export exact deployed scripts using a sensitive-data allowlist; review and normalize portable source
+- [ ] Verify watchdog discovery, authenticated health check, recovery, clock access control and boot behavior with regressions
+- [ ] Verify configuration backup restoration; design application-data backup
+- [ ] Implement and test local battery monitor without ADB/root
+- [ ] Determine whether safe physical charge control is supported; do not simulate battery state
+- [ ] Review 24/72/168-hour device evidence and security; publish reviewed toolkit

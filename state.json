@@ -4,5 +4,12 @@
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
   "status": "BUILD_PREPARED",
   "release": "HOLD",
-  "next": "manual CI dispatch"
+  "next": "manual CI dispatch",
+  "parallel_tasks": {
+    "AS002": {
+      "status": "DOCUMENTATION_CHECKPOINT",
+      "next": "allowlisted source export and regression plan",
+      "release": "HOLD"
+    }
+  }
 }
