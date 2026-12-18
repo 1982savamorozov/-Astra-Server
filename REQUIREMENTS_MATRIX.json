@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-05A: dependency authenticity/security/license review and isolated Android real-SSH integration candidate (separate lab package, disposable loopback fixture, no real credentials). Preserve proven primitive and JVM evidence. Design separate restricted status credential lifecycle and verify actual Android SSH sessions before product transport integration; no POCO or production deployment without applicable gates.",
+    "next": "AS-003-04-05B: inspect exact Android SSH CI build, nine cases per API and server receipts/cleanup; investigate actual failures only. Independent authenticity/review and secure credential implementation remain mandatory before product transport import.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -305,6 +305,33 @@
         "jsch_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
         "bc_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
       }
+    },
+    "android_ssh_lab": {
+      "status": "ANDROID_REAL_SSH_CANDIDATE_PREPARED_CI_PENDING",
+      "base": "8793d1192771c634156c7bdf5b6cca86efc3417e",
+      "source_blobs": {
+        "decoder": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
+        "peer": "1f8ec09f68bcc21b717d174d6b3bdb70b00b66b2",
+        "limits": "e6c442f54a6f4ee677155331e69499d0a6b91e4f"
+      },
+      "receipt_validator": {
+        "positive": 3,
+        "negative": 13,
+        "local": "PASS",
+        "source_blob": "91a85a893e30eee30533096a18064b6e243b6024",
+        "test_blob": "10c4d02e487976147a2b009de8fc4e0a1370d887"
+      },
+      "dependency_authenticity": "OPEN_BC_THIRD_PARTY_DIGEST_CORROBORATION_ONLY",
+      "review": "DEVELOPER_SCREENING_NOT_INDEPENDENT",
+      "credential_lifecycle": "DESIGN_ONLY",
+      "api_targets": [
+        28,
+        36
+      ],
+      "expected_cases_per_api": 9,
+      "ci": "NOT_RUN_AT_COMMIT",
+      "device": "NOT_RUN",
+      "next": "AS-003-04-05B: inspect exact Android SSH CI build, nine cases per API and server receipts/cleanup; investigate actual failures only. Independent authenticity/review and secure credential implementation remain mandatory before product transport import."
     }
   }
 }
