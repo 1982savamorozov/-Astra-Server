@@ -24,3 +24,6 @@ Guest monotonic uptime is consistent with survival of the native supervisor rest
 
 ### AS-002-BAT-03 repeat build receipt
 Operator-reported APK_CONTENT_REBUILD_PASS for revision 0972c7bc286b35cd78b36628c02573a8e16ccb06. Three member payloads match byte for byte; whole-archive reproducibility not established. Independent review AS-002-BAT-03-REVIEW-01 remains pending; no further identical builds required. Signing and installation HOLD. Parallel next step: read-only collection of explicitly allowlisted native host source files, compare with earlier local digests, inspect for device-specific values before publishing normalized source. Host runtime and AS-001 release gates unchanged.
+
+### AS-002-HOST-01
+Four native scripts collected via operator output and reconstructed hashes matched 4/4. Portable source candidate in host/native; 10 local tests PASS. Not a replacement for installed watchdog. Next: allowlisted runit and guest helper source export, authenticated read-only adapter, durable recovery limits, backup/restore and boot candidate tests. Keep host runtime unchanged and original acceptance marker intact. Independent battery probe review/signing HOLD.

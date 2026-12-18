@@ -1,0 +1,22 @@
+# AS-002-HOST-01 — native host core candidate
+
+Scope: portable discovery and pure watchdog policy, NOT a deployable service. Python standard library only. No private device values, SSH identities, live configuration, raw logs or backups. The four existing native scripts were supplied by the device operator; their reconstructed text SHA-256 matched all four reported digests locally. The originals are not published.
+
+Discovery accepts an explicitly configured Linux interface and observed guest suffix. Only IPv4 /24 subnets within 10/8 are supported. Output is an address candidate, never proof of peer identity. A fixed guest suffix is an AVF implementation assumption, not a supported cross-device contract. Unsupported layouts fail closed. No network scan.
+
+Policy distinguishes discovery failure, unreachable transport, banner-only, auth failure and authenticated observations. Defaults: 3 consecutive unreachable samples, 300 s minimum interval, 3 attempts per in-memory failure episode. Successful authentication resets the budget; banner and address changes do not. This module only returns decisions. It does not authenticate, launch activities or adjust clocks. The budget is NOT durable across process restarts. A production integration must handle persistent restart limits, trusted local peer identification, independent clock status and application health, and refuse recovery on host-key/authentication failure. No runtime recovery claim.
+
+Reproduce local tests:
+```sh
+cd host/native
+python3 -m unittest -v test_host
+```
+Observed in isolated Linux environment: 10 tests passed, including negative subnet and address cases, monotonic timing, failure classification, bounded retry and address changes. Android ioctl and real SSH/recovery not exercised. No RED execution claimed.
+
+## Audit of deployed scripts (not deployed changes)
+- Discovery: suffix inferred from prior observations; validate candidate and verify a separately provisioned pinned host key.
+- Watchdog: banner-only UP can mask authentication/clock errors; one recovery attempt blocks further attempts until a banner returns. New core separates observations and supports bounded retry decisions, but the live script is unchanged.
+- Config backup: same-day snapshot can be stale; no explicit interprocess lock, possible concurrent target race; omits some supervisor configuration; archive integrity is not restoration. Need a complete allowlist, lock, atomic publication, retention and isolated restore tests. Never copy unrelated boot scripts or credential-containing configurations into the public repo.
+- Boot: relies on Termux wake lock and services initialization; no proof of reliable first-unlock boot or whole-app termination recovery. Preserve active setup until reviewed.
+
+Next: collect allowlisted runit service definitions and restricted guest helper source, excluding keys and unrelated scripts; design authenticated read-only observation and separately authorized clock synchronization. Then backup/restore and boot candidates. No installation, signing, production changes, paid resources or release acceptance. Battery probe independent review still HOLD.

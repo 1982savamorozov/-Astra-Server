@@ -39,3 +39,10 @@
 
   - [x] Record guest uptime evidence spanning observed native restart (operator-reported)
   - [ ] Correlate reported internet loss with local log gaps and Android exit history; establish cause
+
+### AS-002-HOST-01
+- [x] Collect four native script texts and match reported SHA-256 digests
+- [x] Prepare portable AVF candidate discovery and pure watchdog policy; 10 local tests PASS
+- [ ] Collect remaining allowlisted supervisor and guest helper sources
+- [ ] Implement/test authenticated SSH observation, bounded persistent recovery, backup restoration and boot integration
+- [ ] Independent review and isolated Android runtime validation before any live replacement
