@@ -12,3 +12,5 @@
 
 ## Boundaries
 No dependency download, Android build, new unit-test execution or independent review in this environment. No claim that official compatibility guarantees compilation. Verify run and APK receipt separately. No release or live service change.
+
+2026-12-18 AS-003-02-FIX01: real CI run 50381404043, job 155434847265, source 28332b7f9921184982adc531ffb2cbf0e0f99573 completed failure. Checkout/JDK/Gradle download and SHA-256 PASS, then sdkmanager: command not found, exit 127; compile/unit tests/lint/APK/signature/upload skipped. Changed only SDK invocation to executable ${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager, the absolute-path approach used in prior successful pinned ServerBox setup action; no new dependencies or SDK version change. New scoped push CI result pending; no GREEN claimed until actual run succeeds. Release and independent review remain HOLD.

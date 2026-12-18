@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-02",
+  "task": "AS-003-02-FIX01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "BUILD_PREFLIGHT_PATCHED_CI_RESULT_PENDING",
+  "status": "SDKMANAGER_PATH_FIX_CI_PENDING",
   "release": "HOLD",
-  "next": "verify native-build run for exact candidate; inspect tests/lint/APK evidence; independent review and device acceptance",
+  "next": "verify FIX01 scoped push run; inspect actual build/test/lint/artifact",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "verify native-build run for exact candidate; inspect tests/lint/APK evidence; independent review and device acceptance",
+    "next": "verify FIX01 scoped push run; inspect actual build/test/lint/artifact",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -50,7 +50,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "BUILD_PREFLIGHT_PATCHED_CI_RESULT_PENDING",
+    "status": "SDKMANAGER_PATH_FIX_CI_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -58,12 +58,19 @@
     "android_build": "NOT_VERIFIED",
     "device": "NOT_RUN",
     "independent_review": "HOLD",
-    "next": "verify native-build run for exact candidate; inspect tests/lint/APK evidence; independent review and device acceptance",
+    "next": "verify FIX01 scoped push run; inspect actual build/test/lint/artifact",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
     "gradle": "8.13",
     "gradle_distribution_checksum": "OFFICIAL_VALUE_MATCH",
-    "ci": "NOT_VERIFIED_AT_PUBLICATION"
+    "ci": "RED_50381404043_EXIT_127_FIX01_PENDING",
+    "first_run": {
+      "id": 50381404043,
+      "job": 155434847265,
+      "source": "28332b7f9921184982adc531ffb2cbf0e0f99573",
+      "conclusion": "failure",
+      "failure": "sdkmanager command not found; Gradle SHA-256 PASS"
+    }
   }
 }

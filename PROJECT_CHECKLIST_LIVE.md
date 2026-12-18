@@ -194,3 +194,6 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Prepare narrowly scoped branch test CI and artifact signature/identity/permissions/SHA checks; no main merge
 - [ ] Verify actual run, Gradle tests/lint/build and artifact receipt on exact source SHA
 - [ ] Independent native source/adapter review, resolved dependency integrity, real device acceptance; release/recovery HOLD
+
+- [x] Diagnose first actual CI failure: sdkmanager not on PATH; apply minimal absolute-path fix
+- [ ] Verify FIX01 CI run; previous run failed before compilation
