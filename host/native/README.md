@@ -47,3 +47,6 @@ Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m 
 
 ## AS-002-HOST-09 receipt / HOST-10 preparation
 Operator reported both capability probes PASS (5/5 each) and manual pinned SSH. Unattended auth remains pending. `device_backup_trial.py` is an explicitly invoked disposable local trial, using a fresh temporary directory on the configured mount and separate local state. No live backup directories or keys are read. Locally tested on root filesystem; actual guest trial pending. See [trial evidence](../../docs/host/AS-002-HOST-10-evidence.md).
+
+## AS-002-HOST-10-FIX01
+`device_backup_trial.py` accepts optional `--workspace` pointing to an empty, canonical, private 0700, operator-owned direct child of the verified mount named astra-stage-XXXXXXXX. The parent mount remains protected. Provisioning is separate, never done by Python; no automatic sudo or permission changes. The trial cleans its own nested temporary directory, not the supplied workspace. Local unprivileged RED/GREEN and negative tests recorded; actual device retry pending. See [evidence](../../docs/host/AS-002-HOST-10-evidence.md).

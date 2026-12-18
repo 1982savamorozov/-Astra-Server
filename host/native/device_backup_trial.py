@@ -1,6 +1,9 @@
 """One disposable guest-local backup trial; never uses existing backup directories."""
 import argparse
 import json
+import os
+import re
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -12,14 +15,34 @@ from guest import stage_restore
 from worker import Schedule
 
 
-def trial(mount, expected):
+def trial_workspace(mount, workspace):
+    """Accept only a new, empty, operator-owned private child of the mount."""
+    mount, path = Path(mount), Path(workspace)
+    if (path.parent != mount or not re.fullmatch(r'astra-stage-[A-Za-z0-9]{8}', path.name)
+            or path.resolve(strict=True) != path or os.path.ismount(path)):
+        raise ValueError('INVALID_TRIAL_WORKSPACE')
+    info = path.lstat()
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid()
+            or stat.S_IMODE(info.st_mode) != 0o700 or info.st_dev != mount.stat().st_dev
+            or any(path.iterdir())):
+        raise ValueError('INVALID_TRIAL_WORKSPACE')
+    return path
+
+
+def trial(mount, expected, workspace=None):
     if mount_probe(mount, expected) != (True, True):
         print('MOUNT_PREFLIGHT=FAIL')
         return 1
     print('MOUNT_PREFLIGHT=PASS', flush=True)
     try:
-        disk = tempfile.TemporaryDirectory(prefix='astra-trial-', dir=mount)
-    except OSError:
+        parent = mount if workspace is None else trial_workspace(mount, workspace)
+    except (OSError, ValueError):
+        print('WORKSPACE=FAIL')
+        return 1
+    try:
+        disk = tempfile.TemporaryDirectory(prefix='astra-trial-', dir=parent)
+    except OSError as exc:
+        print('MOUNT_WRITE_ERRNO=' + str(exc.errno))
         print('MOUNT_WRITE=FAIL')
         return 1
     with disk as d, tempfile.TemporaryDirectory(prefix='astra-state-') as local:
@@ -65,9 +88,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mount')
     parser.add_argument('expected_source')
+    parser.add_argument('--workspace')
     args = parser.parse_args()
     try:
-        sys.exit(trial(args.mount, args.expected_source))
+        sys.exit(trial(args.mount, args.expected_source, args.workspace))
     except Exception:
         print('TRIAL=FAIL')
         sys.exit(1)

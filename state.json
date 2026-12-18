@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST10_DEVICE_MOUNT_WRITE_BLOCKED",
-      "next": "read-only mount flags, ownership, effective access and existing backup service identity; establish cause before isolated trial provisioning",
+      "status": "HOST10_FIX01_LOCAL_UNPRIVILEGED_PASS_DEVICE_RETRY_PENDING",
+      "next": "operator explicitly provisions isolated private staging child with existing Debian sudo rights; unprivileged device backup/restore and empty workspace cleanup",
       "release": "HOLD"
     }
   }

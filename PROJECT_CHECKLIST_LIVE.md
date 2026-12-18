@@ -102,3 +102,8 @@
 - [ ] Restricted unattended SSH and separate deployment contexts; independent review
 
 - [ ] Resolve HOST-10 temporary-directory creation failure with least-privilege isolated staging; no change to live backup permissions.
+
+### AS-002-HOST-10-FIX01
+- [x] Diagnose mount permission mismatch; reproduce locally with unprivileged user
+- [x] Add validated workspace and execute real local unprivileged backup/restore; preserve parent permissions and reject unsuitable workspaces
+- [ ] Operator explicitly provision disposable workspace, run device trial unprivileged and remove empty staging directory; no existing backup changes
