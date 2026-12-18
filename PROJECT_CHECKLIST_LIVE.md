@@ -260,4 +260,5 @@ No history rewrite or deletion is authorized; the current independent battery re
 
 ### AS-003-04-04A-FIX03
 - [x] Implement explicit shared AVD directory and preflight discovery receipt
-- [ ] Verify exact emulator runtime CI; stop for approach review if failed
+- [x] Inspect FIX03 exact log: AVD discovery/boot/install and API28 seven primitive assertions observed PASS; workflow receipt FAIL; API36 skipped
+- [ ] HOLD: owner-approved revised approach to instrumentation receipt and API36 acceptance; no fourth retry
