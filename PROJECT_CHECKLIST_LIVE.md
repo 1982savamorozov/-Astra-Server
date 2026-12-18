@@ -303,4 +303,7 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Targeted independent review of AS-R01..R04 fixes and dependency publisher authenticity/license inventory
 - [x] Verify strengthened bound CI authentication and cleanup receipts on API28/36 (50409030671; 24 Android assertions + exact OpenSSH auth and cleanup receipts)
 - [x] Add isolated full-module native host-pin validation workflow for AS-R04 (no full Android suite rerun)
-- [ ] Verify native-pin-validation CI receipt
+- [x] Verify native-pin-validation full-module CI receipt (50410432422; 4/4 PASS)
+- [x] Confirm AS-R01..AS-R04 fixes have scoped runtime/full-module CI evidence
+- [ ] Obtain targeted independent reviewer PASS for exact remediation delta
+- [ ] Product APK integration and physical POCO/device lifecycle acceptance remain blocked

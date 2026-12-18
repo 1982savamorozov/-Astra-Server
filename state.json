@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-07C",
+  "task": "AS-003-04-07D",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "BOUND_SSH_RUNTIME_AND_AUTH_CLEANUP_PASS_SCOPED_AS_R04_CI_PENDING",
+  "status": "AS_R01_R04_FIXES_SCOPED_CI_PASS_TARGETED_INDEPENDENT_REVIEW_PENDING",
   "release": "HOLD",
-  "next": "AS-003-04-07C: inspect isolated native pin validation workflow for AS-R04, then submit exact FIX01/FIX02/FIX03 diffs and CI receipts for targeted independent re-review. Do not integrate into main APK, provision POCO or enable recovery until independent review, dependency provenance, lifecycle and device gates close.",
+  "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-07C: inspect isolated native pin validation workflow for AS-R04, then submit exact FIX01/FIX02/FIX03 diffs and CI receipts for targeted independent re-review. Do not integrate into main APK, provision POCO or enable recovery until independent review, dependency provenance, lifecycle and device gates close.",
+    "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-07C: inspect isolated native pin validation workflow for AS-R04, then submit exact FIX01/FIX02/FIX03 diffs and CI receipts for targeted independent re-review. Do not integrate into main APK, provision POCO or enable recovery until independent review, dependency provenance, lifecycle and device gates close.",
+    "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -397,7 +397,7 @@
       }
     },
     "android_bound_ssh_lab": {
-      "status": "BOUND_SSH_RUNTIME_AND_AUTH_CLEANUP_PASS_SCOPED_AS_R04_CI_PENDING",
+      "status": "AS_R01_R04_FIXES_SCOPED_CI_PASS_TARGETED_INDEPENDENT_REVIEW_PENDING",
       "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
       "source_blobs": {
         "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
@@ -423,10 +423,30 @@
         "connect": 3,
         "revoked": 5
       },
-      "ci": "PASS_50409030671",
+      "ci": {
+        "bound_ssh": {
+          "id": 50409030671,
+          "job": 155530489045,
+          "source": "b8afb575f811ab53aa7e0fe6ca73210c6efad2de",
+          "conclusion": "success",
+          "api28": "12_OF_12",
+          "api36": "12_OF_12",
+          "auth_fingerprint_receipt": "PASS_BOTH_APIS",
+          "container_absence": "PASS_BOTH_APIS",
+          "app_cleanup": "PASS_BOTH_APIS"
+        },
+        "native_pin": {
+          "id": 50410432422,
+          "job": 155535208778,
+          "source": "0baa261eccd670556e8d1a142ec5335fb458bffc",
+          "conclusion": "success",
+          "test": "host/native/test_pin_limit.py",
+          "methods": 4
+        }
+      },
       "device": "NOT_RUN",
       "review": "REQUEST_CHANGES_TARGETED_REVIEW_PENDING",
-      "next": "AS-003-04-07C: inspect isolated native pin validation workflow for AS-R04, then submit exact FIX01/FIX02/FIX03 diffs and CI receipts for targeted independent re-review. Do not integrate into main APK, provision POCO or enable recovery until independent review, dependency provenance, lifecycle and device gates close.",
+      "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -521,7 +541,17 @@
         "test": "54cc4caf434b5a8e9f92b301b2be47af5b1ae322",
         "local_tests": 4,
         "full_module_ci": "PENDING"
-      }
+      },
+      "findings": {
+        "AS_R01": "FIXED_RUNTIME_PASS",
+        "AS_R02": "FIXED_REAL_OPENSSH_AUTH_RECEIPT_PASS",
+        "AS_R03": "FIXED_EXACT_DOCKER_ABSENCE_RECEIPT_PASS",
+        "AS_R04": "FIXED_FULL_MODULE_VALIDATOR_4_OF_4_CI_PASS"
+      },
+      "independent_review": "REQUEST_CHANGES_ORIGINAL_TARGETED_RE_REVIEW_PENDING",
+      "product_integration": "BLOCKED",
+      "physical_poco": "NOT_RUN",
+      "release": "HOLD"
     },
     "independent_review_01": {
       "reviewed_source": "c0d16194d6e24dd71855d2f536503926a9c3a336",
@@ -530,26 +560,26 @@
       "findings": {
         "AS_R01": {
           "priority": "P1",
-          "status": "FIXED_RUNTIME_PASS_REVIEW_PENDING"
+          "status": "FIXED_RUNTIME_PASS_TARGETED_REVIEW_PENDING"
         },
         "AS_R02": {
           "priority": "P2",
-          "status": "FIXED_RUNTIME_AUTH_RECEIPT_PASS_REVIEW_PENDING",
+          "status": "FIXED_REAL_OPENSSH_AUTH_RECEIPT_PASS_TARGETED_REVIEW_PENDING",
           "local_methods": 5
         },
         "AS_R03": {
           "priority": "P2",
-          "status": "FIXED_RUNTIME_CLEANUP_RECEIPT_PASS_REVIEW_PENDING",
+          "status": "FIXED_EXACT_DOCKER_ABSENCE_RECEIPT_PASS_TARGETED_REVIEW_PENDING",
           "local_checks": 3
         },
         "AS_R04": {
           "priority": "P2",
-          "status": "FIXED_LOCAL_FULL_MODULE_CI_PENDING",
+          "status": "FIXED_FULL_MODULE_VALIDATOR_4_OF_4_CI_PASS_TARGETED_REVIEW_PENDING",
           "local_checks": 4
         }
       },
       "reviewer_scope": "OWNER_SUPPLIED_INDEPENDENT_STATIC_REPORT",
-      "next": "AS-003-04-07B-REVIEW-FIX02: inspect actual CI for API28/36 complete 4+3+5 runtime assertions plus BOUND_SSH_AUTH_RECEIPT_PASS and verified container absence, local/remote separation and app cleanup. Obtain targeted independent review of AS-R01 through AS-R04 and new receipts; retain product/release/recovery HOLD and dependency provenance gate."
+      "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD."
     }
   }
 }
