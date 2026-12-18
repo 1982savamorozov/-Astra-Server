@@ -206,3 +206,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 
 - [x] Inspect existing observer command boundary: /usr/bin/true only; no workload health claim
 - [ ] AS-003-04 isolated read-only status contract and authenticated transport selection; do not broaden existing key or deploy before review/acceptance
+
+### AS-003-04-01 isolated status contract
+- [x] Implement fixed read-only Linux resource snapshot and validate local candidate (10/10)
+- [ ] Strict Kotlin status consumer, bounded authenticated transport selection and cross-language fixtures
+- [ ] Review separate status credential and peer pin, test real device only after authorization; no changes to current observer or recovery

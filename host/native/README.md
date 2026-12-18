@@ -77,3 +77,6 @@ Existing legacy watchdog requests Android Terminal activity startup on repeated 
 
 ### HOST-14 AVF capability receipt
 Operator reported AVF binary present but list exit 1. Trusted VM state remains UNKNOWN; exact reason not established because diagnostic output was suppressed. No automatic dispatch enabled. One error-category probe only; if restricted, retain observation-only and continue other independent work. Do not equate SSH failure or unsuccessful listing with VM absence.
+
+## AS-003-04-01 isolated status candidate
+`status_snapshot.py` emits the bounded version-1 resource snapshot defined in [evidence](../../docs/host/AS-003-04-01-evidence.md). From this directory: `python3 -m unittest -v test_status_snapshot`. Local 10/10 PASS; no authentication, service health, installation or deployment. Scope is a label, not proof of guest identity. Do not modify the existing observer key or forced command.

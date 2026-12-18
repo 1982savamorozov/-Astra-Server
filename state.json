@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-03",
+  "task": "AS-003-04-01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "NATIVE_APK_DEVELOPER_BINARY_INSPECTION_PASS_REVIEW_HOLD",
+  "status": "LOCAL_STATUS_CONTRACT_CANDIDATE_10_PASS",
   "release": "HOLD",
-  "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
+  "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
+    "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "independent native/adapter/dependency review; later authorized device acceptance; isolated read-only status contract preparation",
+    "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -101,6 +101,19 @@
       "manifest": "PASS_SCOPED_WITH_DUMP_PROTECTED_PROFILEINSTALLER",
       "dex_headers": "PASS_5",
       "expected_dex_descriptors": "PASS_6_NOT_SOURCE_EQUIVALENCE"
+    },
+    "status_contract": {
+      "status": "LOCAL_STATUS_CONTRACT_CANDIDATE_10_PASS",
+      "base": "b354de7baff5a071a49c6372508a1274e70c3dfb",
+      "protocol_version": 1,
+      "local_tests": "10_OF_10_PASS",
+      "source_blob": "bf7cdf93b83891939c1ba4fccca35a945be523cb",
+      "test_blob": "f87a45db1012e621b5e258d4ea8f170e276dda12",
+      "transport": "NOT_IMPLEMENTED",
+      "android_consumer": "NOT_IMPLEMENTED",
+      "device": "NOT_RUN",
+      "independent_review": "HOLD",
+      "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates"
     }
   }
 }

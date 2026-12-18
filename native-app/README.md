@@ -20,3 +20,6 @@ CI tests, lint, compilation, debug APK verification and upload succeeded for exa
 
 ## Actual artifact verification
 Downloaded exact CI artifact and locally verified archive/APK SHA-256, v2 RSA signature and protected content digest, tamper rejection, signed manifest and DEX header checks. See [AS-003-03 evidence](../docs/host/AS-003-03-evidence.md). Not independent source review or device acceptance.
+
+## AS-003-04 status integration preparation
+An isolated Python Linux status collector/validator exists in host/native/status_snapshot.py. The app does not yet consume it; authenticated transport, strict Kotlin decoder and device validation remain pending. No new app permissions or APK build for this host-only change.
