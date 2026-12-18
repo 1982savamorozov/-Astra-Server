@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "HOST10_FIX01_LOCAL_UNPRIVILEGED_PASS_DEVICE_RETRY_PENDING",
-      "next": "operator explicitly provisions isolated private staging child with existing Debian sudo rights; unprivileged device backup/restore and empty workspace cleanup",
+      "status": "HOST10_DEVICE_ISOLATED_BACKUP_RESTORE_OPERATOR_PASS",
+      "next": "AS-002-HOST-11 read-only effective SSH preflight, isolated restricted credential design and runit lifecycle; independent review",
       "release": "HOLD"
     }
   }

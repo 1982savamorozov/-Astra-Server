@@ -98,12 +98,17 @@
 
 ### AS-002-HOST-10
 - [x] Prepare and locally execute disposable mounted-filesystem backup/restore trial; wrong-source negative
-- [ ] Operator execution inside Debian on configured backup mount, without modifying existing backups
+- [x] Operator execution inside Debian on configured backup mount, without modifying existing backups (operator-reported PASS)
 - [ ] Restricted unattended SSH and separate deployment contexts; independent review
 
-- [ ] Resolve HOST-10 temporary-directory creation failure with least-privilege isolated staging; no change to live backup permissions.
+- [x] Resolve HOST-10 temporary-directory creation failure with least-privilege isolated staging; no change to live backup permissions (operator-reported PASS).
 
 ### AS-002-HOST-10-FIX01
 - [x] Diagnose mount permission mismatch; reproduce locally with unprivileged user
 - [x] Add validated workspace and execute real local unprivileged backup/restore; preserve parent permissions and reject unsuitable workspaces
-- [ ] Operator explicitly provision disposable workspace, run device trial unprivileged and remove empty staging directory; no existing backup changes
+- [x] Operator explicitly provision disposable workspace, run device trial unprivileged and remove empty staging directory; no existing backup changes (operator-reported 8/8 PASS)
+
+### AS-002-HOST-11
+- [ ] Inspect existing SSH effective configuration read-only; verify pin uniqueness and key authentication support without exporting identity material
+- [ ] Design and verify isolated restricted unattended credential and negative authentication tests before any live authorization change
+- [ ] Real isolated runit lifecycle, recovery dispatch gates and independent review

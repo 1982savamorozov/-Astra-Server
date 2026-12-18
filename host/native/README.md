@@ -50,3 +50,6 @@ Operator reported both capability probes PASS (5/5 each) and manual pinned SSH. 
 
 ## AS-002-HOST-10-FIX01
 `device_backup_trial.py` accepts optional `--workspace` pointing to an empty, canonical, private 0700, operator-owned direct child of the verified mount named astra-stage-XXXXXXXX. The parent mount remains protected. Provisioning is separate, never done by Python; no automatic sudo or permission changes. The trial cleans its own nested temporary directory, not the supplied workspace. Local unprivileged RED/GREEN and negative tests recorded; actual device retry pending. See [evidence](../../docs/host/AS-002-HOST-10-evidence.md).
+
+## AS-002-HOST-10-FIX01 device receipt
+Operator reported six source digests and eight PASS markers for the disposable guest trial, including unchanged parent permissions and empty staging removal. See updated [evidence](../../docs/host/AS-002-HOST-10-evidence.md). This does not activate the backup service or establish unattended SSH. Next HOST-11 read-only effective SSH configuration preflight, restricted credential design and isolated lifecycle tests.

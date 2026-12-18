@@ -56,3 +56,23 @@ SHA-256:
 - negative.log 520cb588e82106231172844cc3819a4996a230b6eb6a94cc0e885c01ab74eb04
 
 Device procedure: operator explicitly authorizes creating a fresh private staging child on verified mount with existing Debian sudo rights. Only trusted system mktemp/chown/rmdir commands may run with sudo; no downloaded code runs as root. No permission changes to mount or existing backups, no sudoers edits. If existing permissions do not allow provisioning or empty-directory cleanup, stop and report; never recursively delete an unknown directory. Device acceptance and release HOLD.
+
+## FIX01 — device receipt (2026-12-18)
+Operator-provided terminal output, pinned revision f96d8430c260c61155847a426501f13d6889d2db. All six source checksum lines reported OK. Sanitized result:
+```
+backup.py: OK
+device_backup_trial.py: OK
+device_probe.py: OK
+guest.py: OK
+service.py: OK
+worker.py: OK
+MOUNT_PREFLIGHT=PASS
+MOUNT_WRITE=PASS
+BACKUP_CLI=PASS
+NO_DUPLICATE=PASS
+RESTORE_CONTENT=PASS
+TRIAL_CLEANUP=PASS
+MOUNT_PERMISSIONS_UNCHANGED=PASS
+STAGE_REMOVED=PASS
+```
+Manual pinned SSH with passphrase. Isolated fixture backup and content restore on configured guest mount reported successful. Parent ownership/mode check passed; scope is the disposable fixture, not full production archive restoration, metadata replay, power-loss, device hardware health or migration. No separately printed exit code in receipt; all expected markers present. Operator evidence, not independent review. No repeat required without changed relevant source or new acceptance need. Release HOLD.
