@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "AS-003-04-04A-FIX02: inspect actual CI logs for libpulse0 preflight, emulator boot and API28/36 crypto assertions. Do not retry blindly; if three fixes fail, review approach before proceeding. No Android integration before required gates.",
+    "next": "AS-003-04-04A-FIX03: inspect exact CI results for AVD_DISCOVERY_PASS, emulator boot and API28/API36 crypto checks. On failure stop this approach for owner-approved review of alternatives; do not lower security or device gates.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -219,7 +219,7 @@
       }
     },
     "android_crypto_lab": {
-      "status": "ANDROID_EMULATOR_MISSING_LIBPULSE_FIX_PENDING_CI",
+      "status": "ANDROID_AVD_DISCOVERY_FIX03_PENDING_CI",
       "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
       "jsch": "2.28.9",
       "bc": "1.87",
@@ -229,14 +229,14 @@
       "dependency_authenticity": "OPEN",
       "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
       "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
-      "android_ci": "BUILD_PASS_EMULATOR_LOADER_RED_RUNTIME_NOT_RUN",
+      "android_ci": "BUILD_PASS_LIBPULSE_PASS_KVM_PASS_AVD_DISCOVERY_RED",
       "api_targets": [
         28,
         36
       ],
       "runtime_assertions": 7,
       "device": "NOT_RUN",
-      "next": "AS-003-04-04A-FIX02: inspect actual CI logs for libpulse0 preflight, emulator boot and API28/36 crypto assertions. Do not retry blindly; if three fixes fail, review approach before proceeding. No Android integration before required gates.",
+      "next": "AS-003-04-04A-FIX03: inspect exact CI results for AVD_DISCOVERY_PASS, emulator boot and API28/API36 crypto checks. On failure stop this approach for owner-approved review of alternatives; do not lower security or device gates.",
       "failed_run": {
         "id": 50393674915,
         "job": 155477960397,
@@ -253,7 +253,16 @@
         "conclusion": "failure",
         "failure": "qemu-system-x86_64 missing libpulse.so.0; exit 127; API36 skipped"
       },
-      "runner_fix": "UBUNTU_LIBPULSE0_ONLY"
+      "runner_fix": "LIBPULSE0_VERIFIED_EXPLICIT_AVD_HOME_CANDIDATE",
+      "fix02_run": {
+        "id": 50396726208,
+        "job": 155488521215,
+        "source": "0916c6e8f88c2317f8f890fd4a5a87f2508dc15d",
+        "conclusion": "failure",
+        "failure": "Unknown AVD name; ini not found; API36 skipped",
+        "duration_seconds": 153
+      },
+      "attempt": 3
     }
   }
 }

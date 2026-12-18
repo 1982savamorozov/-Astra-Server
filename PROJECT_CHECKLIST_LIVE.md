@@ -256,4 +256,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 
 ### AS-003-04-04A-FIX02
 - [x] Verify missing library package from Ubuntu official file list; add temporary runner-only libpulse0 installation and presence check
-- [ ] Verify actual API28/36 runtime results; no Android compatibility claim before PASS
+- [x] Verify libpulse installation and KVM availability; new AVD discovery failure recorded
+
+### AS-003-04-04A-FIX03
+- [x] Implement explicit shared AVD directory and preflight discovery receipt
+- [ ] Verify exact emulator runtime CI; stop for approach review if failed

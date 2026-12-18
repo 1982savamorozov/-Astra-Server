@@ -18,7 +18,20 @@ name="astra-crypto-$api"
 log="$RUNNER_TEMP/emulator-$api.log"
 "$emu" -version
 "$emu" -accel-check
-echo no | "$avdmanager" create avd --force --name "$name" --package "$image"
+# Use one explicit directory for modern and legacy Android SDK tools.
+export ANDROID_SDK_HOME="$RUNNER_TEMP/astra-android-$api"
+export ANDROID_USER_HOME="$ANDROID_SDK_HOME/.android"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+timeout 60s "$avdmanager" create avd --force --name "$name" --package "$image" --path "$ANDROID_AVD_HOME/$name.avd" <<< no
+if [[ ! -s "$ANDROID_AVD_HOME/$name.ini" || ! -s "$ANDROID_AVD_HOME/$name.avd/config.ini" ]]; then
+    echo "AVD_CREATION_RECEIPT_MISSING api=$api"
+    exit 1
+fi
+grep -Fx "path=$ANDROID_AVD_HOME/$name.avd" "$ANDROID_AVD_HOME/$name.ini"
+"$emu" -list-avds | grep -Fx "$name"
+echo "AVD_DISCOVERY_PASS api=$api"
 timeout 20s "$adb" start-server
 "$emu" -avd "$name" -port 5554 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel on > "$log" 2>&1 &
 pid=$!
