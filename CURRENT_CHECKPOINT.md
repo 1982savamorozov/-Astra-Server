@@ -30,3 +30,6 @@ Four native scripts collected via operator output and reconstructed hashes match
 
 ### AS-002-HOST-02
 Runit inventory 6/6 SHA-256 reconstruction PASS. Staging-only supervisor renderer and seven local tests in host/native. Next: collect restricted guest helper/backup source and units without keys or logs; implement authenticated read-only observation and persistent recovery limits, backup scheduler and restore tests. No active service migration. Battery probe independent review and long-duration acceptance HOLD.
+
+### AS-002-HOST-03
+Five guest helper/unit texts reconstructed, SHA-256 matched 5/5; Bash syntax PASS 3/3. Added pure clock decision and isolated regular-file restore candidate, 7 Linux unittest methods PASS. No live restore, clock mutation, install, scheduler integration or full APK integration. Next: reviewed authenticated read-only observation and durable recovery budget; portable backup writer/scheduler and metadata-preserving restore design; then integrate workers in disabled supervisor staging. Independent battery review and release HOLD.

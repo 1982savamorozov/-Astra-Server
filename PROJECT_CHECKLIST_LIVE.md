@@ -50,5 +50,11 @@
 ### AS-002-HOST-02
 - [x] Collect six supervisor script texts and match reported SHA-256 digests
 - [x] Create inert supervisor staging renderer; 7 local tests PASS
-- [ ] Collect restricted guest helper and backup unit sources
+- [x] Collect restricted guest helper and backup unit sources
 - [ ] Implement reviewed workers and test actual supervisor, log rotation and lifecycle in isolation
+
+### AS-002-HOST-03
+- [x] Match five guest scripts/units against operator SHA-256; Bash syntax check
+- [x] Pure clock policy and isolated allowlisted regular-file restore; 7 local tests PASS
+- [ ] Authenticated observation, durable recovery, portable snapshot writer and scheduler
+- [ ] Metadata-preserving restore, actual device and independent review; one APK integration

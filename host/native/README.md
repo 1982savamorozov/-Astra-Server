@@ -23,3 +23,6 @@ Next: collect allowlisted runit service definitions and restricted guest helper 
 
 ## AS-002-HOST-02
 Supervisor renderer in supervisor.py returns an inert staging plan for two Astra-owned services. It does not install or activate anything. See [inventory and evidence](../../docs/host/AS-002-HOST-02-evidence.md). Seven local test methods passed. Actual worker integration, backup scheduling, runit and Android validation remain pending.
+
+## AS-002-HOST-03
+Guest policy and isolated restore candidate in guest.py. Reproduce: `python3 -m unittest -v test_guest`. Restore only explicitly allowed regular files from administrator-controlled immutable local snapshots into a new private staging directory. No live destination, metadata replay, archive-defined links or arbitrary archive support. Proposed clock decisions do not change time; trusted SSH context, runtime timeout and privilege integration still required. See [evidence](../../docs/host/AS-002-HOST-03-evidence.md).

@@ -25,6 +25,9 @@
     "native_source_inventory": "RECONSTRUCTED_SHA256_MATCH_4_OF_4",
     "native_core": "LOCAL_UNITTEST_10_PASS_ANDROID_NOT_RUN",
     "supervisor_source_inventory": "RECONSTRUCTED_SHA256_MATCH_6_OF_6",
-    "supervisor_renderer": "LOCAL_UNITTEST_7_PASS_RUNIT_NOT_RUN"
+    "supervisor_renderer": "LOCAL_UNITTEST_7_PASS_RUNIT_NOT_RUN",
+    "guest_source_inventory": "RECONSTRUCTED_SHA256_MATCH_5_OF_5",
+    "guest_shell_syntax": "PASS_3_OF_3",
+    "guest_policy_restore": "LOCAL_UNITTEST_7_PASS_LIVE_NOT_RUN"
   }
 }

@@ -7,8 +7,8 @@
   "next": "manual CI dispatch",
   "parallel_tasks": {
     "AS002": {
-      "status": "SUPERVISOR_STAGING_CANDIDATE_TESTED_PROBE_REVIEW_HOLD",
-      "next": "collect restricted guest helper and backup units; authenticated observation and durable recovery; backup/restore and supervisor lifecycle tests; independent probe review",
+      "status": "GUEST_POLICY_STAGED_RESTORE_TESTED_PROBE_REVIEW_HOLD",
+      "next": "authenticated read-only SSH observation, durable recovery limits, portable backup writer/scheduler and worker integration; independent probe review",
       "release": "HOLD"
     }
   }
