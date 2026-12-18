@@ -23,3 +23,6 @@ Downloaded exact CI artifact and locally verified archive/APK SHA-256, v2 RSA si
 
 ## AS-003-04 status integration preparation
 An isolated Python Linux status collector/validator exists in host/native/status_snapshot.py. The app does not yet consume it; authenticated transport, strict Kotlin decoder and device validation remain pending. No new app permissions or APK build for this host-only change.
+
+## AS-003-04-02 status decoder
+The app sources now contain a bounded flat v1 Linux status decoder; no UI or network integration yet. Shared fixtures are exercised by Python and Kotlin, see [evidence](../docs/host/AS-003-04-02-evidence.md). mwiede/jsch is a candidate only; transport selection and Android compatibility/security acceptance pending.

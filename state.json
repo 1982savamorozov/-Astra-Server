@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-01",
+  "task": "AS-003-04-02",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "LOCAL_STATUS_CONTRACT_CANDIDATE_10_PASS",
+  "status": "KOTLIN_DECODER_LOCAL_CROSS_LANGUAGE_PASS",
   "release": "HOLD",
-  "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates",
+  "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates",
+    "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -60,7 +60,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "HOLD",
-    "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates",
+    "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -114,6 +114,26 @@
       "device": "NOT_RUN",
       "independent_review": "HOLD",
       "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates"
+    },
+    "status_decoder": {
+      "status": "KOTLIN_DECODER_LOCAL_CROSS_LANGUAGE_PASS",
+      "base": "b5a7fada16230e6570ab8dff162aec489c21b38f",
+      "shared_fixtures": "28_OF_28_BOTH_LANGUAGES",
+      "kotlin_boundary": "2_OF_2",
+      "live_local_producer": "PASS",
+      "red": "DUPLICATE_GUARD_MUTATION_FAILED_AS_EXPECTED",
+      "blobs": {
+        "native-app/app/src/main/java/com/atomgroup/astraserver/LinuxStatus.kt": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
+        "native-app/app/src/test/java/com/atomgroup/astraserver/StatusFixtureCheck.kt": "c14e2650c25a5f391830b092523bc4f025feeece",
+        "native-app/app/src/test/java/com/atomgroup/astraserver/LinuxStatusTest.kt": "95c239fd532f30480a9f8508709a68b1ffcde963",
+        "host/native/test_status_fixtures.py": "23b812452d25acba889b8be82e30904b120601ab",
+        "native-app/app/src/test/resources/status-v1-fixtures.tsv": "bdfd753741bb2745f0f1be486fbe997eede26360"
+      },
+      "transport": "CANDIDATES_ONLY_NOT_IMPLEMENTED",
+      "gradle": "PENDING_AFFECTED_CI",
+      "device": "NOT_RUN",
+      "independent_review": "HOLD",
+      "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open."
     }
   }
 }

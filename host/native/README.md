@@ -80,3 +80,6 @@ Operator reported AVF binary present but list exit 1. Trusted VM state remains U
 
 ## AS-003-04-01 isolated status candidate
 `status_snapshot.py` emits the bounded version-1 resource snapshot defined in [evidence](../../docs/host/AS-003-04-01-evidence.md). From this directory: `python3 -m unittest -v test_status_snapshot`. Local 10/10 PASS; no authentication, service health, installation or deployment. Scope is a label, not proof of guest identity. Do not modify the existing observer key or forced command.
+
+## Shared v1 fixtures
+Run `python3 -m unittest -v test_status_fixtures` from host/native. The same 28 cases are consumed by the native Kotlin test. Existing producer unchanged.

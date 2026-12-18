@@ -211,3 +211,8 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Implement fixed read-only Linux resource snapshot and validate local candidate (10/10)
 - [ ] Strict Kotlin status consumer, bounded authenticated transport selection and cross-language fixtures
 - [ ] Review separate status credential and peer pin, test real device only after authorization; no changes to current observer or recovery
+
+### AS-003-04-02 strict status consumer
+- [x] Kotlin strict v1 decoder; Python/Kotlin shared 28/28 fixtures, 2 byte checks and live local producer-to-decoder PASS
+- [ ] Verify affected native CI, JUnit wrapper, lint and APK; select exact reviewed SSH transport and implement bounded authenticated adapter
+- [ ] Independent review and authorized device acceptance; no deployment or existing SSH changes
