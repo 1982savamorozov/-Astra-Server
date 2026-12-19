@@ -1,0 +1,24 @@
+Port 2222
+ListenAddress 0.0.0.0
+AddressFamily inet
+HostKey /run/astra/host
+PidFile /run/astra/sshd.pid
+AuthorizedKeysFile .ssh/authorized_keys
+StrictModes yes
+AllowUsers astra-termux astra-debian
+PermitRootLogin no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UsePAM no
+DisableForwarding yes
+PermitTTY no
+PermitUserRC no
+PermitUserEnvironment no
+MaxAuthTries 2
+MaxSessions 1
+LoginGraceTime 15
+LogLevel ERROR
+Subsystem sftp internal-sftp

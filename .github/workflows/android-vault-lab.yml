@@ -1,0 +1,73 @@
+name: Astra Server isolated Android vault lab
+on:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'host/android-vault-lab/**'
+      - '!host/android-vault-lab/README.md'
+      - 'scripts/ci/**'
+      - '.github/workflows/android-vault-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-vault-lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  vault-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Verify authenticated envelope on JVM
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vault-check"
+          javac --release 17 -d "$RUNNER_TEMP/vault-check" host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultFormat.java host/android-vault-lab/tests/VaultFormatCheck.java
+          java -cp "$RUNNER_TEMP/vault-check" com.atomgroup.astraserver.vaultlab.VaultFormatCheck
+      - name: Build separate vault probe
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-vault-lab --no-daemon --dependency-verification=strict :app:assembleDebug
+          apk=host/android-vault-lab/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
+          if grep -Fq android.permission.INTERNET "$RUNNER_TEMP/probe-permissions.txt"; then exit 1; fi
+          sha256sum "$apk"
+      - name: Install missing emulator runtime library
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          dpkg-query -W libpulse0
+          test -r /usr/lib/x86_64-linux-gnu/libpulse.so.0
+          echo EMULATOR_LIBPULSE_PRESENT
+      - name: Android API 28 runtime
+        run: bash host/android-vault-lab/run-emulator.sh 28 host/android-vault-lab/app/build/outputs/apk/debug/app-debug.apk
+      - name: Android API 36 runtime
+        run: bash host/android-vault-lab/run-emulator.sh 36 host/android-vault-lab/app/build/outputs/apk/debug/app-debug.apk
+      - name: Collect Gradle dependency and license evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-vault-lab "$RUNNER_TEMP/astra-gradle-evidence"
+          mkdir -p "$RUNNER_TEMP/astra-gradle-upload"
+          cp -a "$RUNNER_TEMP/astra-gradle-evidence/." "$RUNNER_TEMP/astra-gradle-upload/"
+      - name: Verify committed Gradle pins remain unchanged
+        run: bash scripts/ci/check-gradle-pins.sh host/android-vault-lab app/gradle.lockfile
+      - name: Upload Gradle dependency evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-DEPENDENCY-EVIDENCE-android-vault-lab
+          path: ${{ runner.temp }}/astra-gradle-upload/
+          if-no-files-found: warn
+          retention-days: 7

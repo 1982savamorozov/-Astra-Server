@@ -1,8 +1,1704 @@
 {
   "project": "Astra Server",
-  "task": "AS-001",
+  "task": "AS-003-04-16-SSH-SFTP",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "BUILD_PREPARED",
+  "status": "MANAGEMENT_INTEGRATION_PASS",
   "release": "HOLD",
-  "next": "manual CI dispatch"
+  "next": "AS-003-04-16 SSH/SFTP design; owner decision required on interactive arbitrary-command terminal because AGENTS.md forbids arbitrary shell. SFTP and typed SSH operations may proceed under existing policy. No main, POCO, production, live restore or release.",
+  "parallel_tasks": {
+    "AS002": {
+      "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
+      "next": "retain host toolkit evidence; native UI integration via AS-003; AVF recovery HOLD",
+      "release": "HOLD"
+    }
+  },
+  "public_distribution": {
+    "status": "OWNER_CONFIRMED_PUBLIC_DOWNLOAD",
+    "repository_visibility": "PUBLIC_VERIFIED",
+    "license": "AGPL-3.0",
+    "release": "HOLD",
+    "next": "native app acceptance and stable release gates"
+  },
+  "smartphone_server": {
+    "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
+    "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
+    "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
+    "recovery": "HOLD",
+    "release": "HOLD"
+  },
+  "review_gate": {
+    "status": "AS_R01_R08_SCOPED_PASS_PRODUCT_RUNTIME_PASS",
+    "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
+    "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
+    "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
+    "pr_reviews": 2,
+    "bat04_fix01_base": "dee533ce0636447297bc0da1ead21bc138ec00a0",
+    "native_source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+    "artifact_inspection": "DEVELOPER_BINARY_INSPECTION_PASS",
+    "targeted_remediation_review": {
+      "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+      "reviewer": "1982savamorozov",
+      "reviewer_id": 318956676,
+      "review_id": 6420000478,
+      "review_type": "COMMENTED",
+      "reviewed_head": "5fed929c2d3fba3104c116ff17d211d9aab12011",
+      "reviewed_at": "2026-12-19T00:02:44Z",
+      "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478",
+      "scope": "AS-R01..AS-R04 only; not approval of the full 195-file PR",
+      "results": {
+        "AS_R01": "PASS",
+        "AS_R02": "PASS",
+        "AS_R03": "PASS",
+        "AS_R04": "PASS"
+      },
+      "ci_runs": [
+        50407527383,
+        50409030671,
+        50410432422
+      ]
+    },
+    "build_chain_review_08a": {
+      "source": "OWNER_SUPPLIED_REVIEW_REPORT_IN_CHAT",
+      "reviewed_head": "9f65587ec015abc72bacbbc0870385035debb20a",
+      "verdict": "REQUEST_CHANGES",
+      "p0": 0,
+      "findings": {
+        "AS_R05": {
+          "priority": "P1",
+          "status": "OPEN",
+          "summary": "Gradle 8.13 used by six workflows; official release notes list 12 security advisories, including critical/high issues."
+        },
+        "AS_R06": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "Kotlin Gradle Plugin 2.3.10 is affected by CVE-2026-53914; patched line starts at 2.4.20-Beta1."
+        },
+        "AS_R07": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "Digest enforcement is inconsistent: Android Crypto logs BC digest without enforcing it; JVM SSH logs JSch digest without enforcing it."
+        },
+        "AS_R08": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "No complete resolved product/test dependency graphs, dependency verification metadata, and full transitive license inventory."
+        }
+      },
+      "scoped_results": {
+        "android_kotlin_compose": "PASS_SCOPED",
+        "battery_adapter": "PASS_SCOPED",
+        "lab_dependency_source_isolation": "PASS",
+        "licensing": "PASS_SCOPED_INVENTORY_INCOMPLETE",
+        "ssh_product_integration": "HOLD",
+        "binary_apk_independent_inspection": "NOT_CONFIRMED"
+      },
+      "prior_AS_R01_R04": "RETAIN_SCOPED_ACCEPTANCE_PASS_NO_REPEAT",
+      "native_ci": {
+        "run_id": 50384992202,
+        "source": "4b7adade7d3983fe03083451dd18e175ab6994de",
+        "result": "SUCCESS_ALREADY_VERIFIED_NO_RERUN"
+      },
+      "formal_github_review_published": false,
+      "code_or_workflow_changes": false,
+      "ci_reruns": false,
+      "physical_poco": "NOT_RUN",
+      "release": "HOLD",
+      "proposed_remediation": {
+        "gradle": "8.14.9",
+        "gradle_distribution_sha256": "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff",
+        "gradle_distribution": "binary-only ZIP",
+        "agp": "8.13.2_KEEP_PENDING_COMPATIBILITY_TEST",
+        "kotlin_gradle_plugin": "2.4.21",
+        "compose_compiler_plugin": "2.4.21",
+        "r8": "9.1.31",
+        "r8_override_required_reason": "Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embeds R8 8.13.19",
+        "status": "PROPOSED_NOT_APPLIED_AT_REVIEW_TIME"
+      },
+      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
+    },
+    "targeted_build_chain_acceptance": {
+      "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+      "review_id": 6423770863,
+      "reviewer": "1982savamorozov",
+      "reviewer_id": 318956676,
+      "reviewed_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+      "review_type": "COMMENTED",
+      "reviewed_at": "2026-12-19T13:05:45Z",
+      "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6423770863",
+      "results": {
+        "AS_R05": "PASS",
+        "AS_R06": "PASS",
+        "AS_R07": "PASS",
+        "AS_R08": "PASS"
+      },
+      "scope": "Only AS-R05..AS-R08. Not PR-wide approval or release acceptance.",
+      "limitation": "ZIP artifacts not locally unpacked by reviewer; logs, sources, metadata and recorded evidence independently verified."
+    }
+  },
+  "documentation_continuity": {
+    "status": "PROVENANCE_RECEIPT_RECORDED",
+    "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
+    "release_documentation_review": "PENDING",
+    "history_rewrite": "NOT_AUTHORIZED"
+  },
+  "battery_fix01": {
+    "status": "FIX01_DEVELOPER_STATIC_GREEN_8_OF_8",
+    "base": "dee533ce0636447297bc0da1ead21bc138ec00a0",
+    "old_static": "3_OF_8",
+    "new_static": "8_OF_8",
+    "ci": "NOT_RUN",
+    "device": "NOT_RUN",
+    "independent_review": "HOLD"
+  },
+  "AS003": {
+    "status": "MANAGEMENT_INTEGRATION_PASS",
+    "base": "fda77da4561a815f8b2df04b7022d3c281690352",
+    "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
+    "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
+    "host_toolkit": "UNCHANGED",
+    "android_build": "PASS_CI",
+    "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
+    "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
+    "next": "Start AS-003-04-16 SSH/SFTP design. Multiple profiles for local Termux, Debian AVF and remote servers; separate app-generated per-profile keys in Vault; host-key pinning; Tailscale-compatible endpoints; bounded SFTP. Do not import Termux private keys. Current AGENTS.md forbids arbitrary shell; do not implement interactive arbitrary-command terminal until the owner resolves that conflict. No main, POCO, production, live restore or release.",
+    "release": "HOLD",
+    "kotlin": "2.4.21",
+    "agp": "8.13.2",
+    "gradle": "8.14.9",
+    "gradle_distribution_checksum": "OFFICIAL_VALUE_MATCH",
+    "ci": "GREEN_50381615166",
+    "first_run": {
+      "id": 50381404043,
+      "job": 155434847265,
+      "source": "28332b7f9921184982adc531ffb2cbf0e0f99573",
+      "conclusion": "failure",
+      "failure": "sdkmanager command not found; Gradle SHA-256 PASS"
+    },
+    "unit_tests": "PASS_CI",
+    "lint": "PASS_CI",
+    "apk_checks": "PASS_CI",
+    "successful_run": {
+      "id": 50381615166,
+      "job": 155435609654,
+      "source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+      "conclusion": "success",
+      "artifact_id": 17264262264,
+      "artifact_name": "Astra-Server-NATIVE-TEST",
+      "artifact_archive_sha256": "1958dc2d0a8408bf485eefdbaa54dc868e9bfcc67e6182bca3d6d731defeb38a",
+      "artifact_size_bytes": 9183976,
+      "expires_at": "2026-12-25T20:29:24Z"
+    },
+    "artifact_independent_inspection": "DEVELOPER_LOCAL_BINARY_CRYPTO_MANIFEST_INSPECTION_PASS_NOT_INDEPENDENT_REVIEW",
+    "artifact_inspection": {
+      "source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
+      "artifact_id": 17264262264,
+      "apk_sha256": "c1a18f0709974ed650aa4f605707aeaa84c7287db10eadff2557a55a34b22add",
+      "apk_size_bytes": 26087117,
+      "debug_certificate_sha256": "da5c672886a7141e0393f039b33d7fe6d1c4ace5e2055f971a04922aef606da7",
+      "apk_v2_signature": "PASS_RSA_PKCS1_SHA256_AND_CONTENT_DIGEST",
+      "tamper": "REJECTED",
+      "zip_crc": "PASS_111_APK_ENTRIES",
+      "manifest": "PASS_SCOPED_WITH_DUMP_PROTECTED_PROFILEINSTALLER",
+      "dex_headers": "PASS_5",
+      "expected_dex_descriptors": "PASS_6_NOT_SOURCE_EQUIVALENCE"
+    },
+    "status_contract": {
+      "status": "LOCAL_STATUS_CONTRACT_CANDIDATE_10_PASS",
+      "base": "b354de7baff5a071a49c6372508a1274e70c3dfb",
+      "protocol_version": 1,
+      "local_tests": "10_OF_10_PASS",
+      "source_blob": "bf7cdf93b83891939c1ba4fccca35a945be523cb",
+      "test_blob": "f87a45db1012e621b5e258d4ea8f170e276dda12",
+      "transport": "NOT_IMPLEMENTED",
+      "android_consumer": "NOT_IMPLEMENTED",
+      "device": "NOT_RUN",
+      "independent_review": "HOLD",
+      "next": "isolated Kotlin decoder and authenticated transport selection; preserve independent review and POCO acceptance gates"
+    },
+    "status_decoder": {
+      "status": "KOTLIN_DECODER_LOCAL_CROSS_LANGUAGE_PASS",
+      "base": "b5a7fada16230e6570ab8dff162aec489c21b38f",
+      "shared_fixtures": "28_OF_28_BOTH_LANGUAGES",
+      "kotlin_boundary": "2_OF_2",
+      "live_local_producer": "PASS",
+      "red": "DUPLICATE_GUARD_MUTATION_FAILED_AS_EXPECTED",
+      "blobs": {
+        "native-app/app/src/main/java/com/atomgroup/astraserver/LinuxStatus.kt": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
+        "native-app/app/src/test/java/com/atomgroup/astraserver/StatusFixtureCheck.kt": "c14e2650c25a5f391830b092523bc4f025feeece",
+        "native-app/app/src/test/java/com/atomgroup/astraserver/LinuxStatusTest.kt": "95c239fd532f30480a9f8508709a68b1ffcde963",
+        "host/native/test_status_fixtures.py": "23b812452d25acba889b8be82e30904b120601ab",
+        "native-app/app/src/test/resources/status-v1-fixtures.tsv": "bdfd753741bb2745f0f1be486fbe997eede26360"
+      },
+      "transport": "CANDIDATES_ONLY_NOT_IMPLEMENTED",
+      "gradle": "PASS_CI_50384992202",
+      "device": "NOT_RUN",
+      "independent_review": "HOLD",
+      "next": "AS-003-04-03: verify exact changed native CI run, screen and pin SSH transport, implement isolated session adapter with separate read-only credential/pin and bounded deadline; independent review and POCO acceptance remain open.",
+      "ci_receipt": {
+        "id": 50384992202,
+        "job": 155447569947,
+        "source": "4b7adade7d3983fe03083451dd18e175ab6994de",
+        "artifact_id": 17266511806,
+        "archive_sha256": "1f13379986c158a365ca2c5b622933a4c9690689c95739c8e9708795230b6bcf",
+        "inspection": "PENDING"
+      }
+    },
+    "ssh_lab": {
+      "status": "REAL_SSH_JVM_LOOPBACK_PASS",
+      "base": "4b7adade7d3983fe03083451dd18e175ab6994de",
+      "library": "com.github.mwiede:jsch:2.28.9",
+      "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
+      "local_limits": "15_OF_15_PASS",
+      "red": "OVERFLOW_GUARD_MUTATION_FAILED",
+      "real_ssh": "PASS_9_SESSIONS_FORCED_COMMAND_RECEIPT_CLEANUP",
+      "lab_ci": "PASS_50386060485",
+      "android": "NOT_INTEGRATED",
+      "dependency_integrity": "CONSISTENT_CI_SHA256_INDEPENDENT_PROVENANCE_OPEN",
+      "next": "AS-003-04-04: independently verify pinned JSch artifact provenance/dependency integrity and design isolated Android Ed25519/provider compatibility probe (API28 floor and actual POCO Android version); then review separate restricted status credential lifecycle, before any app transport integration or real-device authorization. Preserve accepted JVM evidence; no blind rebuild or production changes.",
+      "lab_ci_receipt": {
+        "id": 50386060485,
+        "job": 155451333359,
+        "source": "ab16810758af1547074a48c9dd42427fe37e1ed9",
+        "conclusion": "success",
+        "limits": "15_OF_15_PASS"
+      },
+      "failed_run": {
+        "id": 50386998272,
+        "job": 155454663704,
+        "source": "abf069bdb20094ec22816b5b7a0970dc3a4f45bb",
+        "conclusion": "failure",
+        "failure": "RealSshCheck.kt:23; first positive session; original failure category unavailable"
+      },
+      "fixture_permission_regression": "LOCAL_RED_MODE_0600_EXIT_2_GREEN_MODE_0644_UNPRIVILEGED_EXEC",
+      "fix01_run": {
+        "id": 50387988733,
+        "job": 155458056317,
+        "source": "de9c4b6cf2673ae6fc5a9aa5825dde5fb239e7ec",
+        "conclusion": "failure",
+        "positive": "REAL_SSH_VALID_PASS",
+        "collector": "SSH_FIXTURE_UNPRIVILEGED_COLLECTOR_PASS",
+        "failure": "RealSshCheck.kt:28 wrong-pin assertion; actual category unknown"
+      },
+      "jsch_jar_sha256_measured": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+      "limits": "17_OF_17_PASS_CI",
+      "fix02_run": {
+        "id": 50392567413,
+        "job": 155474106694,
+        "source": "caec9633819a70a6ab37df8dcbe501cec054bcab",
+        "conclusion": "success",
+        "limit_checks": 17,
+        "session_checks": 9,
+        "forced_command": "PASS",
+        "server_receipt": "PASS",
+        "container_removal": "PASS",
+        "collector": "PASS",
+        "openssh": "1:9.6p1-3ubuntu13.20",
+        "fixture_image": "sha256:f917ef109185a4f5921ded49b4b89c1cd9c47227da634fb589e1de3b1a79f5a4",
+        "jsch_jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98"
+      }
+    },
+    "android_crypto_lab": {
+      "status": "ANDROID_CRYPTO_API28_API36_RUNTIME_PASS_SCOPED",
+      "base": "4c85262e969055853c7ec251bb5cef508385c1e1",
+      "jsch": "2.28.9",
+      "bc": "1.87",
+      "upstream_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
+      "tag_verification": "UNSIGNED",
+      "commit_verification": "UNKNOWN_KEY",
+      "dependency_authenticity": "OPEN_DIGEST_CONSISTENCY_ONLY",
+      "jsch_digest_policy": "MATCH_PRIOR_CI_MEASUREMENT_NOT_AUTHENTICITY",
+      "reference_vector": "PYTHON_CRYPTOGRAPHY_PASS",
+      "android_ci": "PASS_50399655708",
+      "api_targets": [
+        28,
+        36
+      ],
+      "runtime_assertions": 7,
+      "device": "NOT_RUN",
+      "next": "AS-003-04-05A: dependency authenticity/security/license review and isolated Android real-SSH integration candidate (separate lab package, disposable loopback fixture, no real credentials). Preserve proven primitive and JVM evidence. Design separate restricted status credential lifecycle and verify actual Android SSH sessions before product transport integration; no POCO or production deployment without applicable gates.",
+      "failed_run": {
+        "id": 50393674915,
+        "job": 155477960397,
+        "source": "5f992db4ceb86713962a46b8239324fa907c289c",
+        "conclusion": "failure",
+        "failure": "adb wait-for-device timeout exit 124; emulator startup root cause unknown"
+      },
+      "bc_jar_sha256_measured": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+      "runtime": "API28_7_OF_7_API36_7_OF_7_FULL_RECEIPTS_PASS",
+      "fix01_run": {
+        "id": 50395327004,
+        "job": 155483696728,
+        "source": "04e66b7c2512c9aa56af977ab24516c546da9ef2",
+        "conclusion": "failure",
+        "failure": "qemu-system-x86_64 missing libpulse.so.0; exit 127; API36 skipped"
+      },
+      "runner_fix": "LIBPULSE0_VERIFIED_EXPLICIT_AVD_HOME_CANDIDATE",
+      "fix02_run": {
+        "id": 50396726208,
+        "job": 155488521215,
+        "source": "0916c6e8f88c2317f8f890fd4a5a87f2508dc15d",
+        "conclusion": "failure",
+        "failure": "Unknown AVD name; ini not found; API36 skipped",
+        "duration_seconds": 153
+      },
+      "attempt": 3,
+      "fix03_run": {
+        "id": 50398543528,
+        "job": 155494685956,
+        "source": "3101830c0350b12b3d929742360c5952f4146bdd",
+        "conclusion": "failure",
+        "duration_seconds": 219,
+        "avd": "PASS",
+        "boot": "PASS",
+        "install": "PASS",
+        "api28": "ASTRA_ANDROID_CRYPTO_PASS api=28 checks=7",
+        "instrumentation_code": "NOT_OBSERVED",
+        "api36": "SKIPPED"
+      },
+      "approach_review": "OWNER_APPROVED_2026_12_19",
+      "receipt_validator": {
+        "positive": 3,
+        "negative": 13,
+        "local": "PASS",
+        "source_blob": "483ce9916e358a5a263e5af134432353e03ef065",
+        "test_blob": "9194d4d472059e904eadb2fce707cba9271f5ed4"
+      },
+      "receipt_run": {
+        "id": 50399655708,
+        "job": 155498531006,
+        "source": "b613dd8bbe96b5296a82b47074c34312fbb79826",
+        "conclusion": "success",
+        "api28": {
+          "boot": "PASS",
+          "checks": 7,
+          "instrumentation_code": -1,
+          "receipt": "PASS"
+        },
+        "api36": {
+          "boot": "PASS",
+          "checks": 7,
+          "instrumentation_code": -1,
+          "receipt": "PASS"
+        },
+        "architecture": "x86_64",
+        "jsch_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+        "bc_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
+      }
+    },
+    "android_ssh_lab": {
+      "status": "ANDROID_REAL_SSH_API28_API36_PASS_SCOPED",
+      "base": "8793d1192771c634156c7bdf5b6cca86efc3417e",
+      "source_blobs": {
+        "decoder": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
+        "peer": "1f8ec09f68bcc21b717d174d6b3bdb70b00b66b2",
+        "limits": "e6c442f54a6f4ee677155331e69499d0a6b91e4f"
+      },
+      "receipt_validator": {
+        "positive": 3,
+        "negative": 13,
+        "local": "PASS",
+        "source_blob": "91a85a893e30eee30533096a18064b6e243b6024",
+        "test_blob": "10c4d02e487976147a2b009de8fc4e0a1370d887"
+      },
+      "dependency_authenticity": "OPEN_BC_THIRD_PARTY_DIGEST_CORROBORATION_ONLY",
+      "review": "DEVELOPER_SCREENING_NOT_INDEPENDENT",
+      "credential_lifecycle": "DESIGN_ONLY",
+      "api_targets": [
+        28,
+        36
+      ],
+      "expected_cases_per_api": 9,
+      "ci": "PASS_50402040077",
+      "device": "NOT_RUN",
+      "next": "AS-003-04-06A: implement and test isolated Android Keystore-backed authenticated encrypted credential storage and profile binding, with fail-closed invalidation/decryption and deletion. Keep plaintext fixture keys out of persistent product storage. Preserve accepted Android SSH/crypto/JVM evidence. Independent provenance/review and physical POCO acceptance remain gates before product integration/deployment.",
+      "runtime": "API28_9_OF_9_API36_9_OF_9",
+      "ci_receipt": {
+        "id": 50402040077,
+        "job": 155506738884,
+        "source": "078b5f6070ccd0b50e228e2c04122db28192c6ca",
+        "conclusion": "success",
+        "architecture": "x86_64",
+        "api28": {
+          "checks": 9,
+          "instrumentation_code": -1,
+          "receipt": "PASS",
+          "app_data_cleanup": "PASS",
+          "forced_command": "PASS",
+          "server_receipt": "PASS",
+          "container_cleanup": "PASS"
+        },
+        "api36": {
+          "checks": 9,
+          "instrumentation_code": -1,
+          "receipt": "PASS",
+          "app_data_cleanup": "PASS",
+          "forced_command": "PASS",
+          "server_receipt": "PASS",
+          "container_cleanup": "PASS"
+        },
+        "jsch_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+        "bc_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
+      }
+    },
+    "android_vault_lab": {
+      "status": "ANDROID_VAULT_API28_API36_RUNTIME_PASS_SCOPED",
+      "base": "6772cf6fed6d7c85df6b455d0dd9b1cec9760903",
+      "format": "AES_256_GCM_IV96_TAG128_AAD_PROFILE_V1",
+      "wrapping": "ANDROID_KEYSTORE_PER_PROFILE_NONEXPORTABLE_REQUIRED",
+      "local_format": {
+        "checks": 18,
+        "green": "PASS",
+        "red": "MISSING_IMPLEMENTATION_EXIT1_AND_AAD_REMOVED_EXPECTED_REJECTION_EXIT1",
+        "source_blob": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
+        "test_blob": "6615f3c2930e226e70c4bdf3d2fb80b1f142ce7e"
+      },
+      "api_targets": [
+        28,
+        36
+      ],
+      "expected_enroll_checks": 4,
+      "expected_reopen_checks": 14,
+      "ci": "PASS_50404384186",
+      "device": "NOT_RUN",
+      "remote_revocation": "NOT_IMPLEMENTED",
+      "hardware": "NOT_ATTESTED",
+      "review": "HOLD",
+      "next": "AS-003-04-07A: isolated end-to-end encrypted credential-to-SSH integration design and candidate, reusing exact accepted vault/transport sources, disposable SSH identities and loopback fixture; verify no plaintext persistent key and correct profile/pin binding, process restart, local deletion and separately scoped server revocation receipt. Do not import into product or provision POCO before independent provenance/review, lifecycle and applicable device gates. Preserve accepted evidence.",
+      "runtime": "API28_18_OF_18_API36_18_OF_18",
+      "ci_receipt": {
+        "id": 50404384186,
+        "job": 155514679520,
+        "source": "160d71701379400cb34702f3b53036c1a41466ca",
+        "conclusion": "success",
+        "architecture": "x86_64",
+        "jvm_format_checks": 18,
+        "api28": {
+          "enroll_checks": 4,
+          "verify_checks": 14,
+          "instrumentation_codes": [
+            -1,
+            -1
+          ],
+          "receipts": "PASS",
+          "process_stop": "PASS",
+          "app_removed": "PASS"
+        },
+        "api36": {
+          "enroll_checks": 4,
+          "verify_checks": 14,
+          "instrumentation_codes": [
+            -1,
+            -1
+          ],
+          "receipts": "PASS",
+          "process_stop": "PASS",
+          "app_removed": "PASS"
+        }
+      }
+    },
+    "android_bound_ssh_lab": {
+      "status": "AS_R01_R04_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+      "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
+      "source_blobs": {
+        "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
+        "vault_store": "0b54e5098fe4f3603c4132a88c79a7f77bfe20bc",
+        "decoder": "d906ed3d2590f77489c51a608adbb9ce686b78aa",
+        "peer": "1f8ec09f68bcc21b717d174d6b3bdb70b00b66b2",
+        "limits": "e6c442f54a6f4ee677155331e69499d0a6b91e4f"
+      },
+      "local_authorization": {
+        "methods": 4,
+        "red": "MISSING_MODULE_EXIT1",
+        "green": "PASS",
+        "source_blob": "4ef7cdc58056942b497bc93495342ce37b3a3685",
+        "test_blob": "5b291d5f87d948faf48733261c65a300e019a17a"
+      },
+      "key_generation": "APP_MEMORY_ONLY_CANDIDATE",
+      "api_targets": [
+        28,
+        36
+      ],
+      "expected_checks": {
+        "enroll": 4,
+        "connect": 3,
+        "revoked": 5
+      },
+      "ci": {
+        "bound_ssh": {
+          "id": 50409030671,
+          "job": 155530489045,
+          "source": "b8afb575f811ab53aa7e0fe6ca73210c6efad2de",
+          "conclusion": "success",
+          "api28": "12_OF_12",
+          "api36": "12_OF_12",
+          "auth_fingerprint_receipt": "PASS_BOTH_APIS",
+          "container_absence": "PASS_BOTH_APIS",
+          "app_cleanup": "PASS_BOTH_APIS"
+        },
+        "native_pin": {
+          "id": 50410432422,
+          "job": 155535208778,
+          "source": "0baa261eccd670556e8d1a142ec5335fb458bffc",
+          "conclusion": "success",
+          "test": "host/native/test_pin_limit.py",
+          "methods": 4
+        }
+      },
+      "device": "NOT_RUN",
+      "review": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS_COMMENTED_6420000478",
+      "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
+      "failed_run": {
+        "id": 50406183250,
+        "job": 155520897749,
+        "source": "c0d16194d6e24dd71855d2f536503926a9c3a336",
+        "conclusion": "failure",
+        "build": "PASS",
+        "failure": "Docker exit125 invalid container name astra-bound-ssh-lab-$",
+        "api28": "NOT_RUN",
+        "api36": "SKIPPED"
+      },
+      "fix01": {
+        "scope": "CONTAINER_NAME_ONLY",
+        "root_cause": "JS_REPLACEMENT_DOLLAR_COLLAPSE_REPRODUCED",
+        "local_red": "INVALID_NAME_REJECTED",
+        "local_green": "BASHPID_NUMERIC_NAME_PASS"
+      },
+      "fix01_run": {
+        "id": 50407527383,
+        "job": 155525411953,
+        "source": "19c6b92710080011180d4afcfe115acfb2c558f5",
+        "conclusion": "success",
+        "api28": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5
+        },
+        "api36": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5
+        },
+        "authentication_cause": "UNPROVEN",
+        "container_absence": "WEAK_LEGACY_RECEIPT"
+      },
+      "review_fix02": {
+        "auth_receipt": {
+          "local_methods": 5,
+          "local": "PASS_SYNTHETIC_LOGS",
+          "source_blob": "172cc32b9901249479c3d08d27caf04e9e096cbf",
+          "test_blob": "746b59be4d3eab04b30c870d4e226448a2e73402",
+          "runtime": "NOT_RUN_AT_COMMIT"
+        },
+        "cleanup": {
+          "local_checks": 3,
+          "local": "PASS_STUBBED_DOCKER",
+          "source_blob": "7bcadbec7668a0e2c3bf5486cbc528448cf042cd",
+          "test_blob": "65c2c954e0996b03cb87227b34b55ef2c3cf5691",
+          "all_wrappers": "CORRECTED",
+          "runtime": "NOT_RUN_AT_COMMIT"
+        }
+      },
+      "ci_receipt": {
+        "id": 50409030671,
+        "job": 155530489045,
+        "source": "b8afb575f811ab53aa7e0fe6ca73210c6efad2de",
+        "conclusion": "success",
+        "architecture": "x86_64",
+        "api28": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5,
+          "instrumentation_codes": [
+            -1,
+            -1,
+            -1
+          ],
+          "auth_receipt": "PASS",
+          "exact_server_revoke": "PASS",
+          "local_remote_separation": "PASS",
+          "app_removed": "PASS",
+          "container_absent": "PASS"
+        },
+        "api36": {
+          "enroll": 4,
+          "connect": 3,
+          "revoked": 5,
+          "instrumentation_codes": [
+            -1,
+            -1,
+            -1
+          ],
+          "auth_receipt": "PASS",
+          "exact_server_revoke": "PASS",
+          "local_remote_separation": "PASS",
+          "app_removed": "PASS",
+          "container_absent": "PASS"
+        },
+        "cleanup_negative_cases": 3
+      },
+      "as_r04": {
+        "source": "e1cb34c6eea8f039e02e39b33468b9b40868b82c",
+        "test": "54cc4caf434b5a8e9f92b301b2be47af5b1ae322",
+        "local_tests": 4,
+        "full_module_ci": "PASS_50410432422_4_OF_4",
+        "ci_receipt": {
+          "id": 50410432422,
+          "job": 155535208778,
+          "source": "0baa261eccd670556e8d1a142ec5335fb458bffc",
+          "conclusion": "success",
+          "test": "host/native/test_pin_limit.py",
+          "module": "host/native/recovery.py",
+          "methods": 4
+        }
+      },
+      "findings": {
+        "AS_R01": "FIXED_RUNTIME_PASS",
+        "AS_R02": "FIXED_REAL_OPENSSH_AUTH_RECEIPT_PASS",
+        "AS_R03": "FIXED_EXACT_DOCKER_ABSENCE_RECEIPT_PASS",
+        "AS_R04": "FIXED_FULL_MODULE_VALIDATOR_4_OF_4_CI_PASS"
+      },
+      "independent_review": "SCOPED_PASS_AS_R01_R04_ONLY",
+      "product_integration": "BLOCKED_PENDING_NATIVE_SOURCE_AND_DEPENDENCY_REVIEW",
+      "physical_poco": "NOT_RUN",
+      "release": "HOLD",
+      "targeted_review": {
+        "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+        "reviewed_base": "c0d16194d6e24dd71855d2f536503926a9c3a336",
+        "reviewed_head": "5fed929c2d3fba3104c116ff17d211d9aab12011",
+        "findings": "AS_R01_R04_4_OF_4_PASS",
+        "review_report": "docs/host/AS-003-04-07D-review.md",
+        "reviewer_limit": "INDEPENDENT_GITHUB_ACCOUNT_DISTINCT_FROM_PR_AUTHOR",
+        "formal_github_review": "PUBLISHED_COMMENTED_6420000478",
+        "separate_reviewer": "1982savamorozov",
+        "report": "docs/host/AS-003-04-07D-review.md",
+        "reviewer": "1982savamorozov",
+        "reviewer_id": 318956676,
+        "review_id": 6420000478,
+        "review_type": "COMMENTED",
+        "reviewed_at": "2026-12-19T00:02:44Z",
+        "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478",
+        "scope": "AS-R01..AS-R04 only; not approval of the full 195-file PR",
+        "results": {
+          "AS_R01": "PASS",
+          "AS_R02": "PASS",
+          "AS_R03": "PASS",
+          "AS_R04": "PASS"
+        },
+        "ci_runs": [
+          50407527383,
+          50409030671,
+          50410432422
+        ]
+      },
+      "formal_github_review": "PUBLISHED_COMMENTED_6420000478",
+      "separate_reviewer": "1982savamorozov"
+    },
+    "independent_review_01": {
+      "reviewed_source": "c0d16194d6e24dd71855d2f536503926a9c3a336",
+      "verdict": "REQUEST_CHANGES",
+      "p0": 0,
+      "findings": {
+        "AS_R01": {
+          "priority": "P1",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS"
+        },
+        "AS_R02": {
+          "priority": "P2",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+          "local_methods": 5
+        },
+        "AS_R03": {
+          "priority": "P2",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+          "local_checks": 3
+        },
+        "AS_R04": {
+          "priority": "P2",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+          "local_checks": 4
+        }
+      },
+      "reviewer_scope": "OWNER_SUPPLIED_INDEPENDENT_STATIC_REPORT",
+      "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
+      "remediation_resolution": {
+        "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+        "reviewer": "1982savamorozov",
+        "reviewer_id": 318956676,
+        "review_id": 6420000478,
+        "review_type": "COMMENTED",
+        "reviewed_head": "5fed929c2d3fba3104c116ff17d211d9aab12011",
+        "reviewed_at": "2026-12-19T00:02:44Z",
+        "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478",
+        "scope": "AS-R01..AS-R04 only; not approval of the full 195-file PR",
+        "results": {
+          "AS_R01": "PASS",
+          "AS_R02": "PASS",
+          "AS_R03": "PASS",
+          "AS_R04": "PASS"
+        },
+        "ci_runs": [
+          50407527383,
+          50409030671,
+          50410432422
+        ],
+        "initial_verdict": "REQUEST_CHANGES_RESOLVED_FOR_AS_R01_R04_ONLY",
+        "full_pr_approval": "NOT_GRANTED"
+      }
+    },
+    "build_chain_review_08a": {
+      "source": "OWNER_SUPPLIED_REVIEW_REPORT_IN_CHAT",
+      "reviewed_head": "9f65587ec015abc72bacbbc0870385035debb20a",
+      "verdict": "REQUEST_CHANGES",
+      "p0": 0,
+      "findings": {
+        "AS_R05": {
+          "priority": "P1",
+          "status": "OPEN",
+          "summary": "Gradle 8.13 used by six workflows; official release notes list 12 security advisories, including critical/high issues."
+        },
+        "AS_R06": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "Kotlin Gradle Plugin 2.3.10 is affected by CVE-2026-53914; patched line starts at 2.4.20-Beta1."
+        },
+        "AS_R07": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "Digest enforcement is inconsistent: Android Crypto logs BC digest without enforcing it; JVM SSH logs JSch digest without enforcing it."
+        },
+        "AS_R08": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "No complete resolved product/test dependency graphs, dependency verification metadata, and full transitive license inventory."
+        }
+      },
+      "scoped_results": {
+        "android_kotlin_compose": "PASS_SCOPED",
+        "battery_adapter": "PASS_SCOPED",
+        "lab_dependency_source_isolation": "PASS",
+        "licensing": "PASS_SCOPED_INVENTORY_INCOMPLETE",
+        "ssh_product_integration": "HOLD",
+        "binary_apk_independent_inspection": "NOT_CONFIRMED"
+      },
+      "prior_AS_R01_R04": "RETAIN_SCOPED_ACCEPTANCE_PASS_NO_REPEAT",
+      "native_ci": {
+        "run_id": 50384992202,
+        "source": "4b7adade7d3983fe03083451dd18e175ab6994de",
+        "result": "SUCCESS_ALREADY_VERIFIED_NO_RERUN"
+      },
+      "formal_github_review_published": false,
+      "code_or_workflow_changes": false,
+      "ci_reruns": false,
+      "physical_poco": "NOT_RUN",
+      "release": "HOLD",
+      "proposed_remediation": {
+        "gradle": "8.14.9",
+        "gradle_distribution_sha256": "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff",
+        "gradle_distribution": "binary-only ZIP",
+        "agp": "8.13.2_KEEP_PENDING_COMPATIBILITY_TEST",
+        "kotlin_gradle_plugin": "2.4.21",
+        "compose_compiler_plugin": "2.4.21",
+        "r8": "9.1.31",
+        "r8_override_required_reason": "Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embeds R8 8.13.19",
+        "status": "PROPOSED_NOT_APPLIED_AT_REVIEW_TIME"
+      },
+      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
+    },
+    "build_chain_fix01": {
+      "status": "FINAL_SIX_CI_PASS_PROVENANCE_CRYPTOGRAPHIC_PASS_INDEPENDENT_REVIEW_PENDING",
+      "approved_by_owner": true,
+      "approved_date": "2026-12-19",
+      "branch": "docs/as-002-autonomous-host-checkpoint",
+      "base_sha": "341f19de98a9c7d65a11532750eee8af9f64225a",
+      "intended_target_branch": "docs/as-002-autonomous-host-checkpoint",
+      "gradle": {
+        "version": "8.14.9",
+        "distribution": "binary-only ZIP",
+        "official_sha256": "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff",
+        "source": "https://gradle.org/release-checksums/"
+      },
+      "android_toolchain": {
+        "agp": "8.13.2",
+        "kotlin_gradle_plugin": "2.4.21",
+        "compose_compiler_plugin": "2.4.21",
+        "r8_override": "9.1.31",
+        "compatibility": "official Kotlin compatibility table supports KGP 2.4.20–2.4.21 with Gradle 7.6.3–9.7.0 and AGP 8.5.2–9.3.1; AGP 8.13.2 is within this range"
+      },
+      "source_changes": [
+        "Centralized checksum-verified Gradle 8.14.9 installer and fail-closed checksum-mismatch test.",
+        "Added a synthetic local-Maven negative test proving Gradle dependency verification rejects a tampered JAR.",
+        "Upgraded Kotlin Gradle/Compose plugins in native app and Kotlin lab roots to 2.4.21.",
+        "Added official R8 9.1.31 override to Android roots using Kotlin 2.4.",
+        "Enforced existing JSch and Bouncy Castle SHA-256 pins in Android Crypto and JVM SSH labs.",
+        "Enabled Gradle dependency locking for all six build roots.",
+        "Added per-root Gradle dependency verification, resolved dependency graph and POM/license/embedded notice inventory evidence collection.",
+        "Updated six Gradle 8.13 workflows to use the common pinned installer and collect evidence."
+      ],
+      "ci": "PASS_ALL_SIX_RUNS",
+      "generated_verification_metadata": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
+      "generated_lockfiles": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
+      "independent_review": {
+        "status": "REQUESTED_PENDING",
+        "reviewer": "1982savamorozov",
+        "pr": 1,
+        "scope": "AS-R05..AS-R08",
+        "requested": true
+      },
+      "release": "HOLD",
+      "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
+      "owner_approval": true,
+      "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+      "first_ci_runs": {
+        "50418811143": "PASS",
+        "50418811368": "PASS",
+        "50418811264": "PASS",
+        "50418811159": "PASS",
+        "50418811173": "PASS",
+        "50418811224": "PASS"
+      },
+      "second_ci_runs": {
+        "50470181282": "SUCCESS_NATIVE",
+        "50470181418": "SUCCESS_ANDROID_SSH",
+        "50470181355": "SUCCESS_ANDROID_BOUND_SSH",
+        "50470181413": "SUCCESS_ANDROID_CRYPTO",
+        "50470181320": "SUCCESS_ANDROID_VAULT",
+        "50470181286": "SUCCESS_JVM_SSH"
+      },
+      "evidence_collector_fix": "752fc577aa239ff35cc15b33cc0a9a7859c18f3c collects app-level debugCompileClasspath/debugRuntimeClasspath/test compile+runtime and JVM compile/runtime/test graphs; validation pending",
+      "first_inventory_unresolved": {
+        "native": {
+          "modules": 461,
+          "unresolved_license_metadata": 74
+        },
+        "android_crypto": {
+          "modules": 273,
+          "unresolved_license_metadata": 69
+        },
+        "android_ssh": {
+          "modules": 312,
+          "unresolved_license_metadata": 69
+        },
+        "android_bound_ssh": {
+          "modules": 312,
+          "unresolved_license_metadata": 69
+        },
+        "android_vault": {
+          "modules": 271,
+          "unresolved_license_metadata": 69
+        },
+        "jvm_ssh": {
+          "modules": 48,
+          "unresolved_license_metadata": 1
+        }
+      },
+      "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
+      "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+      "artifact_sha256": {
+        "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
+        "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
+        "android_crypto": "sha256:813213bf7dfa6b134ae7fa718afebf3a16430e58f5c2d46f00f17220d0dd721f",
+        "android_vault": "sha256:4e45913a6cd3f81844a3cc3fa6a59448c709f2c962b4e9d821da8db2f15b811b",
+        "android_bound_ssh": "sha256:fd00906b0ad23a0eeb1711337890a20293f4b1fc97a456e6da1791e38a500161",
+        "android_ssh": "sha256:5c3e53f8b8c07153e2c39faaf112b31bc888216d80b68bc1fda23f6ecd47524c",
+        "jvm_ssh": "sha256:216ed0688240f650f59f5c50b50c1930c23c5dcbc04833459aa26bfb8562e7ec"
+      },
+      "artifact_review": "ALL_SIX_ARCHIVES_SHA256_MATCHED_GITHUB_DIGESTS; SIX_XML_FILES_PARSED; 12_REMOTE_GIT_BLOB_IDS_MATCH_LOCAL_SOURCE_FILES",
+      "license_inventory": {
+        "native": {
+          "modules": 461,
+          "unresolved_pom_license_metadata": 74,
+          "unresolved_runtime": "com.google.guava:listenablefuture:1.0",
+          "unresolved_test": "org.hamcrest:hamcrest-core:1.3"
+        },
+        "android_crypto": {
+          "modules": 273,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "JSch 2.28.9 + Bouncy Castle 1.87; POM licenses and embedded notices present"
+        },
+        "android_vault": {
+          "modules": 271,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "EMPTY_COMPILE_AND_RUNTIME_GRAPHS"
+        },
+        "android_ssh": {
+          "modules": 312,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "JSch 2.28.9 + Bouncy Castle 1.87; POM licenses and embedded notices present"
+        },
+        "android_bound_ssh": {
+          "modules": 312,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "JSch 2.28.9 + Bouncy Castle 1.87; POM licenses and embedded notices present"
+        },
+        "jvm_ssh": {
+          "modules": 48,
+          "unresolved_pom_license_metadata": 1,
+          "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21 (marker POM only; no artifact)"
+        }
+      },
+      "strict_verification_commit": "bab995044da3aa25061c6c53df2845c96bea9e9f",
+      "strict_verification": "PASS_ALL_SIX_FINAL_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
+      "license_inventory_v2_commit": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+      "license_inventory_v2_tests": "PASS_FINAL_NATIVE_CI_PREFLIGHT: recursive parent POM, missing/cyclic parent, binary notice exclusions, AL2.0/LGPL2.1 preservation",
+      "latest_ci_runs": {
+        "50473634934": "PASS_NATIVE",
+        "50473634928": "PASS_ANDROID_BOUND_SSH",
+        "50473634937": "PASS_ANDROID_CRYPTO",
+        "50473634948": "PASS_ANDROID_SSH",
+        "50473634964": "PASS_ANDROID_VAULT",
+        "50473634968": "PASS_JVM_SSH"
+      },
+      "inventory_v2_runs": {
+        "50473634934": "PASS_NATIVE",
+        "50473634928": "PASS_ANDROID_BOUND_SSH",
+        "50473634937": "PASS_ANDROID_CRYPTO",
+        "50473634948": "PASS_ANDROID_SSH",
+        "50473634964": "PASS_ANDROID_VAULT",
+        "50473634968": "PASS_JVM_SSH"
+      },
+      "license_inventory_v2_jvm_ssh": {
+        "modules": 48,
+        "unresolved": 1,
+        "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
+        "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
+      },
+      "license_inventory_final_commit": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+      "license_inventory_final": {
+        "schema_version": 2,
+        "all_six_roots_pass": true,
+        "roots": {
+          "native": {
+            "run_id": 50473634934,
+            "modules": 430,
+            "pom_license_declared": 356,
+            "pom_license_inherited": 70,
+            "unresolved_pom_only": 4,
+            "unresolved_coordinates": [
+              "net.java:jvnet-parent:1",
+              "net.java:jvnet-parent:3",
+              "org.sonatype.oss:oss-parent:7",
+              "org.sonatype.oss:oss-parent:9"
+            ]
+          },
+          "jvm_ssh": {
+            "run_id": 50473634968,
+            "modules": 48,
+            "pom_license_declared": 47,
+            "pom_license_inherited": 0,
+            "unresolved_marker_pom_only": 1,
+            "unresolved_coordinates": [
+              "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21"
+            ]
+          },
+          "android_crypto": {
+            "run_id": 50473634937,
+            "modules": 269,
+            "pom_license_declared": 200,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          },
+          "android_vault": {
+            "run_id": 50473634964,
+            "modules": 267,
+            "pom_license_declared": 198,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          },
+          "android_ssh": {
+            "run_id": 50473634948,
+            "modules": 308,
+            "pom_license_declared": 239,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          },
+          "android_bound_ssh": {
+            "run_id": 50473634928,
+            "modules": 308,
+            "pom_license_declared": 239,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          }
+        },
+        "unresolved_scope": "The four Maven parent POM coordinates are metadata-only, have no binary artifacts and are absent from every dependencies-all configuration report. The JVM Kotlin plugin marker is also POM-only, has no binary artifact and is absent from application compile/runtime/test graphs. No unresolved license coordinate appears in any full configuration report.",
+        "embedded_notice_scan": "PASS: binary .class files excluded; META-INF/AL2.0 and META-INF/LGPL2.1 retained with SHA-256; no false class notices.",
+        "jna": "jna/jna-platform 5.6.0 are present in internal Unified Test Platform configurations, not application runtime classpaths. POM declares Apache-2.0 and LGPL-2.1; META-INF/AL2.0, META-INF/LGPL2.1 and META-INF/LICENSE notices captured with SHA-256.",
+        "jsсh_bc": "JSch 2.28.9 and Bouncy Castle 1.87 POM license metadata and embedded notices are present. Artifact SHA-256 values pinned and Gradle strict verification passed. Source tags are unsigned and vendor checksum/signature was not independently verified; provenance remains HOLD."
+      },
+      "final_artifact_sha256": {
+        "native_dependency_evidence": "sha256:bfd1fa8a913a45e2f3930a1984acfcd18c76a6e8fef50828758b57131e7aadde",
+        "native_test_apk_archive": "sha256:3ad1267ac7f3af8808a24459c095ba270a01cf4a339c1880e734a1f1ec1b6041",
+        "android_bound_ssh_evidence": "sha256:8d679c4eda8b9449cb2a66b056d5a02681d8612c19c71e9d1b387907cfd6b162",
+        "android_crypto_evidence": "sha256:0ff3c20013447e636c4804de324d25b5feb633d167b42d77c1ac920557c57261",
+        "android_ssh_evidence": "sha256:7412ba09557f8e96546f7a9285af2ac509a1a93bd679291e6ee47f2be3bea737",
+        "android_vault_evidence": "sha256:f504aa6330679c5a1aeb32a38a72548b41134684a240f43e4794641655684e30",
+        "jvm_ssh_evidence": "sha256:20901beb94277f8f130afb5816fb110b90fb96d288cc1145589852466caa3411",
+        "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
+        "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
+      },
+      "as_r05": "PASS_SCOPED: Gradle 8.14.9 distribution pinned by SHA-256 and installer retry tests pass",
+      "as_r06": "PASS_SCOPED: Kotlin 2.4.21 / R8 9.1.31 applied to Kotlin Android roots; Java-only crypto/vault roots do not apply Kotlin plugin; all six builds pass",
+      "as_r07": "DEVELOPER_PASS_SCOPED_SIGNATURES_AND_DIGESTS_VERIFIED; INDEPENDENT_REVIEW_PENDING",
+      "as_r08": "PASS_SCOPED: strict dependency verification, unchanged lock/metadata pins, complete six-root configuration inventory, parent-POM license inheritance, embedded notices; metadata-only unresolved POMs explicitly recorded",
+      "publisher_provenance_status": "CRYPTOGRAPHIC_PASS_BOTH_JSCH_DOWNSTREAM_CORROBORATED_BC_PUBLISHER_KEY",
+      "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+      "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+      "publisher_provenance": {
+        "task": "AS-003-04-08-PROVENANCE",
+        "date": "2026-12-19",
+        "source_candidate": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+        "status": "CRYPTOGRAPHIC_PASS_BOTH",
+        "jsch": {
+          "run": 50476834254,
+          "job": 155750025637,
+          "artifact": 17305551403,
+          "artifact_sha256": "3e0530aa5f09c66fe53229e516cacebca643b541de2c2acd9d297b8717ef5528",
+          "jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+          "fingerprint": "D4D4DEC73685B1A135E45E5C47933D17F199636B",
+          "signature": "VALIDSIG_EXIT_0",
+          "identity": "DOWNSTREAM_CORROBORATED_BY_PINNED_GRADLE_TRUSTED_KEY_REGISTRY_NOT_DIRECT_PUBLISHER_DECLARATION",
+          "trust_source": "https://github.com/gradle/gradle/blob/1fb6cae90790a286c73cbc179aae480c7ab59efc/gradle/verification-metadata.xml",
+          "keyring_blob": "5c52366cd5302c21b4debdddd475fac7a3b794b5"
+        },
+        "bc": {
+          "run": 50476338628,
+          "job": 155748509481,
+          "artifact": 17304404416,
+          "artifact_sha256": "b26fde1a520d5379af98ed3c2822be2db6d3216a8bc41f7ee1329c9a810ad08e",
+          "jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+          "fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+          "signature": "VALIDSIG_EXIT_0",
+          "identity": "PUBLISHER_REPOSITORY_KEY",
+          "trust_source": "https://github.com/bcgit/bc-java/blob/dd1e61c26066d0793d3f348bf6b4d9b73b701e77/bc_maven_public_key.asc"
+        },
+        "prior_failures": "50476338628 JSch NO_PUBKEY; 50476402385 JSch UID-less certificate skipped; superseded by 50476834254. First run overall failure does not invalidate BC step.",
+        "review": "AS-R05..AS-R08 pending",
+        "release": "HOLD",
+        "repeat": "Only on artifact change or justified new risk"
+      }
+    },
+    "current_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "latest_branch_head": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "latest_ci_runs": {
+      "50473634934": "PASS_NATIVE",
+      "50473634928": "PASS_ANDROID_BOUND_SSH",
+      "50473634937": "PASS_ANDROID_CRYPTO",
+      "50473634948": "PASS_ANDROID_SSH",
+      "50473634964": "PASS_ANDROID_VAULT",
+      "50473634968": "PASS_JVM_SSH",
+      "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
+      "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
+      "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING"
+    },
+    "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
+    "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
+    "artifact_sha256": {
+      "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
+      "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
+      "android_crypto": "sha256:813213bf7dfa6b134ae7fa718afebf3a16430e58f5c2d46f00f17220d0dd721f",
+      "android_vault": "sha256:4e45913a6cd3f81844a3cc3fa6a59448c709f2c962b4e9d821da8db2f15b811b",
+      "android_bound_ssh": "sha256:fd00906b0ad23a0eeb1711337890a20293f4b1fc97a456e6da1791e38a500161",
+      "android_ssh": "sha256:5c3e53f8b8c07153e2c39faaf112b31bc888216d80b68bc1fda23f6ecd47524c",
+      "jvm_ssh": "sha256:216ed0688240f650f59f5c50b50c1930c23c5dcbc04833459aa26bfb8562e7ec"
+    },
+    "strict_verification_commit": "bab995044da3aa25061c6c53df2845c96bea9e9f",
+    "strict_verification": "PASS_ALL_SIX_FINAL_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
+    "license_inventory_v2_commit": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+    "license_inventory_v2_tests": "PASS_FINAL_NATIVE_CI_PREFLIGHT: recursive parent POM, missing/cyclic parent, binary notice exclusions, AL2.0/LGPL2.1 preservation",
+    "inventory_v2_runs": {
+      "50473634934": "PASS_NATIVE",
+      "50473634928": "PASS_ANDROID_BOUND_SSH",
+      "50473634937": "PASS_ANDROID_CRYPTO",
+      "50473634948": "PASS_ANDROID_SSH",
+      "50473634964": "PASS_ANDROID_VAULT",
+      "50473634968": "PASS_JVM_SSH"
+    },
+    "license_inventory_v2_jvm_ssh": {
+      "modules": 48,
+      "unresolved": 1,
+      "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
+      "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
+    },
+    "license_inventory_final_commit": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+    "license_inventory_final": {
+      "schema_version": 2,
+      "all_six_roots_pass": true,
+      "roots": {
+        "native": {
+          "run_id": 50473634934,
+          "modules": 430,
+          "pom_license_declared": 356,
+          "pom_license_inherited": 70,
+          "unresolved_pom_only": 4,
+          "unresolved_coordinates": [
+            "net.java:jvnet-parent:1",
+            "net.java:jvnet-parent:3",
+            "org.sonatype.oss:oss-parent:7",
+            "org.sonatype.oss:oss-parent:9"
+          ]
+        },
+        "jvm_ssh": {
+          "run_id": 50473634968,
+          "modules": 48,
+          "pom_license_declared": 47,
+          "pom_license_inherited": 0,
+          "unresolved_marker_pom_only": 1,
+          "unresolved_coordinates": [
+            "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21"
+          ]
+        },
+        "android_crypto": {
+          "run_id": 50473634937,
+          "modules": 269,
+          "pom_license_declared": 200,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        },
+        "android_vault": {
+          "run_id": 50473634964,
+          "modules": 267,
+          "pom_license_declared": 198,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        },
+        "android_ssh": {
+          "run_id": 50473634948,
+          "modules": 308,
+          "pom_license_declared": 239,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        },
+        "android_bound_ssh": {
+          "run_id": 50473634928,
+          "modules": 308,
+          "pom_license_declared": 239,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        }
+      },
+      "unresolved_scope": "The four Maven parent POM coordinates are metadata-only, have no binary artifacts and are absent from every dependencies-all configuration report. The JVM Kotlin plugin marker is also POM-only, has no binary artifact and is absent from application compile/runtime/test graphs. No unresolved license coordinate appears in any full configuration report.",
+      "embedded_notice_scan": "PASS: binary .class files excluded; META-INF/AL2.0 and META-INF/LGPL2.1 retained with SHA-256; no false class notices.",
+      "jna": "jna/jna-platform 5.6.0 are present in internal Unified Test Platform configurations, not application runtime classpaths. POM declares Apache-2.0 and LGPL-2.1; META-INF/AL2.0, META-INF/LGPL2.1 and META-INF/LICENSE notices captured with SHA-256.",
+      "jsсh_bc": "JSch 2.28.9 and Bouncy Castle 1.87 POM license metadata and embedded notices are present. Artifact SHA-256 values pinned and Gradle strict verification passed. Source tags are unsigned and vendor checksum/signature was not independently verified; provenance remains HOLD."
+    },
+    "final_artifact_sha256": {
+      "native_dependency_evidence": "sha256:bfd1fa8a913a45e2f3930a1984acfcd18c76a6e8fef50828758b57131e7aadde",
+      "native_test_apk_archive": "sha256:3ad1267ac7f3af8808a24459c095ba270a01cf4a339c1880e734a1f1ec1b6041",
+      "android_bound_ssh_evidence": "sha256:8d679c4eda8b9449cb2a66b056d5a02681d8612c19c71e9d1b387907cfd6b162",
+      "android_crypto_evidence": "sha256:0ff3c20013447e636c4804de324d25b5feb633d167b42d77c1ac920557c57261",
+      "android_ssh_evidence": "sha256:7412ba09557f8e96546f7a9285af2ac509a1a93bd679291e6ee47f2be3bea737",
+      "android_vault_evidence": "sha256:f504aa6330679c5a1aeb32a38a72548b41134684a240f43e4794641655684e30",
+      "jvm_ssh_evidence": "sha256:20901beb94277f8f130afb5816fb110b90fb96d288cc1145589852466caa3411",
+      "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
+      "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
+    },
+    "as_r05": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "as_r06": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "as_r07": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "as_r08": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "publisher_provenance_status": "CRYPTOGRAPHIC_PASS_BOTH_JSCH_DOWNSTREAM_CORROBORATED_BC_PUBLISHER_KEY",
+    "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+    "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+    "publisher_provenance": {
+      "task": "AS-003-04-08-PROVENANCE",
+      "date": "2026-12-19",
+      "source_candidate": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+      "status": "CRYPTOGRAPHIC_PASS_BOTH",
+      "jsch": {
+        "run": 50476834254,
+        "job": 155750025637,
+        "artifact": 17305551403,
+        "artifact_sha256": "3e0530aa5f09c66fe53229e516cacebca643b541de2c2acd9d297b8717ef5528",
+        "jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+        "fingerprint": "D4D4DEC73685B1A135E45E5C47933D17F199636B",
+        "signature": "VALIDSIG_EXIT_0",
+        "identity": "DOWNSTREAM_CORROBORATED_BY_PINNED_GRADLE_TRUSTED_KEY_REGISTRY_NOT_DIRECT_PUBLISHER_DECLARATION",
+        "trust_source": "https://github.com/gradle/gradle/blob/1fb6cae90790a286c73cbc179aae480c7ab59efc/gradle/verification-metadata.xml",
+        "keyring_blob": "5c52366cd5302c21b4debdddd475fac7a3b794b5"
+      },
+      "bc": {
+        "run": 50476338628,
+        "job": 155748509481,
+        "artifact": 17304404416,
+        "artifact_sha256": "b26fde1a520d5379af98ed3c2822be2db6d3216a8bc41f7ee1329c9a810ad08e",
+        "jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+        "fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+        "signature": "VALIDSIG_EXIT_0",
+        "identity": "PUBLISHER_REPOSITORY_KEY",
+        "trust_source": "https://github.com/bcgit/bc-java/blob/dd1e61c26066d0793d3f348bf6b4d9b73b701e77/bc_maven_public_key.asc"
+      },
+      "prior_failures": "50476338628 JSch NO_PUBKEY; 50476402385 JSch UID-less certificate skipped; superseded by 50476834254. First run overall failure does not invalidate BC step.",
+      "review": "AS-R05..AS-R08 pending",
+      "release": "HOLD",
+      "repeat": "Only on artifact change or justified new risk"
+    },
+    "linux_status_ui": {
+      "task": "AS-003-04-09-UI",
+      "source": "82534b3c422e46187395be56993138f511b3797f",
+      "base": "3b31057c44170ecdc77b9ab2b3b0ea4225077848",
+      "status": "PASS_NATIVE_CI_SCOPED",
+      "native_run": 50483062758,
+      "native_job": 155769121206,
+      "unit_test_task": "EXECUTED_SUCCESS",
+      "declared_junit_methods": 12,
+      "new_junit_methods": 10,
+      "count_basis": "Pinned source @Test methods; no per-test XML retained by this run. Suite task executed successfully; no fabricated per-test receipt.",
+      "apk_artifact": 17308002292,
+      "apk_archive_sha256": "f8eff29209aab3f1298bb1720e123c848ccf52e33fb42d005f0603c173b765d5",
+      "dependency_artifact": 17307807585,
+      "dependency_archive_sha256": "b24567d41f75a47a06bdef53704cef9eb6bbf081936bbe63024c68dc168ceb4e",
+      "checks": "unit task / lint / assemble / signature / strict verification / pins unchanged PASS",
+      "decoder": "UNCHANGED",
+      "dependencies": "UNCHANGED",
+      "transport": "NOT_CONNECTED",
+      "device": "NOT_RUN",
+      "release": "HOLD"
+    },
+    "linux_status_adapter": {
+      "task": "AS-003-04-10-STATUS-ADAPTER",
+      "base": "87004943f45362ab566f1bc445239a43082acb4e",
+      "status": "PASS_NATIVE_CI_SCOPED",
+      "new_test_methods": 2,
+      "declared_total": 14,
+      "transport": "NOT_CONNECTED_REVIEW_GATE",
+      "dependencies": "UNCHANGED",
+      "device": "NOT_RUN",
+      "next": "AS-003-04-11: prepare native connection configuration UI without importing SSH/Vault or accessing credentials; preserve separate Termux/Debian settings, no network until applicable review. After scoped AS-R05..AS-R08 PASS integrate existing bound SSH/Vault. No main, POCO, recovery, production or release.",
+      "source": "88943f8ac2dffdc99834b600ceee88dda367ebca",
+      "run": 50484772280,
+      "failed_job": 155774308363,
+      "unit_tests": "NOT_RUN_ATTEMPT_1",
+      "failure": "Kotlin Android plugin marker 2.4.21 unresolved; upstream cause unconfirmed",
+      "retry": "FAILED_JOBS_ONLY_REQUEST_ACCEPTED",
+      "attempt": 2,
+      "job": 155774849473,
+      "junit": {
+        "tests": 14,
+        "passed": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "HostMetricsTest": 1
+        },
+        "basis": "CI JUnit XML summary"
+      },
+      "apk_artifact": 17308189239,
+      "apk_archive_sha256": "b5143da4f5a1fd474a9805729f89cf38783e6cb449c7a4776ecc84bd8a8a7bd2",
+      "dependency_artifact": 17308383344,
+      "dependency_archive_sha256": "269cbd7c7f6df529646ba91aec572c69ecd4b28bc8ea1698843cd9340339bfc2",
+      "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+      "attempt_1": "Plugin resolution failed before compilation; same revision succeeded on retry; underlying repository failure not established.",
+      "release": "HOLD"
+    },
+    "connection_draft": {
+      "task": "AS-003-04-11-CONNECTION-DRAFT",
+      "base": "976cedec6fa913f65bac1d6bbba701a6899d634b",
+      "status": "PASS_NATIVE_CI_SCOPED",
+      "new_test_methods": 5,
+      "declared_total": 19,
+      "network": "NOT_CONNECTED",
+      "credentials": "NOT_COLLECTED",
+      "persistence": "NONE",
+      "dependencies": "UNCHANGED",
+      "device": "NOT_RUN",
+      "next": "Check the new native CI once complete; fix only material failures. Once AS-R05..AS-R08 independent PASS is recorded, integrate existing reviewed bound SSH/Vault transport and actual Linux status. No main, POCO, recovery, production or release.",
+      "source": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+      "run": 50485873423,
+      "attempt": 1,
+      "job": 155777679300,
+      "junit": {
+        "tests": 19,
+        "passed": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "HostMetricsTest": 1,
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "LocalStatusEndpointTest": 5
+        },
+        "basis": "CI JUnit XML summary"
+      },
+      "apk_artifact": 17308832500,
+      "apk_archive_sha256": "8514f3435c62c22762d5cc4ea4ed309f88030595aef3733043182962693b31bb",
+      "dependency_artifact": 17308583136,
+      "dependency_archive_sha256": "305f5c8b9d75142387bc2f3a1fe640d6f9ac625891476124751b3894d501a9e8",
+      "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+      "release": "HOLD"
+    },
+    "host_telemetry": {
+      "task": "AS-003-04-12-HOST-TELEMETRY",
+      "base": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+      "status": "PASS_NATIVE_CI_SCOPED",
+      "new_test_methods": 4,
+      "declared_total": 23,
+      "permissions": "UNCHANGED",
+      "dependencies": "UNCHANGED",
+      "device": "NOT_RUN",
+      "next": "STOP_AT_INDEPENDENT_REVIEW_GATE: owner directed no filler tasks or repeated polling. Await actual scoped AS-R05..AS-R08 review from 1982savamorozov on PR #1. On PASS, integrate existing bound SSH/Vault and authenticated Linux status; on findings, fix only scoped defects. Reuse host/native/service.py, backup.py, guest.py for subsequent authorized management features; no arbitrary commands or unreviewed privilege changes. No main, POCO, recovery, production or release.",
+      "source": "69df0024621eae8e0956fea9c3390414fd1d1178",
+      "run": 50489729189,
+      "job": 155789510925,
+      "junit": {
+        "tests": 23,
+        "passed": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "HostMetricsTest": 1,
+          "HostTelemetryTest": 4,
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "LocalStatusEndpointTest": 5
+        },
+        "basis": "CI JUnit XML summary"
+      },
+      "apk_artifact": 17310318069,
+      "apk_archive_sha256": "a850fa6b7de734d082792f1e25381fbf6bb9f0f4d64ba6c62b48cdb58a479ee5",
+      "dependency_artifact": 17309679463,
+      "dependency_archive_sha256": "f0f47c325e983e8bcca97ad72e8826e12c9afd0cf0eb3a0f324641f44b8fbefe",
+      "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+      "release": "HOLD"
+    },
+    "independent_review_02": {
+      "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+      "review_id": 6423770863,
+      "reviewer": "1982savamorozov",
+      "reviewer_id": 318956676,
+      "reviewed_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+      "review_type": "COMMENTED",
+      "reviewed_at": "2026-12-19T13:05:45Z",
+      "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6423770863",
+      "results": {
+        "AS_R05": "PASS",
+        "AS_R06": "PASS",
+        "AS_R07": "PASS",
+        "AS_R08": "PASS"
+      },
+      "scope": "Only AS-R05..AS-R08. Not PR-wide approval or release acceptance.",
+      "limitation": "ZIP artifacts not locally unpacked by reviewer; logs, sources, metadata and recorded evidence independently verified."
+    },
+    "product_local_ssh_vault": {
+      "task": "AS-003-04-13-PRODUCT-LOCAL-SSH-VAULT",
+      "base": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+      "status": "PASS_NATIVE_CI_SCOPED",
+      "dependencies": [
+        "com.github.mwiede:jsch:2.28.9",
+        "org.bouncycastle:bcprov-jdk18on:1.87"
+      ],
+      "new_test_methods": 3,
+      "declared_total": 26,
+      "transport": "LOOPBACK_FIXED_STATUS_COMMAND",
+      "device": "NOT_RUN",
+      "integrated_runtime": "PASS_PRODUCT_ANDROID_API28_API36",
+      "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
+      "source": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
+      "run": 50491503545,
+      "job": 155794922208,
+      "junit": {
+        "tests": 26,
+        "passed": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "HostMetricsTest": 1,
+          "HostTelemetryTest": 4,
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "LocalStatusEndpointTest": 5,
+          "StatusProfileTest": 3
+        }
+      },
+      "apk_artifact": 17311112217,
+      "apk_archive_sha256": "ea35bd1d2b769ac19b1d71e155c706a38742def0daa37c3068616cc19007b5d4",
+      "dependency_artifact": 17311705623,
+      "dependency_archive_sha256": "956f5f4acf7985118c03f985acce252b7269daa7d6b17fb769a927c3f2414c2d",
+      "dependency_inventory": {
+        "modules": 432,
+        "unresolved_license_metadata": 4,
+        "reports": 6,
+        "basis": "CI inventory summary; per-file archive inspection not claimed"
+      },
+      "checks": "debug APK/lint/signature/hash/strict verification/exact JSch BC digest/pins PASS",
+      "release": "HOLD"
+    },
+    "product_runtime": {
+      "task": "AS-003-04-14-PRODUCT-SSH-RUNTIME",
+      "base": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
+      "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
+      "expected_checks_per_api": 16,
+      "apis": [
+        28,
+        36
+      ],
+      "device": "NOT_RUN",
+      "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
+      "source": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
+      "run": 50492951586,
+      "job": 155799447179,
+      "api_results": {
+        "28": {
+          "enroll": 5,
+          "connect": 5,
+          "revoked": 6,
+          "total": 16,
+          "result": "PASS"
+        },
+        "36": {
+          "enroll": 5,
+          "connect": 5,
+          "revoked": 6,
+          "total": 16,
+          "result": "PASS"
+        }
+      },
+      "apk_sha256": "bdfefab76725ff8f8368c5c3aa5a122da1456c1d1615a7fcb13c15f68b04b15b",
+      "instrumentation_apk_sha256": "56fdd35ce2c337a627fa77af0624c30ce09ab1c0a99f0676c56b283a9f6897cb",
+      "basis": "GitHub Actions primary job logs and successful job steps",
+      "server_receipt": "PASS_BOTH_APIS",
+      "cleanup": "PASS_BOTH_APIS",
+      "pins": "UNCHANGED_PASS",
+      "release": "HOLD"
+    },
+    "management": {
+      "task": "AS-003-04-15-MANAGEMENT",
+      "base": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+      "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
+      "operations": 11,
+      "host_tests_declared": 6,
+      "new_junit_methods": 4,
+      "junit_declared_total": 30,
+      "auth": "SEPARATE_SCOPE_AND_PURPOSE_BOUND_VAULT",
+      "server": "FIXTURE_ONLY_NOT_DEPLOYED",
+      "runtime": "API28_API36_RUNTIME_PASS",
+      "device": "NOT_RUN",
+      "live_restore": "NOT_AUTHORIZED",
+      "ssh_sftp": "NEXT_AFTER_API36_PASS",
+      "dependencies": "UNCHANGED",
+      "permissions": "UNCHANGED",
+      "next": "Start AS-003-04-16 SSH/SFTP design. Multiple profiles for local Termux, Debian AVF and remote servers; separate app-generated per-profile keys in Vault; host-key pinning; Tailscale-compatible endpoints; bounded SFTP. Do not import Termux private keys. Current AGENTS.md forbids arbitrary shell; do not implement interactive arbitrary-command terminal until the owner resolves that conflict. No main, POCO, production, live restore or release.",
+      "build": {
+        "run": 50494899276,
+        "source_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
+        "status": "SUCCESS",
+        "python_tests": {
+          "tests": 6,
+          "passed": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "android_junit": {
+          "tests": 30,
+          "passed": 30,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "apk": "PASS",
+        "lint": "PASS",
+        "signature": "PASS",
+        "dependency_controls": "PASS",
+        "verified_by_owner": true
+      },
+      "integration": {
+        "status": "API28_API36_RUNTIME_PASS_WRAPPER_SYNTAX_FAILURE",
+        "api28": {
+          "status": "PASS_EVIDENCE_VERIFIED",
+          "run": 50499808040,
+          "artifact_id": 17314427268,
+          "artifact_sha256": "0e0ac825155fd3d90cbc25b3b418f070ce4ca94b47ba2fa267f97a1a0df7c206",
+          "source_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+          "manifest_entries_verified": 12,
+          "actual_product_ssh_operations": 22,
+          "operations_per_scope": 11,
+          "scopes": [
+            "termux",
+            "debian"
+          ],
+          "enroll": "8/8",
+          "operations": "20/20",
+          "restore": "2/2",
+          "denials": "6/6",
+          "forced_command_shell_sftp_denials": "PASS",
+          "service_lifecycle": "PASS",
+          "logs": "PASS_50_RECORD_LIMIT",
+          "backup": "PASS",
+          "restore_content_integrity": "PASS",
+          "server_deadline_ms": 20487,
+          "process_group_cleanup": "PASS",
+          "output_cap": "PASS_16_KIB",
+          "vault_cleanup": "PASS",
+          "app_uninstall": "PASS",
+          "fixture_cleanup": "PASS",
+          "emulator_cleanup": "PASS",
+          "ui_confirmation_contract": "STATIC_PASS",
+          "workflow_exit": "2_AFTER_SUCCESS_MARKER_AND_ALL_PHASE_RECEIPTS"
+        },
+        "api36": {
+          "status": "RUNTIME_PHASES_PASS_WORKFLOW_FAIL_WRAPPER",
+          "run": 50500976824,
+          "job": 155824033109,
+          "source_sha": "41819e4a6560241050beea64c87f99ef3684593c",
+          "artifact_id": 17315017143,
+          "artifact_sha256": "629bed3b26c69124994c562d68d171db2ee9e20654325d7fe848e9b71c9318fe",
+          "manifest_entries_verified": 12,
+          "actual_product_ssh_operations": 22,
+          "operations_per_scope": 11,
+          "scopes": [
+            "termux",
+            "debian"
+          ],
+          "enroll": "8/8",
+          "operations": "20/20",
+          "restore": "2/2",
+          "denials": "6/6",
+          "forced_command_shell_sftp_denials": "PASS",
+          "service_lifecycle": "PASS",
+          "logs": "PASS_50_RECORD_LIMIT",
+          "backup": "PASS",
+          "restore_content_integrity": "PASS",
+          "server_deadline_ms": 20357,
+          "process_group_cleanup": "PASS",
+          "output_cap": "PASS_16_KIB",
+          "vault_cleanup": "PASS",
+          "app_uninstall": "PASS",
+          "fixture_cleanup": "PASS",
+          "emulator_cleanup": "PASS",
+          "ui_confirmation_contract": "STATIC_PASS",
+          "workflow_conclusion": "FAIL_RUNNER_SYNTAX_AFTER_RUNTIME_PASS",
+          "failure": "line 388: unexpected EOF while looking for matching single quote"
+        },
+        "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
+        "wrapper_fix": "EXPLICIT_EXIT_0_AND_CONDITIONAL_ADB_CLEANUP",
+        "secrets_exported": false,
+        "private_keys_remain_in_android_keystore": true,
+        "server_deployed": false,
+        "dependencies": "UNCHANGED",
+        "permissions": "UNCHANGED",
+        "wrapper_validation": {
+          "status": "SUPPLEMENTAL_SUCCESS_NOT_NEW_ACCEPTANCE_GATE",
+          "run_id": 50501823680,
+          "job_id": 155826672665,
+          "source_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+          "workflow_conclusion": "SUCCESS",
+          "artifact_id": 17315566366,
+          "artifact_sha256": "60a61cc9d412949241d3c6f2a69250c54097ab5000056cc428f9ccebc396831d",
+          "manifest_entries_verified": 12,
+          "actual_product_ssh_operations": 22,
+          "operations_per_scope": 11,
+          "scopes": [
+            "termux",
+            "debian"
+          ],
+          "note": "Automatically triggered by the push that fixed the runner, before workflow_dispatch-only commit 496f69b. Record as supplementary green wrapper/runtime validation; do not create another acceptance gate or rerun."
+        }
+      },
+      "wrapper_fix": "REMOVE_DUPLICATE_TAIL_AFTER_FIRST_PASS_MARKER_AND_EXPLICIT_EXIT_0",
+      "secrets_exported": false,
+      "private_keys_remain_in_android_keystore": true,
+      "server_deployed": false
+    }
+  },
+  "last_completed_task": "AS-003-04-15-MANAGEMENT-INTEGRATION",
+  "current_sha": "496f69b22e5afc5ffbb368773618003850256eec",
+  "latest_ci_runs": {
+    "50473634934": "PASS_NATIVE",
+    "50473634928": "PASS_ANDROID_BOUND_SSH",
+    "50473634937": "PASS_ANDROID_CRYPTO",
+    "50473634948": "PASS_ANDROID_SSH",
+    "50473634964": "PASS_ANDROID_VAULT",
+    "50473634968": "PASS_JVM_SSH",
+    "50492951586": "PASS_PRODUCT_ANDROID_API28_API36",
+    "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
+    "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
+    "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING",
+    "50500976824": "API36_RUNTIME_PHASES_PASS_WRAPPER_SYNTAX_FAILURE_ARTIFACT_VERIFIED",
+    "50501823680": "SUPPLEMENTAL_SUCCESS_WRAPPER_VALIDATION_NOT_NEW_ACCEPTANCE_GATE"
+  },
+  "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
+  "latest_branch_head": "8c7cf56622e39d55da3b45e160fe8a83f8100195",
+  "inventory_v2_runs": {
+    "50473634934": "PASS_NATIVE",
+    "50473634928": "PASS_ANDROID_BOUND_SSH",
+    "50473634937": "PASS_ANDROID_CRYPTO",
+    "50473634948": "PASS_ANDROID_SSH",
+    "50473634964": "PASS_ANDROID_VAULT",
+    "50473634968": "PASS_JVM_SSH"
+  },
+  "final_artifact_sha256": {
+    "native_dependency_evidence": "sha256:bfd1fa8a913a45e2f3930a1984acfcd18c76a6e8fef50828758b57131e7aadde",
+    "native_test_apk_archive": "sha256:3ad1267ac7f3af8808a24459c095ba270a01cf4a339c1880e734a1f1ec1b6041",
+    "android_bound_ssh_evidence": "sha256:8d679c4eda8b9449cb2a66b056d5a02681d8612c19c71e9d1b387907cfd6b162",
+    "android_crypto_evidence": "sha256:0ff3c20013447e636c4804de324d25b5feb633d167b42d77c1ac920557c57261",
+    "android_ssh_evidence": "sha256:7412ba09557f8e96546f7a9285af2ac509a1a93bd679291e6ee47f2be3bea737",
+    "android_vault_evidence": "sha256:f504aa6330679c5a1aeb32a38a72548b41134684a240f43e4794641655684e30",
+    "jvm_ssh_evidence": "sha256:20901beb94277f8f130afb5816fb110b90fb96d288cc1145589852466caa3411",
+    "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
+    "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
+  },
+  "independent_review": {
+    "status": "SCOPED_PASS_AS_R05_R08",
+    "reviewer": "1982savamorozov",
+    "pr": 1,
+    "scope": "AS-R05..AS-R08"
+  },
+  "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+  "pr": {
+    "number": 1,
+    "state": "OPEN",
+    "draft": true,
+    "merged": false,
+    "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
+    "head_sha": "7bf72c32a53e09620ef795e73a8619e84430afc9",
+    "reviewer_requested": "1982savamorozov"
+  },
+  "ssh_sftp": {
+    "task": "AS-003-04-16-SSH-SFTP",
+    "status": "DESIGN_PENDING_OWNER_POLICY_DECISION",
+    "baseline_code_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "targets": [
+      "local Termux",
+      "local Debian AVF",
+      "remote Linux servers/VPS"
+    ],
+    "requirements": [
+      "multiple server profiles",
+      "separate app-generated per-profile/purpose keys in Vault",
+      "host-key pinning",
+      "Tailscale-compatible user-configured endpoints",
+      "SFTP list/stat/upload/download/rename/mkdir/delete",
+      "streaming, bounded transfers, cancellation and cleanup"
+    ],
+    "reuse": [
+      "JSch 2.28.9",
+      "Bouncy Castle 1.87",
+      "Android Keystore-backed Vault",
+      "existing pinned SSH transport patterns"
+    ],
+    "credentials": "Do not import or move the existing Termux private key.",
+    "shell_policy": "Current AGENTS.md forbids arbitrary shell. Interactive SSH terminal must not be implemented until the owner explicitly resolves the conflict.",
+    "security": [
+      "separate SFTP purpose binding; preserve existing STATUS/MANAGEMENT AAD",
+      "SFTP-only identities where supported; no exec, shell, PTY or forwarding",
+      "path traversal and symlink protection; atomic uploads; explicit destructive confirmations",
+      "Termux is rootless; do not claim ChrootDirectory enforcement there; stay within the Termux app sandbox",
+      "dedicated unprivileged SFTP account and server-side permissions/chroot on Debian/remote hosts where supported"
+    ],
+    "tests": [
+      "real OpenSSH SFTP fixture",
+      "API 28 and API 36",
+      "host pin mismatch",
+      "cross-profile/purpose isolation",
+      "upload/download/list/rename/mkdir/delete",
+      "path traversal and symlink escape",
+      "shell/exec/PTY/forwarding denial",
+      "size/time limits, cancellation and cleanup"
+    ],
+    "next": "Owner decision on interactive SSH terminal policy; proceed with SFTP and typed SSH operations under the current no-arbitrary-shell policy."
+  }
 }

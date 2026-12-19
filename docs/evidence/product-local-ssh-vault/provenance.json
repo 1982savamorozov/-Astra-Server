@@ -1,0 +1,56 @@
+{
+  "review": {
+    "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+    "review_id": 6423770863,
+    "reviewer": "1982savamorozov",
+    "reviewer_id": 318956676,
+    "reviewed_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+    "review_type": "COMMENTED",
+    "reviewed_at": "2026-12-19T13:05:45Z",
+    "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6423770863",
+    "results": {
+      "AS_R05": "PASS",
+      "AS_R06": "PASS",
+      "AS_R07": "PASS",
+      "AS_R08": "PASS"
+    },
+    "scope": "Only AS-R05..AS-R08. Not PR-wide approval or release acceptance.",
+    "limitation": "ZIP artifacts not locally unpacked by reviewer; logs, sources, metadata and recorded evidence independently verified."
+  },
+  "source_revision": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+  "license": "Repository AGPL-3.0; upstream JSch and BC retain original notices and license inventory. No upstream source copied into product beyond pinned binary dependencies.",
+  "copied": [
+    {
+      "from": "host/ssh-lab/src/main/kotlin/com/atomgroup/astraserver/sshlab/JschStatusPeer.kt",
+      "blob": "1f8ec09f68bcc21b717d174d6b3bdb70b00b66b2",
+      "change": "package, result and identity labels"
+    },
+    {
+      "from": "host/ssh-lab/src/main/kotlin/com/atomgroup/astraserver/sshlab/SessionLimits.kt",
+      "blob": "e6c442f54a6f4ee677155331e69499d0a6b91e4f",
+      "change": "package and thread label"
+    },
+    {
+      "from": "host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultFormat.java",
+      "blob": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
+      "change": "package, remove test-only pin factory"
+    },
+    {
+      "from": "host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultStore.java",
+      "blob": "0b54e5098fe4f3603c4132a88c79a7f77bfe20bc",
+      "change": "package/comment only"
+    },
+    {
+      "from": "host/android-bound-ssh-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/BoundIdentity.kt",
+      "blob": "bd1790529ef3a4690a7f8cac18bdaee748b2bb00",
+      "change": "generalize immutable scope/user/port/pin binding in StatusProfile/LocalStatusConnections"
+    },
+    {
+      "from": "host/android-bound-ssh-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/BoundSshProbe.kt",
+      "blob": "21b338fe894741712d779ae3a9ecfdb4318a82a5",
+      "change": "reuse BC adapter config, OpenSSH Ed25519 generation and byte wiping; no probe instrumentation in product"
+    }
+  ],
+  "dependency_pins_from": "host/android-bound-ssh-lab/app/gradle.lockfile and gradle/verification-metadata.xml at reviewed revision",
+  "status": "INTEGRATION_BUILD_PENDING"
+}

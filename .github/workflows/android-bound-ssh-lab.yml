@@ -1,0 +1,95 @@
+name: Astra Server isolated bound SSH lab
+on:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'host/android-bound-ssh-lab/**'
+      - '!host/android-bound-ssh-lab/README.md'
+      - 'host/ssh-lab/fixture/**'
+      - 'host/lab-support/**'
+      - 'host/ssh-lab/src/main/**'
+      - 'host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultFormat.java'
+      - 'host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultStore.java'
+      - 'host/native/status_snapshot.py'
+      - 'native-app/app/src/main/java/com/atomgroup/astraserver/LinuxStatus.kt'
+      - 'scripts/ci/**'
+      - '.github/workflows/android-bound-ssh-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: android-bound-ssh-lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bound-ssh-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Verify exact fixture enrollment and revocation
+        working-directory: host/android-bound-ssh-lab
+        run: python3 -m unittest -v test_fixture_authorization test_ssh_auth_receipt
+      - name: Verify container cleanup receipt negative cases
+        run: bash host/lab-support/test-fixture-cleanup.sh
+      - name: Build separate SSH probe
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          bash host/android-bound-ssh-lab/stage-sources.sh
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-bound-ssh-lab --no-daemon --dependency-verification=strict :app:assembleDebug
+          apk=host/android-bound-ssh-lab/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
+          grep -F "uses-permission: name='android.permission.INTERNET'" "$RUNNER_TEMP/probe-permissions.txt"
+          count="$(grep -c '^uses-permission:' "$RUNNER_TEMP/probe-permissions.txt")"
+          test "$count" = 1
+          sha256sum "$apk"
+      - name: Install missing emulator runtime library
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          dpkg-query -W libpulse0
+          test -r /usr/lib/x86_64-linux-gnu/libpulse.so.0
+          echo EMULATOR_LIBPULSE_PRESENT
+      - name: Build disposable OpenSSH image
+        run: |
+          set -euo pipefail
+          context="$(mktemp -d)"
+          trap 'rm -rf -- "$context"' EXIT
+          cp host/ssh-lab/fixture/* "$context/"
+          grep -Fx "LogLevel ERROR" "$context/sshd_config"
+          sed -i 's/^LogLevel ERROR$/LogLevel VERBOSE/' "$context/sshd_config"
+          grep -Fx "LogLevel VERBOSE" "$context/sshd_config"
+          cp host/native/status_snapshot.py "$context/"
+          docker build --pull --iidfile "$RUNNER_TEMP/astra-bound-ssh-image" "$context"
+      - name: Android API 28 runtime
+        run: >-
+          bash host/android-bound-ssh-lab/run-bound-ssh.sh 28 host/android-bound-ssh-lab/app/build/outputs/apk/debug/app-debug.apk "$(cat "$RUNNER_TEMP/astra-bound-ssh-image")"
+      - name: Android API 36 runtime
+        run: >-
+          bash host/android-bound-ssh-lab/run-bound-ssh.sh 36 host/android-bound-ssh-lab/app/build/outputs/apk/debug/app-debug.apk "$(cat "$RUNNER_TEMP/astra-bound-ssh-image")"
+      - name: Collect Gradle dependency and license evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-bound-ssh-lab "$RUNNER_TEMP/astra-gradle-evidence"
+          mkdir -p "$RUNNER_TEMP/astra-gradle-upload"
+          cp -a "$RUNNER_TEMP/astra-gradle-evidence/." "$RUNNER_TEMP/astra-gradle-upload/"
+      - name: Verify committed Gradle pins remain unchanged
+        run: bash scripts/ci/check-gradle-pins.sh host/android-bound-ssh-lab app/gradle.lockfile
+      - name: Upload Gradle dependency evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-DEPENDENCY-EVIDENCE-android-bound-ssh-lab
+          path: ${{ runner.temp }}/astra-gradle-upload/
+          if-no-files-found: warn
+          retention-days: 7

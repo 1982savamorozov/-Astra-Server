@@ -1,0 +1,14 @@
+test_concurrent (test_backup.BackupTests.test_concurrent) ... ok
+test_corrupt_old_preserved (test_backup.BackupTests.test_corrupt_old_preserved) ... ok
+test_failure_does_not_rotate (test_backup.BackupTests.test_failure_does_not_rotate) ... ok
+test_parent_link_and_traversal (test_backup.BackupTests.test_parent_link_and_traversal) ... ok
+test_private_root_and_marker (test_backup.BackupTests.test_private_root_and_marker) ... ok
+test_reject_links_and_budget (test_backup.BackupTests.test_reject_links_and_budget) ... ok
+test_rotation (test_backup.BackupTests.test_rotation) ... ok
+test_roundtrip (test_backup.BackupTests.test_roundtrip) ... ok
+test_scheduler (test_backup.BackupTests.test_scheduler) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.149s
+
+OK

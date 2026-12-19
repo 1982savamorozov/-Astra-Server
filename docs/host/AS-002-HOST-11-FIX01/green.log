@@ -1,0 +1,11 @@
+test_duplicate (test_ssh_trial.PinTests.test_duplicate) ... ok
+test_malformed (test_ssh_trial.PinTests.test_malformed) ... ok
+test_missing (test_ssh_trial.PinTests.test_missing) ... ok
+test_mixed_algorithms (test_ssh_trial.PinTests.test_mixed_algorithms) ... ok
+test_revoked (test_ssh_trial.PinTests.test_revoked) ... ok
+test_single (test_ssh_trial.PinTests.test_single) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Astra Android SSH Lab" />
+    <instrumentation android:name="com.atomgroup.astraserver.sshlab.AndroidSshProbe"
+        android:targetPackage="com.atomgroup.astraserver.sshandroidlab" android:label="Isolated SSH integration probe" />
+</manifest>

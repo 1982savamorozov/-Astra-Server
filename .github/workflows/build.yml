@@ -23,7 +23,10 @@ jobs:
       - name: Apply verified overlay
         run: |
           set -euo pipefail
+          python3 -m unittest -v test_overlay_additions
           python3 apply_personal.py upstream
+          python3 verify_android_identity.py upstream
+          git -C upstream add -N -- android/app/src/main/java/com/atomgroup/astraserver/battery/AndroidBatteryReader.java android/app/src/main/java/com/atomgroup/astraserver/battery/BatterySample.java lib/view/page/setting/astra_battery.dart test/widget/astra_battery_page_test.dart
           git -C upstream diff --check
           mkdir -p result
           git -C upstream diff > result/source.patch
@@ -50,7 +53,7 @@ jobs:
         working-directory: upstream
         run: |
           flutter pub get --enforce-lockfile
-          flutter test test/widget/app_about_page_test.dart
+          flutter test test/widget/app_about_page_test.dart test/widget/astra_battery_page_test.dart
       - name: Build unsigned ARM64
         working-directory: upstream
         env:

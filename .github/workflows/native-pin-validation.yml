@@ -1,0 +1,29 @@
+name: Astra Server native SSH pin validation
+on:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'host/native/recovery.py'
+      - 'host/native/policy.py'
+      - 'host/native/test_pin_limit.py'
+      - '.github/workflows/native-pin-validation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: native-pin-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pin-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Run actual native host-pin validator tests
+        working-directory: host/native
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m unittest -v test_pin_limit

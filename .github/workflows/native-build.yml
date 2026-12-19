@@ -1,0 +1,114 @@
+name: Astra Server native test build
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'native-app/**'
+      - '!native-app/README.md'
+      - 'host/battery/src/main/**'
+      - 'scripts/ci/**'
+      - '.github/workflows/native-build.yml'
+permissions:
+  contents: read
+concurrency:
+  group: native-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Test Gradle installer and dependency inventory
+        run: |
+          set -euo pipefail
+          bash scripts/ci/test-install-gradle.sh
+          bash scripts/ci/test-collect-gradle-evidence.sh
+          python3 -m unittest discover -s scripts/ci -p 'test_*.py' -v
+      - name: Install pinned Gradle 8.14.9 and Android SDK
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          sdkmanager="${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - name: Test Gradle dependency verification against a tampered artifact
+        run: bash scripts/ci/test-gradle-verification.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+      - name: Targeted management helper tests
+        working-directory: host/native
+        run: python3 -m unittest -v test_management
+      - name: Native tests lint and debug APK
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p native-app --no-daemon --dependency-verification=strict :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+          mkdir native-result
+          python3 - <<'PY' | tee native-result/UNIT-TEST-COUNTS.txt
+          import pathlib
+          import xml.etree.ElementTree as ET
+          files = sorted(pathlib.Path("native-app/app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"))
+          if not files:
+              raise SystemExit("No JUnit XML reports")
+          totals = dict(tests=0, failures=0, errors=0, skipped=0)
+          for file in files:
+              suite = ET.parse(file).getroot()
+              counts = {key: int(suite.attrib.get(key, "0")) for key in totals}
+              for key, value in counts.items():
+                  totals[key] += value
+              print(suite.attrib["name"], counts)
+          print("NATIVE_JUNIT_COUNTS", totals, "passed", totals["tests"]-totals["failures"]-totals["errors"]-totals["skipped"])
+          if not totals["tests"] or totals["errors"] or totals["failures"]:
+              raise SystemExit("Invalid or failed JUnit result")
+          PY
+          cp native-app/app/build/outputs/apk/debug/app-debug.apk native-result/Astra-Server-NATIVE-TEST.apk
+          git rev-parse HEAD > native-result/ASTRA_COMMIT.txt
+          (cd native-result && sha256sum Astra-Server-NATIVE-TEST.apk > SHA256SUMS)
+      - name: Verify test APK identity and signature
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:?}/build-tools/35.0.0"
+          apk=native-result/Astra-Server-NATIVE-TEST.apk
+          "$sdk/apksigner" verify --verbose --print-certs "$apk" > native-result/SIGNATURE.txt
+          "$sdk/aapt" dump badging "$apk" > native-result/BADGING.txt
+          "$sdk/aapt" dump permissions "$apk" > native-result/PERMISSIONS.txt
+          grep -q "^package: name='com.atomgroup.astraserver' " native-result/BADGING.txt
+          grep -Fxq "sdkVersion:'28'" native-result/BADGING.txt
+          grep -Fxq "targetSdkVersion:'36'" native-result/BADGING.txt
+          grep -Fxq "application-debuggable" native-result/BADGING.txt
+          grep -Fq 'android.permission.INTERNET' native-result/PERMISSIONS.txt
+          # Local SSH requires this normal Android permission. No privileged permissions are added.
+          if grep -Eq 'android.permission.(MANAGE_EXTERNAL_STORAGE|QUERY_ALL_PACKAGES|REQUEST_INSTALL_PACKAGES|WRITE_SECURE_SETTINGS)' native-result/PERMISSIONS.txt; then
+            echo 'Unexpected privileged permission'
+            exit 1
+          fi
+          (cd native-result && sha256sum -c SHA256SUMS)
+      - name: Collect Gradle dependency and license evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" native-app "$RUNNER_TEMP/astra-gradle-evidence"
+          mkdir -p native-result/dependency-evidence
+          cp -a "$RUNNER_TEMP/astra-gradle-evidence/." native-result/dependency-evidence/
+      - name: Verify committed Gradle pins remain unchanged
+        run: bash scripts/ci/check-gradle-pins.sh native-app app/gradle.lockfile
+      - name: Upload Gradle dependency evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-DEPENDENCY-EVIDENCE-native
+          path: native-result/dependency-evidence/
+          if-no-files-found: warn
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-NATIVE-TEST
+          path: native-result/
+          if-no-files-found: error
+          retention-days: 7

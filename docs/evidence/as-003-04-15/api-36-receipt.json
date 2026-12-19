@@ -1,0 +1,79 @@
+{
+  "task": "AS-003-04-15-MANAGEMENT-INTEGRATION",
+  "api": 36,
+  "run_id": 50500976824,
+  "job_id": 155824033109,
+  "source_sha": "41819e4a6560241050beea64c87f99ef3684593c",
+  "artifact_id": 17315017143,
+  "artifact_name": "Astra-Server-MANAGEMENT-INTEGRATION-50500976824",
+  "artifact_sha256": "629bed3b26c69124994c562d68d171db2ee9e20654325d7fe848e9b71c9318fe",
+  "artifact_size_bytes": 4535,
+  "archive_entries": 13,
+  "manifest_entries_verified": "12/12 PASS",
+  "app_apk_sha256": "142c1d1372a6d37e7e251fe6b6739f2123ee5de67fdb1837f7b2bf87ed9afc14",
+  "instrumentation_apk_sha256": "5faf31c54272e9d63e44d5e1ef8c210892457cd1240f77cd2c4063d9d79b1940",
+  "actual_product_ssh_operations": 22,
+  "operations_per_scope": 11,
+  "scopes": [
+    "termux",
+    "debian"
+  ],
+  "checks": {
+    "enrollment": "8/8 PASS",
+    "management_operations": "20/20 PASS",
+    "restore_staging": "2/2 PASS",
+    "scope_key_and_account_denials": "6/6 PASS",
+    "forced_command_shell_and_sftp_denials": "PASS",
+    "service_lifecycle": "PASS",
+    "structured_logs": "50_RECORD_LIMIT_PASS",
+    "backup_creation": "PASS",
+    "restore_content_integrity": "PASS",
+    "server_deadline_and_process_group_cleanup": "PASS; 20,357 ms observed",
+    "android_output_cap": "16_KiB_PASS",
+    "vault_cleanup": "PASS",
+    "app_uninstall": "PASS",
+    "fixture_cleanup": "PASS",
+    "emulator_cleanup": "PASS",
+    "ui_confirmation_contract": "STATIC_PASS"
+  },
+  "workflow_conclusion": "FAIL_AFTER_ALL_RUNTIME_PHASES_AND_CLEANUP",
+  "workflow_failure": {
+    "category": "TEST_RUNNER_SYNTAX",
+    "source_path": "host/native-management-integration/run-management-product.sh",
+    "source_line": 388,
+    "exact_error": "unexpected EOF while looking for matching `''",
+    "cause": "duplicated trailing shell fragment after MANAGEMENT_INTEGRATION_PASS api=36"
+  },
+  "runtime_acceptance": "API36_RUNTIME_PHASES_PASS",
+  "secrets_exported": false,
+  "private_keys_remained_in_android_keystore": true,
+  "limitations": [
+    "Android emulator and GitHub-hosted disposable Ubuntu 24.04 OpenSSH/runit fixture only",
+    "SSH forwarding disabled by fixture policy; not separately runtime-probed",
+    "No physical device or POCO test",
+    "No deployment or production access",
+    "Restore was staging-only; live restore is not authorized",
+    "Full SSH/SFTP remains the next separate slice"
+  ],
+  "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
+  "wrapper_fix_commit": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+  "wrapper_validation": {
+    "status": "SUPPLEMENTAL_SUCCESS_NOT_NEW_ACCEPTANCE_GATE",
+    "run_id": 50501823680,
+    "job_id": 155826672665,
+    "source_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "workflow_conclusion": "SUCCESS",
+    "artifact_id": 17315566366,
+    "artifact_sha256": "60a61cc9d412949241d3c6f2a69250c54097ab5000056cc428f9ccebc396831d",
+    "manifest_entries_verified": 12,
+    "actual_product_ssh_operations": 22,
+    "operations_per_scope": 11,
+    "scopes": [
+      "termux",
+      "debian"
+    ],
+    "note": "Automatically triggered by the push that fixed the runner, before workflow_dispatch-only commit 496f69b. Supplementary green wrapper/runtime validation; not a new acceptance gate. Do not rerun."
+  },
+  "acceptance_status": "PASS_API28_API36_RUNTIME_SCOPED",
+  "next_task": "AS-003-04-16-SSH-SFTP"
+}

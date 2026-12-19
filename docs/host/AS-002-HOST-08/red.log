@@ -1,0 +1,16 @@
+test_descendant_does_not_survive_normal_exit (test_integration.IntegrationTests.test_descendant_does_not_survive_normal_exit) ... FAIL
+test_real_backup_cli_and_restore (test_integration.IntegrationTests.test_real_backup_cli_and_restore) ... ok
+
+======================================================================
+FAIL: test_descendant_does_not_survive_normal_exit (test_integration.IntegrationTests.test_descendant_does_not_survive_normal_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/astra08/test_integration.py", line 27, in test_descendant_does_not_survive_normal_exit
+    self.assertFalse(marker.exists(), 'descendant survived successful leader exit')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : descendant survived successful leader exit
+
+----------------------------------------------------------------------
+Ran 2 tests in 10.693s
+
+FAILED (failures=1)

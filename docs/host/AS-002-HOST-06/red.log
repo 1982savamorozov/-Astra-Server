@@ -1,0 +1,18 @@
+test_worker (unittest.loader._FailedTest.test_worker) ... ERROR
+
+======================================================================
+ERROR: test_worker (unittest.loader._FailedTest.test_worker)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_worker
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/tmp/astra06/test_worker.py", line 6, in <module>
+    from worker import Schedule, preflight
+ModuleNotFoundError: No module named 'worker'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

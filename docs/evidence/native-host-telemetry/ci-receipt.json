@@ -1,0 +1,31 @@
+{
+  "task": "AS-003-04-12-HOST-TELEMETRY",
+  "source": "69df0024621eae8e0956fea9c3390414fd1d1178",
+  "status": "PASS_NATIVE_CI_SCOPED",
+  "run": 50489729189,
+  "job": 155789510925,
+  "junit": {
+    "tests": 23,
+    "passed": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "HostMetricsTest": 1,
+      "HostTelemetryTest": 4,
+      "LinuxStatusStateTest": 12,
+      "LinuxStatusTest": 1,
+      "LocalStatusEndpointTest": 5
+    },
+    "basis": "CI JUnit XML summary"
+  },
+  "apk_artifact": 17310318069,
+  "apk_archive_sha256": "a850fa6b7de734d082792f1e25381fbf6bb9f0f4d64ba6c62b48cdb58a479ee5",
+  "dependency_artifact": 17309679463,
+  "dependency_archive_sha256": "f0f47c325e983e8bcca97ad72e8826e12c9afd0cf0eb3a0f324641f44b8fbefe",
+  "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+  "permissions": "UNCHANGED",
+  "dependencies": "UNCHANGED",
+  "device": "NOT_RUN",
+  "release": "HOLD"
+}

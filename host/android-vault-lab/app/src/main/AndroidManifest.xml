@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="false" android:usesCleartextTraffic="false" android:label="Astra Vault Lab" />
+    <instrumentation android:name=".VaultProbe" android:targetPackage="com.atomgroup.astraserver.vaultlab"
+        android:label="Isolated credential vault probe" />
+</manifest>

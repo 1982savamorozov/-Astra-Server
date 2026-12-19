@@ -1,0 +1,36 @@
+{
+  "task": "AS-003-04-13-PRODUCT-LOCAL-SSH-VAULT",
+  "source": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
+  "status": "PASS_NATIVE_CI_SCOPED",
+  "run": 50491503545,
+  "job": 155794922208,
+  "junit": {
+    "tests": 26,
+    "passed": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "HostMetricsTest": 1,
+      "HostTelemetryTest": 4,
+      "LinuxStatusStateTest": 12,
+      "LinuxStatusTest": 1,
+      "LocalStatusEndpointTest": 5,
+      "StatusProfileTest": 3
+    }
+  },
+  "apk_artifact": 17311112217,
+  "apk_archive_sha256": "ea35bd1d2b769ac19b1d71e155c706a38742def0daa37c3068616cc19007b5d4",
+  "dependency_artifact": 17311705623,
+  "dependency_archive_sha256": "956f5f4acf7985118c03f985acce252b7269daa7d6b17fb769a927c3f2414c2d",
+  "dependency_inventory": {
+    "modules": 432,
+    "unresolved_license_metadata": 4,
+    "reports": 6,
+    "basis": "CI inventory summary; per-file archive inspection not claimed"
+  },
+  "checks": "debug APK/lint/signature/hash/strict verification/exact JSch BC digest/pins PASS",
+  "integrated_runtime": "NOT_RUN",
+  "device": "NOT_RUN",
+  "release": "HOLD"
+}

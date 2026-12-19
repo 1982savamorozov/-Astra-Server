@@ -1,0 +1,18 @@
+test_descendant_does_not_survive_normal_exit (test_integration.IntegrationTests.test_descendant_does_not_survive_normal_exit) ... ok
+test_real_backup_cli_and_restore (test_integration.IntegrationTests.test_real_backup_cli_and_restore) ... ok
+test_backup_adapter (test_service.ServiceTests.test_backup_adapter) ... ok
+test_child_exit_status (test_service.ServiceTests.test_child_exit_status) ... ok
+test_child_output_not_leaked (test_service.ServiceTests.test_child_output_not_leaked) ... ok
+test_cli_fail_closed (test_service.ServiceTests.test_cli_fail_closed) ... ok
+test_config_private_and_duplicate (test_service.ServiceTests.test_config_private_and_duplicate) ... ok
+test_config_symlink (test_service.ServiceTests.test_config_symlink) ... ok
+test_cycle_status_allowlist (test_service.ServiceTests.test_cycle_status_allowlist) ... ok
+test_log_allowlist (test_service.ServiceTests.test_log_allowlist) ... ok
+test_staged_services_disabled (test_service.ServiceTests.test_staged_services_disabled) ... ok
+test_timeout (test_service.ServiceTests.test_timeout) ... ok
+test_watchdog_adapter (test_service.ServiceTests.test_watchdog_adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 16.985s
+
+OK

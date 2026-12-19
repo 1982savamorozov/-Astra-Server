@@ -1,0 +1,19 @@
+test_admin_transport (test_observation_key.KeyTests.test_admin_transport) ... ok
+test_altered_entry_not_reported_revoked (test_observation_key.KeyTests.test_altered_entry_not_reported_revoked) ... FAIL
+test_exact_add_remove (test_observation_key.KeyTests.test_exact_add_remove) ... ok
+test_record_no_overwrite (test_observation_key.KeyTests.test_record_no_overwrite) ... ok
+test_restrictions_required (test_observation_key.KeyTests.test_restrictions_required) ... ok
+
+======================================================================
+FAIL: test_altered_entry_not_reported_revoked (test_observation_key.KeyTests.test_altered_entry_not_reported_revoked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/astra12/test_observation_key.py", line 46, in test_altered_entry_not_reported_revoked
+    self.assertNotEqual(self.edit('remove').returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.091s
+
+FAILED (failures=1)

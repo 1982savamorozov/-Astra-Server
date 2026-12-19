@@ -1,0 +1,30 @@
+{
+  "task": "AS-003-04-10-STATUS-ADAPTER",
+  "source": "88943f8ac2dffdc99834b600ceee88dda367ebca",
+  "status": "PASS_NATIVE_CI_SCOPED",
+  "run": 50484772280,
+  "attempt": 2,
+  "job": 155774849473,
+  "junit": {
+    "tests": 14,
+    "passed": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": {
+      "LinuxStatusStateTest": 12,
+      "LinuxStatusTest": 1,
+      "HostMetricsTest": 1
+    },
+    "basis": "CI JUnit XML summary"
+  },
+  "apk_artifact": 17308189239,
+  "apk_archive_sha256": "b5143da4f5a1fd474a9805729f89cf38783e6cb449c7a4776ecc84bd8a8a7bd2",
+  "dependency_artifact": 17308383344,
+  "dependency_archive_sha256": "269cbd7c7f6df529646ba91aec572c69ecd4b28bc8ea1698843cd9340339bfc2",
+  "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+  "attempt_1": "Plugin resolution failed before compilation; same revision succeeded on retry; underlying repository failure not established.",
+  "transport": "NOT_CONNECTED_REVIEW_GATE",
+  "device": "NOT_RUN",
+  "release": "HOLD"
+}
