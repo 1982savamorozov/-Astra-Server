@@ -219,3 +219,11 @@ License triage remains OPEN. Cache unresolved POM license counts: native 74/461;
 
 
 Documentation-only checkpoint: latest PR branch HEAD is `c2e9e51a11695658f47f08f79abc3867f15b6938`; final code candidate and all six accepted CI runs remain at `4c0026dc441f06ec793450c88ecf953d86c9a4f2`. PR #1 remains Draft/open, base `main` SHA `fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5`; reviewer `1982savamorozov` requested for AS-R05..AS-R08.
+
+
+## AS-003-04-08-PROVENANCE — 2026-12-19 (current; supersedes prior provenance HOLD)
+- [x] Both original Maven Central JAR SHA-256 values match committed project pins; detached PGP signatures verified with GnuPG GOODSIG/VALIDSIG and exit 0. JSch run 50476834254; BC scoped result in run 50476338628 (overall failure was JSch missing key). No repeat of accepted tests.
+- [x] JSch key identity corroborated by pinned Gradle trusted-key registry, not a direct publisher declaration; BC key sourced from official publisher repository. Unsigned source tags are not claimed signed. Owner accepted recording this distinction.
+- [x] Durable CI excerpts and exact fingerprints/hashes: `docs/evidence/publisher-provenance/receipt.json` and `gpg-receipts.txt` in the same directory.
+- [ ] Independent AS-R05..AS-R08 review pending; preserve AS-R01..AS-R04 acceptance. Release HOLD.
+- Next: Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.

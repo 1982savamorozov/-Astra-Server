@@ -430,7 +430,15 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] JNA 5.6.0 and jna-platform 5.6.0 dual Apache-2.0/LGPL-2.1 notices are recorded; they appear in internal Unified Test Platform configurations, not app runtime. JSch 2.28.9 and Bouncy Castle 1.87 POM license data and embedded notices are recorded.
 - [x] Native test APK SHA-256 `bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc`; V2 signature verified; debug certificate; package `com.atomgroup.astraserver`; min API 28/target API 36; no INTERNET permission. APK not installed or released.
 - [x] PR #1 remains Draft/open, base `main` unchanged, no merge/release/POCO/recovery. Independent review requested from `1982savamorozov` for AS-R05..AS-R08; response pending.
-- [ ] Publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 remains HOLD: source tags are unsigned and vendor-published checksum/signature was not independently verified. Do not release until reviewer accepts the risk or stronger provenance is obtained.
+- [x] Publisher provenance cryptographic verification completed; see current AS-003-04-08-PROVENANCE receipt below.
 
 
 Documentation-only checkpoint: latest PR branch HEAD is `c2e9e51a11695658f47f08f79abc3867f15b6938`; final code candidate and all six accepted CI runs remain at `4c0026dc441f06ec793450c88ecf953d86c9a4f2`. PR #1 remains Draft/open, base `main` SHA `fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5`; reviewer `1982savamorozov` requested for AS-R05..AS-R08.
+
+
+## AS-003-04-08-PROVENANCE — 2026-12-19 (current; supersedes prior provenance HOLD)
+- [x] Both original Maven Central JAR SHA-256 values match committed project pins; detached PGP signatures verified with GnuPG GOODSIG/VALIDSIG and exit 0. JSch run 50476834254; BC scoped result in run 50476338628 (overall failure was JSch missing key). No repeat of accepted tests.
+- [x] JSch key identity corroborated by pinned Gradle trusted-key registry, not a direct publisher declaration; BC key sourced from official publisher repository. Unsigned source tags are not claimed signed. Owner accepted recording this distinction.
+- [x] Durable CI excerpts and exact fingerprints/hashes: `docs/evidence/publisher-provenance/receipt.json` and `gpg-receipts.txt` in the same directory.
+- [ ] Independent AS-R05..AS-R08 review pending; preserve AS-R01..AS-R04 acceptance. Release HOLD.
+- Next: Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.

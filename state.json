@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-08-FINAL",
+  "task": "AS-003-04-08-PROVENANCE",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "FINAL_SIX_CI_PASS_INDEPENDENT_REVIEW_REQUESTED_PUBLISHER_PROVENANCE_HOLD",
+  "status": "PROVENANCE_CRYPTOGRAPHIC_PASS_INDEPENDENT_REVIEW_PENDING",
   "release": "HOLD",
-  "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
+  "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -27,7 +27,7 @@
     "release": "HOLD"
   },
   "review_gate": {
-    "status": "HOLD_AS_R05_R08_FIX01_CI_AND_LICENSE_TRIAGE",
+    "status": "AS_R05_R08_INDEPENDENT_REVIEW_PENDING",
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
@@ -118,8 +118,8 @@
     }
   },
   "documentation_continuity": {
-    "status": "FIX01_TOOLCHAIN_COMMITTED_EVIDENCE_COLLECTION_RUNNING",
-    "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+    "status": "PROVENANCE_RECEIPT_RECORDED",
+    "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
     "release_documentation_review": "PENDING",
     "history_rewrite": "NOT_AUTHORIZED"
   },
@@ -133,7 +133,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "FINAL_SIX_CI_PASS; LICENSE_INVENTORY_SCOPED_PASS; INDEPENDENT_REVIEW_REQUESTED; PUBLISHER_PROVENANCE_HOLD",
+    "status": "FINAL_SIX_CI_PASS_PROVENANCE_CRYPTOGRAPHIC_PASS_INDEPENDENT_REVIEW_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -147,11 +147,11 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
+    "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
     "release": "HOLD",
-    "kotlin": "2.3.10",
+    "kotlin": "2.4.21",
     "agp": "8.13.2",
-    "gradle": "8.13",
+    "gradle": "8.14.9",
     "gradle_distribution_checksum": "OFFICIAL_VALUE_MATCH",
     "ci": "GREEN_50381615166",
     "first_run": {
@@ -792,7 +792,7 @@
       "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     },
     "build_chain_fix01": {
-      "status": "FINAL_SIX_CI_PASS; LICENSE_INVENTORY_SCOPED_PASS; INDEPENDENT_REVIEW_REQUESTED; PUBLISHER_PROVENANCE_HOLD",
+      "status": "FINAL_SIX_CI_PASS_PROVENANCE_CRYPTOGRAPHIC_PASS_INDEPENDENT_REVIEW_PENDING",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
       "branch": "docs/as-002-autonomous-host-checkpoint",
@@ -832,9 +832,9 @@
         "requested": true
       },
       "release": "HOLD",
-      "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
+      "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
       "owner_approval": true,
-      "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+      "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
       "first_ci_runs": {
         "50418811143": "PASS",
         "50418811368": "PASS",
@@ -879,7 +879,7 @@
         }
       },
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
-      "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+      "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
       "artifact_sha256": {
         "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
         "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1024,14 +1024,47 @@
       },
       "as_r05": "PASS_SCOPED: Gradle 8.14.9 distribution pinned by SHA-256 and installer retry tests pass",
       "as_r06": "PASS_SCOPED: Kotlin 2.4.21 / R8 9.1.31 applied to Kotlin Android roots; Java-only crypto/vault roots do not apply Kotlin plugin; all six builds pass",
-      "as_r07": "HOLD_PROVENANCE: JSch 2.28.9 and Bouncy Castle 1.87 artifact SHA pins, strict verification and notices pass; source tags unsigned and vendor checksum/signature not independently verified",
+      "as_r07": "DEVELOPER_PASS_SCOPED_SIGNATURES_AND_DIGESTS_VERIFIED; INDEPENDENT_REVIEW_PENDING",
       "as_r08": "PASS_SCOPED: strict dependency verification, unchanged lock/metadata pins, complete six-root configuration inventory, parent-POM license inheritance, embedded notices; metadata-only unresolved POMs explicitly recorded",
-      "publisher_provenance_status": "HOLD_UNSIGNED_SOURCE_TAGS_AND_VENDOR_CHECKSUM_SIGNATURE_NOT_INDEPENDENTLY_VERIFIED",
+      "publisher_provenance_status": "CRYPTOGRAPHIC_PASS_BOTH_JSCH_DOWNSTREAM_CORROBORATED_BC_PUBLISHER_KEY",
       "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
-      "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938"
+      "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+      "publisher_provenance": {
+        "task": "AS-003-04-08-PROVENANCE",
+        "date": "2026-12-19",
+        "source_candidate": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+        "status": "CRYPTOGRAPHIC_PASS_BOTH",
+        "jsch": {
+          "run": 50476834254,
+          "job": 155750025637,
+          "artifact": 17305551403,
+          "artifact_sha256": "3e0530aa5f09c66fe53229e516cacebca643b541de2c2acd9d297b8717ef5528",
+          "jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+          "fingerprint": "D4D4DEC73685B1A135E45E5C47933D17F199636B",
+          "signature": "VALIDSIG_EXIT_0",
+          "identity": "DOWNSTREAM_CORROBORATED_BY_PINNED_GRADLE_TRUSTED_KEY_REGISTRY_NOT_DIRECT_PUBLISHER_DECLARATION",
+          "trust_source": "https://github.com/gradle/gradle/blob/1fb6cae90790a286c73cbc179aae480c7ab59efc/gradle/verification-metadata.xml",
+          "keyring_blob": "5c52366cd5302c21b4debdddd475fac7a3b794b5"
+        },
+        "bc": {
+          "run": 50476338628,
+          "job": 155748509481,
+          "artifact": 17304404416,
+          "artifact_sha256": "b26fde1a520d5379af98ed3c2822be2db6d3216a8bc41f7ee1329c9a810ad08e",
+          "jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+          "fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+          "signature": "VALIDSIG_EXIT_0",
+          "identity": "PUBLISHER_REPOSITORY_KEY",
+          "trust_source": "https://github.com/bcgit/bc-java/blob/dd1e61c26066d0793d3f348bf6b4d9b73b701e77/bc_maven_public_key.asc"
+        },
+        "prior_failures": "50476338628 JSch NO_PUBKEY; 50476402385 JSch UID-less certificate skipped; superseded by 50476834254. First run overall failure does not invalidate BC step.",
+        "review": "AS-R05..AS-R08 pending",
+        "release": "HOLD",
+        "repeat": "Only on artifact change or justified new risk"
+      }
     },
-    "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
-    "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+    "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+    "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
     "latest_ci_runs": {
       "50473634934": "PASS_NATIVE",
       "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1144,14 +1177,47 @@
     },
     "as_r05": "PASS_SCOPED: Gradle 8.14.9 distribution pinned by SHA-256 and installer retry tests pass",
     "as_r06": "PASS_SCOPED: Kotlin 2.4.21 / R8 9.1.31 applied to Kotlin Android roots; Java-only crypto/vault roots do not apply Kotlin plugin; all six builds pass",
-    "as_r07": "HOLD_PROVENANCE: JSch 2.28.9 and Bouncy Castle 1.87 artifact SHA pins, strict verification and notices pass; source tags unsigned and vendor checksum/signature not independently verified",
+    "as_r07": "DEVELOPER_PASS_SCOPED_SIGNATURES_AND_DIGESTS_VERIFIED; INDEPENDENT_REVIEW_PENDING",
     "as_r08": "PASS_SCOPED: strict dependency verification, unchanged lock/metadata pins, complete six-root configuration inventory, parent-POM license inheritance, embedded notices; metadata-only unresolved POMs explicitly recorded",
-    "publisher_provenance_status": "HOLD_UNSIGNED_SOURCE_TAGS_AND_VENDOR_CHECKSUM_SIGNATURE_NOT_INDEPENDENTLY_VERIFIED",
+    "publisher_provenance_status": "CRYPTOGRAPHIC_PASS_BOTH_JSCH_DOWNSTREAM_CORROBORATED_BC_PUBLISHER_KEY",
     "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
-    "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938"
+    "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+    "publisher_provenance": {
+      "task": "AS-003-04-08-PROVENANCE",
+      "date": "2026-12-19",
+      "source_candidate": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+      "status": "CRYPTOGRAPHIC_PASS_BOTH",
+      "jsch": {
+        "run": 50476834254,
+        "job": 155750025637,
+        "artifact": 17305551403,
+        "artifact_sha256": "3e0530aa5f09c66fe53229e516cacebca643b541de2c2acd9d297b8717ef5528",
+        "jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+        "fingerprint": "D4D4DEC73685B1A135E45E5C47933D17F199636B",
+        "signature": "VALIDSIG_EXIT_0",
+        "identity": "DOWNSTREAM_CORROBORATED_BY_PINNED_GRADLE_TRUSTED_KEY_REGISTRY_NOT_DIRECT_PUBLISHER_DECLARATION",
+        "trust_source": "https://github.com/gradle/gradle/blob/1fb6cae90790a286c73cbc179aae480c7ab59efc/gradle/verification-metadata.xml",
+        "keyring_blob": "5c52366cd5302c21b4debdddd475fac7a3b794b5"
+      },
+      "bc": {
+        "run": 50476338628,
+        "job": 155748509481,
+        "artifact": 17304404416,
+        "artifact_sha256": "b26fde1a520d5379af98ed3c2822be2db6d3216a8bc41f7ee1329c9a810ad08e",
+        "jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+        "fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+        "signature": "VALIDSIG_EXIT_0",
+        "identity": "PUBLISHER_REPOSITORY_KEY",
+        "trust_source": "https://github.com/bcgit/bc-java/blob/dd1e61c26066d0793d3f348bf6b4d9b73b701e77/bc_maven_public_key.asc"
+      },
+      "prior_failures": "50476338628 JSch NO_PUBKEY; 50476402385 JSch UID-less certificate skipped; superseded by 50476834254. First run overall failure does not invalidate BC step.",
+      "review": "AS-R05..AS-R08 pending",
+      "release": "HOLD",
+      "repeat": "Only on artifact change or justified new risk"
+    }
   },
-  "last_completed_task": "AS-003-FINAL-SIX-ROOT-CI-AND-LICENSE-INVENTORY",
-  "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+  "last_completed_task": "AS-003-04-08-PROVENANCE",
+  "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1161,7 +1227,7 @@
     "50473634968": "PASS_JVM_SSH"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+  "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1194,7 +1260,7 @@
     "draft": true,
     "merged": false,
     "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
-    "head_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+    "head_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
     "reviewer_requested": "1982savamorozov"
   }
 }
