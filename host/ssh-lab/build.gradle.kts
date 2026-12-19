@@ -34,7 +34,10 @@ val recordJschDigest = tasks.register("recordJschDigest") {
         val jar = jars.single()
         val digest = MessageDigest.getInstance("SHA-256")
             .digest(jar.readBytes()).joinToString("") { "%02x".format(it.toInt() and 0xff) }
-        check(digest == "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98") {
+        val forceMismatch = providers.gradleProperty("astraTestForceJschDigestMismatch").isPresent
+        val expectedDigest = if (forceMismatch) "0".repeat(64)
+            else "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98"
+        check(digest == expectedDigest) {
             "JSCH_JAR_SHA256_MISMATCH"
         }
         println("JSCH_JAR_SHA256_PASS=$digest")

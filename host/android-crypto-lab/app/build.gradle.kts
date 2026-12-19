@@ -35,7 +35,9 @@ val checkProbeJars = tasks.register("checkProbeJars") {
         for ((name, file) in jars.toSortedMap()) {
             val sha = MessageDigest.getInstance("SHA-256").digest(file.readBytes())
                 .joinToString("") { "%02x".format(it.toInt() and 255) }
-            check(sha == expected.getValue(name)) { "LAB_DEPENDENCY_DIGEST_MISMATCH:$name" }
+            val forcedMismatch = providers.gradleProperty("astraTestForceProbeJarDigestMismatch").orNull == name
+            val expectedDigest = if (forcedMismatch) "0".repeat(64) else expected.getValue(name)
+            check(sha == expectedDigest) { "LAB_DEPENDENCY_DIGEST_MISMATCH:$name" }
             println("PROBE_JAR_SHA256_PASS $name $sha")
         }
     }

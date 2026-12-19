@@ -34,6 +34,18 @@ jobs:
           set -euo pipefail
           bash scripts/ci/install-gradle.sh
           "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/ssh-lab --no-daemon --dependency-verification=strict checkSessionLimits
+      - name: Verify JSch digest mismatch fails closed
+        run: |
+          set -euo pipefail
+          gradle="$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+          log="$RUNNER_TEMP/jsch-digest-negative.log"
+          if "$gradle" -p host/ssh-lab --no-daemon --dependency-verification=strict \
+            -PastraTestForceJschDigestMismatch=true recordJschDigest >"$log" 2>&1; then
+            echo "JVM_SSH_ACCEPTED_FORCED_JSCH_DIGEST_MISMATCH" >&2
+            exit 1
+          fi
+          grep -Fq "JSCH_JAR_SHA256_MISMATCH" "$log"
+          echo JVM_SSH_JSCH_DIGEST_MISMATCH_NEGATIVE_PASS
       - name: Real isolated OpenSSH session and forced-command checks
         run: bash host/ssh-lab/run-real-ssh.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
       - name: Collect Gradle dependency and license evidence

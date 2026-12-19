@@ -41,6 +41,18 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
           if grep -Fq android.permission.INTERNET "$RUNNER_TEMP/probe-permissions.txt"; then exit 1; fi
           sha256sum "$apk"
+      - name: Verify JSch and Bouncy Castle digest mismatch fails closed
+        run: |
+          set -euo pipefail
+          gradle="$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+          log="$RUNNER_TEMP/crypto-digest-negative.log"
+          if "$gradle" -p host/android-crypto-lab --no-daemon --dependency-verification=strict \
+            -PastraTestForceProbeJarDigestMismatch=bcprov-jdk18on-1.87.jar :app:checkProbeJars >"$log" 2>&1; then
+            echo "ANDROID_CRYPTO_ACCEPTED_FORCED_DIGEST_MISMATCH" >&2
+            exit 1
+          fi
+          grep -Fq "LAB_DEPENDENCY_DIGEST_MISMATCH:bcprov-jdk18on-1.87.jar" "$log"
+          echo ANDROID_CRYPTO_DIGEST_MISMATCH_NEGATIVE_PASS
       - name: Install missing emulator runtime library
         run: |
           set -euo pipefail
