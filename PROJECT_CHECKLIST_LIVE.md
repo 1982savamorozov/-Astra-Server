@@ -366,3 +366,18 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Collect and review generated dependency verification metadata, lockfiles, full dependency graphs and license/NOTICE inventory.
 - [ ] Independently re-review AS-R05..AS-R08 only; preserve AS-R01..AS-R04 scoped acceptance.
 - [ ] Keep main merge, production, POCO, recovery and release HOLD.
+
+
+#### FIX01 first-pass CI receipt — 2026-12-19
+- [x] Gradle 8.14.9 installer checksum and checksum-mismatch test: PASS.
+- [x] Dependency inventory parser unit tests: PASS.
+- [x] Synthetic Gradle dependency-verification tampered-JAR negative test: PASS.
+- [x] All six build roots compiled successfully with Gradle 8.14.9; Kotlin 2.4.21/Compose 2.4.21/R8 9.1.31/AGP 8.13.2 Android builds PASS.
+- [x] JSch/BC expected SHA-256 positive checks PASS.
+- [x] Native unit tests, lint, debug APK identity/signature PASS (debug-only, not release).
+- [x] Android API 28 and API 36 isolated runtime suites PASS; JVM real OpenSSH loopback PASS.
+- [x] Bound SSH first job failed at plugin marker resolution; retry of only that failed job PASS.
+- [ ] Replace root-only Android dependency report with full `:app:dependencies` graphs.
+- [ ] Scope inventory using lockfile configurations and corroborate the two missing POM license declarations.
+- [ ] Commit generated verification metadata and lockfiles; then run strict dependency verification.
+- [ ] Obtain independent re-review of AS-R05..AS-R08 only.

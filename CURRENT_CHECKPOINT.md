@@ -267,3 +267,16 @@ Implementation prepared: common fail-closed Gradle 8.14.9 installer and checksum
 No CI result is claimed yet. Generated verification metadata/lockfiles and full resolved dependency inventories are pending Actions evidence. AS-R01..AS-R04 remain accepted and will not be rerun absent material cause. No production, POCO, recovery, main merge or release action.
 
 Next: Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.
+
+
+### AS-003-04-08-FIX01 — first-pass CI results (2026-12-19)
+
+Source commit `341f19de98a9c7d65a11532750eee8af9f64225a`. All six workflows completed successfully. Bound SSH had one initial job failure while resolving the Kotlin Android plugin marker; rerunning only that failed job succeeded without source changes. The first-pass receipt is `docs/evidence/as-003-04-08-fix01/first-pass/CI-RECEIPTS.md`.
+
+Passed: Gradle 8.14.9 checksum installer and mismatch test; dependency-inventory unit tests; synthetic Gradle dependency-verification rejection of a tampered JAR; all six build roots on Gradle 8.14.9; Kotlin 2.4.21/Compose 2.4.21/R8 9.1.31/AGP 8.13.2 Android builds; positive JSch/BC SHA-256 checks; native unit tests/lint/debug APK identity/signature; isolated Android API 28/36 runtime suites; JVM real OpenSSH loopback.
+
+Native debug APK SHA-256: `ea1aeb8c9bdd0208df785aa848862c64673d229de49f704b9b0f23e077597156`. It is `com.atomgroup.astraserver` 0.1.0-dev, minSdk 28/targetSdk 36, debuggable and signed with the Android Debug certificate. It is not a stable release artifact. INTERNET permission is absent; only the dynamic receiver permission is present.
+
+Evidence limitation found: the first-pass collector ran the root `dependencies` task for Android builds rather than `:app:dependencies`, so the Android project dependency reports are incomplete. Its cache inventory also needs lockfile-based scope separation to distinguish product/test modules from Gradle tooling. First-pass metadata/lockfiles are provisional and not yet committed. Strict verification against committed metadata remains NOT_RUN. Do not mark AS-R08 complete yet.
+
+Next: Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release.

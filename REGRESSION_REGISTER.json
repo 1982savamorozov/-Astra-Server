@@ -79,7 +79,7 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "BUILD_CHAIN_REMEDIATION_IN_PROGRESS",
+    "status": "FIRST_PASS_CI_PASS_DEPENDENCY_INVENTORY_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -87,7 +87,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "REQUEST_CHANGES_AS_R05_R08_BUILD_CHAIN_REMEDIATION_REQUIRED",
-    "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+    "next": "Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -732,31 +732,101 @@
       "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     },
     "build_chain_regressions_08a": {
-      "status": "IN_PROGRESS_SOURCE_CHANGES_PREPARED",
+      "status": "FIRST_PASS_CI_PASS_INVENTORY_SCOPE_FIX_REQUIRED",
       "source_review": "OWNER_SUPPLIED_REVIEW_REPORT_IN_CHAT",
-      "candidate_head": "9f65587ec015abc72bacbbc0870385035debb20a",
+      "candidate_head": "341f19de98a9c7d65a11532750eee8af9f64225a",
       "required_checks": [
-        "Gradle installer accepts only the official Gradle 8.14.9 binary ZIP SHA-256 and stops before extraction on mismatch",
-        "Synthetic local Maven project passes with correct artifact and fails closed after the JAR bytes are modified under strict dependency verification",
-        "KGP 2.4.21 / Compose 2.4.21 / R8 9.1.31 / AGP 8.13.2 Android build, lint and APK identity checks pass",
-        "Android Crypto rejects JSch or BC digest mismatch and missing JAR",
-        "JVM SSH rejects JSch digest mismatch and missing JAR",
-        "Resolved native product runtime classpath contains no JSch/BC lab artifacts",
-        "All six build roots generate verification metadata and dependency lockfiles where dependencies exist",
-        "Product compile/runtime/test and each isolated lab dependency graph are captured",
-        "All cached resolved modules have POM license metadata or an explicit unresolved status; embedded license/NOTICE files and hashes are inventoried"
+        "Gradle installer accepts only official Gradle 8.14.9 binary ZIP SHA-256 and stops before extraction on mismatch — PASS",
+        "Synthetic local Maven project passes with correct artifact and fails closed after JAR bytes are modified under strict dependency verification — PASS",
+        "KGP 2.4.21 / Compose 2.4.21 / R8 9.1.31 / AGP 8.13.2 Android builds, lint and APK identity checks — PASS first pass",
+        "Android Crypto JSch/BC and JVM SSH JSch expected SHA-256 positive checks — PASS; negative custom digest path not separately executed",
+        "Resolved native product runtime classpath contains no JSch/BC lab artifacts — PASS from generated app lockfile",
+        "All six build roots generate first-pass verification metadata and dependency lockfiles — PASS; provisional, not committed",
+        "Product compile/runtime/test and each isolated lab dependency graph — Android report incomplete because first-pass collector used root task; rerun via inventory workflow",
+        "Product/test license inventory — pending lockfile scoping; first-pass raw cache includes build-tooling modules",
+        "Strict verification against committed metadata and lockfiles — NOT_RUN",
+        "Independent re-review AS-R05..AS-R08 — PENDING"
       ],
       "no_duplicate_tests": "AS-R01..AS-R04 and accepted Android runtime suites remain accepted; rerun only material affected checks.",
       "candidate_base": "c77c08f7faa865b1feb7cc5f21264a034b5b08bb",
-      "fix_branch": "fix/as-003-04-08-fix01-build-chain"
+      "fix_branch": "fix/as-003-04-08-fix01-build-chain",
+      "first_pass_ci": {
+        "source_commit": "341f19de98a9c7d65a11532750eee8af9f64225a",
+        "overall": "ALL_SIX_WORKFLOWS_SUCCESS_AFTER_ONE_BOUND_SSH_RETRY",
+        "workflows": {
+          "native_build": {
+            "run_id": 50418811159,
+            "result": "SUCCESS",
+            "job_id": 155563621696
+          },
+          "android_crypto_lab": {
+            "run_id": 50418811264,
+            "result": "SUCCESS",
+            "job_id": 155563622067
+          },
+          "android_ssh_lab": {
+            "run_id": 50418811224,
+            "result": "SUCCESS",
+            "job_id": 155563622171
+          },
+          "android_vault_lab": {
+            "run_id": 50418811368,
+            "result": "SUCCESS",
+            "job_id": 155563622096
+          },
+          "jvm_ssh_lab": {
+            "run_id": 50418811143,
+            "result": "SUCCESS",
+            "job_id": 155563622025
+          },
+          "android_bound_ssh_lab": {
+            "run_id": 50418811173,
+            "result": "SUCCESS_AFTER_RETRY",
+            "first_job_id": 155563621779,
+            "first_attempt": "FAILURE_KOTLIN_ANDROID_PLUGIN_MARKER_RESOLUTION",
+            "retry_job_id": 155564551059,
+            "retry_result": "SUCCESS"
+          }
+        },
+        "checks": {
+          "gradle_installer_checksum_and_mismatch_test": "PASS",
+          "dependency_inventory_python_unit_tests": "PASS",
+          "gradle_dependency_verification_tampered_jar_negative_test": "PASS",
+          "gradle_8_14_9_kotlin_2_4_21_compose_2_4_21_agp_8_13_2_r8_9_1_31_builds": "PASS",
+          "jsch_and_bc_expected_sha256_positive_checks": "PASS",
+          "native_unit_tests_lint_debug_apk_identity_and_signature": "PASS_DEBUG_ARTIFACT_ONLY",
+          "android_api28_and_api36_isolated_runtime_suites": "PASS",
+          "jvm_real_openssh_loopback": "PASS"
+        },
+        "native_apk": {
+          "artifact_run_id": 50418811159,
+          "sha256": "ea1aeb8c9bdd0208df785aa848862c64673d229de49f704b9b0f23e077597156",
+          "application_id": "com.atomgroup.astraserver",
+          "version": "0.1.0-dev",
+          "min_sdk": 28,
+          "target_sdk": 36,
+          "compile_sdk": 36,
+          "debuggable": true,
+          "signing": "Android Debug certificate; not a stable/release signature",
+          "internet_permission": "ABSENT",
+          "permissions": "Only DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        },
+        "limitations": {
+          "android_dependency_report": "FIRST_PASS_COLLECTOR_USED_ROOT_DEPENDENCIES_TASK; Android :app dependency graphs were not fully emitted.",
+          "dependency_inventory": "FIRST_PASS_CACHE_SCAN_DID_NOT_SCOPE_ALL_CACHED_MODULES_BY_LOCKFILE; build-tooling modules mixed with project dependencies.",
+          "generated_metadata": "PROVISIONAL_FIRST_PASS_ARTIFACTS_NOT_YET_COMMITTED",
+          "strict_verification": "NOT_RUN_AGAINST_COMMITTED_METADATA",
+          "independent_review": "PENDING"
+        }
+      }
     },
     "build_chain_fix01": {
-      "status": "SOURCE_CHANGES_PREPARED_CI_NOT_RUN",
+      "status": "FIRST_PASS_CI_PASS_DEPENDENCY_INVENTORY_PENDING",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
       "branch": "fix/as-003-04-08-fix01-build-chain",
       "base_sha": "c77c08f7faa865b1feb7cc5f21264a034b5b08bb",
-      "intended_target_branch": "docs/as-002-autonomous-host-checkpoint",
+      "source_commit": "341f19de98a9c7d65a11532750eee8af9f64225a",
       "gradle": {
         "version": "8.14.9",
         "distribution": "binary-only ZIP",
@@ -768,7 +838,7 @@
         "kotlin_gradle_plugin": "2.4.21",
         "compose_compiler_plugin": "2.4.21",
         "r8_override": "9.1.31",
-        "compatibility": "official Kotlin compatibility table supports KGP 2.4.20–2.4.21 with Gradle 7.6.3–9.7.0 and AGP 8.5.2–9.3.1; AGP 8.13.2 is within this range"
+        "build_result": "FIRST_PASS_ALL_ANDROID_BUILD_ROOTS_SUCCESS"
       },
       "source_changes": [
         "Centralized checksum-verified Gradle 8.14.9 installer and fail-closed checksum-mismatch test.",
@@ -777,15 +847,87 @@
         "Added official R8 9.1.31 override to Android roots using Kotlin 2.4.",
         "Enforced existing JSch and Bouncy Castle SHA-256 pins in Android Crypto and JVM SSH labs.",
         "Enabled Gradle dependency locking for all six build roots.",
-        "Added per-root Gradle dependency verification, resolved dependency graph and POM/license/embedded notice inventory evidence collection.",
-        "Updated six Gradle 8.13 workflows to use the common pinned installer and collect evidence."
+        "Added first-pass CI collection of Gradle verification metadata, lockfiles, dependency graphs and license/notice inventory evidence.",
+        "Updated six Gradle 8.13 workflows to use the common pinned installer."
       ],
-      "ci": "NOT_RUN",
-      "generated_verification_metadata": "NOT_YET_COLLECTED",
-      "generated_lockfiles": "NOT_YET_COLLECTED",
+      "ci": "FIRST_PASS_ALL_SIX_SUCCESS_AFTER_ONE_BOUND_SSH_RETRY",
+      "ci_first_pass": {
+        "source_commit": "341f19de98a9c7d65a11532750eee8af9f64225a",
+        "overall": "ALL_SIX_WORKFLOWS_SUCCESS_AFTER_ONE_BOUND_SSH_RETRY",
+        "workflows": {
+          "native_build": {
+            "run_id": 50418811159,
+            "result": "SUCCESS",
+            "job_id": 155563621696
+          },
+          "android_crypto_lab": {
+            "run_id": 50418811264,
+            "result": "SUCCESS",
+            "job_id": 155563622067
+          },
+          "android_ssh_lab": {
+            "run_id": 50418811224,
+            "result": "SUCCESS",
+            "job_id": 155563622171
+          },
+          "android_vault_lab": {
+            "run_id": 50418811368,
+            "result": "SUCCESS",
+            "job_id": 155563622096
+          },
+          "jvm_ssh_lab": {
+            "run_id": 50418811143,
+            "result": "SUCCESS",
+            "job_id": 155563622025
+          },
+          "android_bound_ssh_lab": {
+            "run_id": 50418811173,
+            "result": "SUCCESS_AFTER_RETRY",
+            "first_job_id": 155563621779,
+            "first_attempt": "FAILURE_KOTLIN_ANDROID_PLUGIN_MARKER_RESOLUTION",
+            "retry_job_id": 155564551059,
+            "retry_result": "SUCCESS"
+          }
+        },
+        "checks": {
+          "gradle_installer_checksum_and_mismatch_test": "PASS",
+          "dependency_inventory_python_unit_tests": "PASS",
+          "gradle_dependency_verification_tampered_jar_negative_test": "PASS",
+          "gradle_8_14_9_kotlin_2_4_21_compose_2_4_21_agp_8_13_2_r8_9_1_31_builds": "PASS",
+          "jsch_and_bc_expected_sha256_positive_checks": "PASS",
+          "native_unit_tests_lint_debug_apk_identity_and_signature": "PASS_DEBUG_ARTIFACT_ONLY",
+          "android_api28_and_api36_isolated_runtime_suites": "PASS",
+          "jvm_real_openssh_loopback": "PASS"
+        },
+        "native_apk": {
+          "artifact_run_id": 50418811159,
+          "sha256": "ea1aeb8c9bdd0208df785aa848862c64673d229de49f704b9b0f23e077597156",
+          "application_id": "com.atomgroup.astraserver",
+          "version": "0.1.0-dev",
+          "min_sdk": 28,
+          "target_sdk": 36,
+          "compile_sdk": 36,
+          "debuggable": true,
+          "signing": "Android Debug certificate; not a stable/release signature",
+          "internet_permission": "ABSENT",
+          "permissions": "Only DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        },
+        "limitations": {
+          "android_dependency_report": "FIRST_PASS_COLLECTOR_USED_ROOT_DEPENDENCIES_TASK; Android :app dependency graphs were not fully emitted.",
+          "dependency_inventory": "FIRST_PASS_CACHE_SCAN_DID_NOT_SCOPE_ALL_CACHED_MODULES_BY_LOCKFILE; build-tooling modules mixed with project dependencies.",
+          "generated_metadata": "PROVISIONAL_FIRST_PASS_ARTIFACTS_NOT_YET_COMMITTED",
+          "strict_verification": "NOT_RUN_AGAINST_COMMITTED_METADATA",
+          "independent_review": "PENDING"
+        }
+      },
+      "generated_verification_metadata": "PROVISIONAL_FIRST_PASS_ARTIFACTS_NOT_YET_COMMITTED",
+      "generated_lockfiles": "PROVISIONAL_FIRST_PASS_ARTIFACTS_NOT_YET_COMMITTED",
+      "full_dependency_graphs": "INCOMPLETE_ANDROID_APP_REPORTS_ROOT_TASK_ONLY",
+      "license_inventory": "FIRST_PASS_CACHE_INVENTORY_REQUIRES_LOCKFILE_SCOPE_AND_MANUAL_LICENSE_CORROBORATION",
+      "strict_validation": "NOT_RUN",
       "independent_review": "PENDING",
       "release": "HOLD",
-      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
+      "next": "Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release."
     }
   }
 }
