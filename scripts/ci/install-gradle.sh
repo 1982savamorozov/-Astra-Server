@@ -29,7 +29,7 @@ mv "$gradle" "$distribution/bin/gradle.real"
 cat > "$gradle" <<'WRAPPER'
 #!/usr/bin/env bash
 set -euo pipefail
-real="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)/gradle.real"
+real="$(dirname -- "$0")/gradle.real"
 tmp="$(mktemp)"
 trap 'rm -f -- "$tmp"' EXIT
 attempt=1
