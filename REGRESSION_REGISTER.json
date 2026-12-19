@@ -93,7 +93,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Check only new native CI for typed status adapter and elapsed-time resume handling. Independent AS-R05..AS-R08 pending; after scoped PASS connect existing bound SSH/Vault transport and run affected integration checks. No main, POCO, recovery, production or release.",
+    "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1247,13 +1247,19 @@
     "linux_status_adapter": {
       "task": "AS-003-04-10-STATUS-ADAPTER",
       "base": "87004943f45362ab566f1bc445239a43082acb4e",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_ATTEMPT_1_DEPENDENCY_RESOLUTION_FAILED_RETRY_REQUESTED",
       "new_test_methods": 2,
       "declared_total": 14,
       "transport": "REVIEW_GATED_NOT_CONNECTED",
       "dependencies": "UNCHANGED",
       "device": "NOT_RUN",
-      "next": "Check only new native CI for typed status adapter and elapsed-time resume handling. Independent AS-R05..AS-R08 pending; after scoped PASS connect existing bound SSH/Vault transport and run affected integration checks. No main, POCO, recovery, production or release."
+      "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
+      "source": "88943f8ac2dffdc99834b600ceee88dda367ebca",
+      "run": 50484772280,
+      "failed_job": 155774308363,
+      "unit_tests": "NOT_RUN_ATTEMPT_1",
+      "failure": "Kotlin Android plugin marker 2.4.21 unresolved; upstream cause unconfirmed",
+      "retry": "FAILED_JOBS_ONLY_REQUEST_ACCEPTED"
     }
   },
   "latest_ci_runs": {

@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-10-STATUS-ADAPTER",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "STATUS_ADAPTER_CI_PENDING",
+  "status": "STATUS_ADAPTER_CI_RETRY_REQUESTED",
   "release": "HOLD",
-  "next": "Check only new native CI for typed status adapter and elapsed-time resume handling. Independent AS-R05..AS-R08 pending; after scoped PASS connect existing bound SSH/Vault transport and run affected integration checks. No main, POCO, recovery, production or release.",
+  "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -147,7 +147,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Check only new native CI for typed status adapter and elapsed-time resume handling. Independent AS-R05..AS-R08 pending; after scoped PASS connect existing bound SSH/Vault transport and run affected integration checks. No main, POCO, recovery, production or release.",
+    "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
     "release": "HOLD",
     "kotlin": "2.4.21",
     "agp": "8.13.2",
@@ -1240,13 +1240,19 @@
     "linux_status_adapter": {
       "task": "AS-003-04-10-STATUS-ADAPTER",
       "base": "87004943f45362ab566f1bc445239a43082acb4e",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "CI_ATTEMPT_1_DEPENDENCY_RESOLUTION_FAILED_RETRY_REQUESTED",
       "new_test_methods": 2,
       "declared_total": 14,
       "transport": "REVIEW_GATED_NOT_CONNECTED",
       "dependencies": "UNCHANGED",
       "device": "NOT_RUN",
-      "next": "Check only new native CI for typed status adapter and elapsed-time resume handling. Independent AS-R05..AS-R08 pending; after scoped PASS connect existing bound SSH/Vault transport and run affected integration checks. No main, POCO, recovery, production or release."
+      "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
+      "source": "88943f8ac2dffdc99834b600ceee88dda367ebca",
+      "run": 50484772280,
+      "failed_job": 155774308363,
+      "unit_tests": "NOT_RUN_ATTEMPT_1",
+      "failure": "Kotlin Android plugin marker 2.4.21 unresolved; upstream cause unconfirmed",
+      "retry": "FAILED_JOBS_ONLY_REQUEST_ACCEPTED"
     }
   },
   "last_completed_task": "AS-003-04-09-UI",
@@ -1293,7 +1299,7 @@
     "draft": true,
     "merged": false,
     "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
-    "head_sha": "82534b3c422e46187395be56993138f511b3797f",
+    "head_sha": "88943f8ac2dffdc99834b600ceee88dda367ebca",
     "reviewer_requested": "1982savamorozov"
   }
 }
