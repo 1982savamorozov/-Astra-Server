@@ -415,3 +415,8 @@ GitHub Actions [50500976824](https://github.com/1982savamorozov/-Astra-Server/ac
 Sanitized artifact [17315017143](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50500976824/artifacts/17315017143), archive SHA-256 `629bed3b26c69124994c562d68d171db2ee9e20654325d7fe848e9b71c9318fe`, 13 entries. All 12 entries listed in EVIDENCE-SHA256.txt independently verified. App APK SHA-256 `142c1d1372a6d37e7e251fe6b6739f2123ee5de67fdb1837f7b2bf87ed9afc14`; instrumentation APK SHA-256 `5faf31c54272e9d63e44d5e1ef8c210892457cd1240f77cd2c4063d9d79b1940`. No private keys, host pins, raw SSH logs or backup contents were uploaded.
 
 The workflow ended FAILURE only after `MANAGEMENT_INTEGRATION_PASS api=36`: runner line 388 reported `unexpected EOF while looking for matching single quote`. The API 36 product phases and fixture/emulator cleanup passed; this is a runner-tail defect, not an observed app/runtime failure. Remove the duplicated trailing shell block, retain one success marker followed by explicit `exit 0`, then execute API 36 once more. Do not rerun accepted API 28 or JUnit 30/30. Release HOLD; no main, POCO, production, live restore or deployment.
+
+
+
+## Workflow trigger correction — 2026-12-19
+The previous checkpoint commit accidentally retained the push trigger in the completed management integration workflow; GitHub consequently started duplicate run 50501823680 after the API 28/36 evidence was already accepted. The workflow is now manual-dispatch only. Do not treat run 50501823680 as a new acceptance gate or repeat completed product tests. The durable API 28 and API 36 receipts remain the acceptance basis. Future SSH/SFTP work will use its own targeted workflow.

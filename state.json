@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-15-MANAGEMENT-INTEGRATION",
+  "task": "AS-003-04-16-SSH-SFTP",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "MANAGEMENT_API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
+  "status": "MANAGEMENT_INTEGRATION_PASS",
   "release": "HOLD",
-  "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
+  "next": "Start AS-003-04-16 SSH/SFTP; no repeat of management integration or accepted JUnit. No main, production, POCO or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -151,7 +151,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "MANAGEMENT_API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
+    "status": "MANAGEMENT_INTEGRATION_PASS",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -159,7 +159,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
+    "next": "Start AS-003-04-16 SSH/SFTP; no repeat of management integration or accepted JUnit. No main, production, POCO or release.",
     "release": "HOLD",
     "kotlin": "2.4.21",
     "agp": "8.13.2",
@@ -1075,8 +1075,8 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
-    "latest_branch_head": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+    "current_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "latest_branch_head": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
     "latest_ci_runs": {
       "50473634934": "PASS_NATIVE",
       "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1467,7 +1467,7 @@
     "management": {
       "task": "AS-003-04-15-MANAGEMENT",
       "base": "6ac0499a9c331d66b41dda150d7296feae048ed8",
-      "status": "API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
+      "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
       "operations": 11,
       "host_tests_declared": 6,
       "new_junit_methods": 4,
@@ -1588,7 +1588,7 @@
     }
   },
   "last_completed_task": "AS-003-04-15-MANAGEMENT-API36-RUNTIME-EVIDENCE",
-  "current_sha": "41819e4a6560241050beea64c87f99ef3684593c",
+  "current_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1603,7 +1603,7 @@
     "50500976824": "API36_RUNTIME_PHASES_PASS_WRAPPER_SYNTAX_FAILURE_ARTIFACT_VERIFIED"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "41819e4a6560241050beea64c87f99ef3684593c",
+  "latest_branch_head": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",

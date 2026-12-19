@@ -1,14 +1,5 @@
 name: Astra Server authorized Linux management integration
 on:
-  push:
-    branches:
-      - 'docs/as-002-autonomous-host-checkpoint'
-    paths:
-      - 'host/native/**'
-      - 'host/native-management-integration/**'
-      - 'native-app/app/src/main/**'
-      - 'native-app/app/build.gradle.kts'
-      - '.github/workflows/native-management-integration.yml'
   workflow_dispatch:
 permissions:
   contents: read

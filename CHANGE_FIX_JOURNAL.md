@@ -317,3 +317,8 @@ API 28 is accepted from verified phase receipts; it will not be rerun. The clean
 Run 50500976824 / job 155824033109, source 41819e4a6560241050beea64c87f99ef3684593c: API 36 runtime passed enrollment 8/8, operations 20/20, restore 2/2, denials 6/6, forced-command/shell/SFTP denials, 20-second deadline/process-group cleanup (20,357 ms), 16 KiB output cap, Vault/app/fixture/emulator cleanup. Actual product SSH operations 22 (11 per scope). Artifact 17315017143 SHA-256 629bed3b26c69124994c562d68d171db2ee9e20654325d7fe848e9b71c9318fe; 13 archive entries and 12/12 manifest digests independently verified. APK hashes recorded in docs/evidence/as-003-04-15/api-36-receipt.json.
 
 Workflow conclusion FAILURE occurred after the API36 pass marker due to an unmatched single quote in a duplicated tail of run-management-product.sh (line 388). This is a test-wrapper defect; no API36 functional failure observed. Correct only the duplicated tail and explicit success exit, then rerun API36 once. Do not repeat API28 or JUnit 30/30. No deployment, POCO or main changes.
+
+
+
+## Workflow trigger correction — 2026-12-19
+The previous checkpoint commit accidentally retained the push trigger in the completed management integration workflow; GitHub consequently started duplicate run 50501823680 after the API 28/36 evidence was already accepted. The workflow is now manual-dispatch only. Do not treat run 50501823680 as a new acceptance gate or repeat completed product tests. The durable API 28 and API 36 receipts remain the acceptance basis. Future SSH/SFTP work will use its own targeted workflow.

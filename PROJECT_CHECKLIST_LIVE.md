@@ -524,3 +524,7 @@ Reused service.run_bounded and existing worker configuration/schedule/backup.py/
 - [ ] After API 36 PASS, close AS-003-04-15 and proceed to SSH/SFTP.
 
 - [ ] Fix the duplicated trailing shell fragment in run-management-product.sh, keep one success marker plus explicit exit 0, and rerun only API 36 once to obtain a green workflow. Do not repeat API 28 or JUnit 30/30.
+
+
+- [x] Disable automatic reruns of the completed management integration workflow; retain manual dispatch for exceptional future revalidation.
+- [ ] Continue AS-003-04-16 SSH/SFTP without repeating AS-003-04-15.

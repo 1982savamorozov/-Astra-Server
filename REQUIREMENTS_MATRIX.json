@@ -73,7 +73,7 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "MANAGEMENT_API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
+    "status": "MANAGEMENT_INTEGRATION_PASS",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
+    "next": "Start AS-003-04-16 SSH/SFTP; no repeat of management integration or accepted JUnit. No main, production, POCO or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -997,7 +997,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+    "current_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_fix_commit": "583107f9408895bc5c0ec2871541c1212d712fa2",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
@@ -1012,7 +1012,7 @@
       "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
       "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING"
     },
-    "latest_branch_head": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+    "latest_branch_head": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1390,7 +1390,7 @@
     "management": {
       "task": "AS-003-04-15-MANAGEMENT",
       "base": "6ac0499a9c331d66b41dda150d7296feae048ed8",
-      "status": "API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
+      "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
       "operations": 11,
       "host_tests_declared": 6,
       "new_junit_methods": 4,
@@ -1523,7 +1523,7 @@
     "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING",
     "50500976824": "API36_RUNTIME_PHASES_PASS_WRAPPER_SYNTAX_FAILURE_ARTIFACT_VERIFIED"
   },
-  "current_sha": "41819e4a6560241050beea64c87f99ef3684593c",
-  "latest_branch_head": "41819e4a6560241050beea64c87f99ef3684593c",
+  "current_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+  "latest_branch_head": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }
