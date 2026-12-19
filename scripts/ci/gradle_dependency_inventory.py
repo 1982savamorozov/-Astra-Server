@@ -220,8 +220,36 @@ def resolve_pom_licenses(
     )
 
 
+TEXT_NOTICE_SUFFIXES = {
+    "",
+    ".TXT",
+    ".MD",
+    ".HTML",
+    ".HTM",
+    ".RST",
+    ".ADOC",
+    ".XML",
+    ".RTF",
+    ".PROPERTIES",
+    ".JSON",
+    ".YAML",
+    ".YML",
+    ".LESSER",
+    ".MIT",
+    ".BSD",
+    ".GPL",
+    ".LGPL",
+    ".APACHE",
+    ".MPL",
+    ".EPL",
+    ".CDDL",
+}
+
+
 def is_license_notice_path(name: str) -> bool:
     base = name.rsplit("/", 1)[-1].upper()
+    if Path(base).suffix not in TEXT_NOTICE_SUFFIXES:
+        return False
     return any(base.startswith(marker) for marker in LICENSE_MARKERS) or base in {
         "AL2.0",
         "LGPL2.1",

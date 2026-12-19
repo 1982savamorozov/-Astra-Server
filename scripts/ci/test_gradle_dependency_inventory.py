@@ -42,6 +42,8 @@ class GradleDependencyInventoryTests(unittest.TestCase):
             archive.writestr("META-INF/LICENSE.txt", "Apache License text")
             archive.writestr("META-INF/NOTICE", "Third-party notice")
             archive.writestr("sample/Sample.class", b"\xca\xfe\xba\xbe")
+            archive.writestr("org/bouncycastle/LICENSE.class", b"\xca\xfe\xba\xbe")
+            archive.writestr("org/bouncycastle/asn1/x509/NoticeReference.class", b"\xca\xfe\xba\xbe")
 
         inventory = collect_inventory(self.home)
         module = next(item for item in inventory["modules"] if item["coordinate"] == "com.example:sample:1.0")
