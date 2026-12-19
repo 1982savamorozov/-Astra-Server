@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/ci/install-gradle.sh
-          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/ssh-lab --no-daemon --write-verification-metadata sha256 --write-locks checkSessionLimits
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/ssh-lab --no-daemon --dependency-verification=strict checkSessionLimits
       - name: Real isolated OpenSSH session and forced-command checks
         run: bash host/ssh-lab/run-real-ssh.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
       - name: Collect Gradle dependency and license evidence
@@ -41,6 +41,8 @@ jobs:
           bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/ssh-lab "$RUNNER_TEMP/astra-gradle-evidence"
           mkdir -p "$RUNNER_TEMP/astra-gradle-upload"
           cp -a "$RUNNER_TEMP/astra-gradle-evidence/." "$RUNNER_TEMP/astra-gradle-upload/"
+      - name: Verify committed Gradle pins remain unchanged
+        run: bash scripts/ci/check-gradle-pins.sh host/ssh-lab gradle.lockfile
       - name: Upload Gradle dependency evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

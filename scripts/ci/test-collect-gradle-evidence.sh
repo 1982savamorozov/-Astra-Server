@@ -28,6 +28,13 @@ for arg in "$@"; do
   previous="$arg"
 done
 test -n "$project"
+case " $* " in
+  *" --write-verification-metadata "*|*" --write-locks "*) echo UNSAFE_GRADLE_BOOTSTRAP_FLAGS >&2; exit 1 ;;
+esac
+case " $* " in
+  *" --dependency-verification=strict "*) ;;
+  *) echo GRADLE_STRICT_VERIFICATION_FLAG_MISSING >&2; exit 1 ;;
+esac
 mkdir -p "$project/gradle"
 printf '<verification-metadata/>\n' > "$project/gradle/verification-metadata.xml"
 if [ -d "$project/app" ]; then
@@ -56,6 +63,8 @@ bash "$repo_root/scripts/ci/collect-gradle-evidence.sh" \
   "$tmp/bin/fake-gradle" "$tmp/android" "$tmp/android-output"
 grep -Fq 'debugUnitTestCompileClasspath' "$FAKE_GRADLE_CALLS"
 grep -Fq 'debugUnitTestRuntimeClasspath' "$FAKE_GRADLE_CALLS"
+! grep -Eq -- '--write-verification-metadata|--write-locks' "$FAKE_GRADLE_CALLS"
+grep -Fq -- '--dependency-verification=strict' "$FAKE_GRADLE_CALLS"
 if grep -Eq 'testDebugUnitTest(Compile|Runtime)Classpath' "$FAKE_GRADLE_CALLS"; then
   echo 'Legacy invalid Android configuration name was requested' >&2
   exit 1
@@ -69,6 +78,8 @@ bash "$repo_root/scripts/ci/collect-gradle-evidence.sh" \
   "$tmp/bin/fake-gradle" "$tmp/jvm" "$tmp/jvm-output"
 grep -Fq -- '--configuration compileClasspath' "$FAKE_GRADLE_CALLS"
 grep -Fq -- '--configuration testRuntimeClasspath' "$FAKE_GRADLE_CALLS"
+! grep -Eq -- '--write-verification-metadata|--write-locks' "$FAKE_GRADLE_CALLS"
+grep -Fq -- '--dependency-verification=strict' "$FAKE_GRADLE_CALLS"
 test -s "$tmp/jvm-output/dependency-inventory.json"
 test -s "$tmp/jvm-output/gradle-state/gradle.lockfile"
 

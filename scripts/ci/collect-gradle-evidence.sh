@@ -22,7 +22,7 @@ run_report() {
   local report="$output_dir/$name.txt"
   echo "GRADLE_EVIDENCE_STEP name=$name"
   if "$gradle_bin" -p "$project_root" --no-daemon --console=plain \
-    --write-verification-metadata sha256 --write-locks "$@" >"$report" 2>&1; then
+    --dependency-verification=strict "$@" >"$report" 2>&1; then
     test -s "$report"
   else
     local status=$?
