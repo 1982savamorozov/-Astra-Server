@@ -73,7 +73,7 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "FIRST_PASS_CI_PASS_DEPENDENCY_INVENTORY_PENDING",
+    "status": "INVENTORY_WORKFLOW_HARNESS_FIX_REQUIRED",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "REQUEST_CHANGES_AS_R05_R08_BUILD_CHAIN_REMEDIATION_REQUIRED",
-    "next": "Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release.",
+    "next": "Correct the dependency-inventory workflow to mirror the existing Android SSH lab build sequence: stage-sources.sh must run before building android-ssh-lab and android-bound-ssh-lab. Use an isolated GRADLE_USER_HOME per build root, then rerun the inventory-only pass. After generated metadata/lockfiles and full :app:dependencies graphs are committed, switch the six production-facing build workflows to --dependency-verification=strict and rerun their accepted build/runtime gates.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -832,7 +832,27 @@
       "strict_validation": "NOT_RUN",
       "independent_review": "PENDING",
       "release": "HOLD",
-      "next": "Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release."
+      "next": "Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release.",
+      "inventory_attempt_01": {
+        "run_id": 50420717560,
+        "source_commit": "08abb6b9a0ce2880f7eeb9495268a90479ecd251",
+        "result": "FAILURE_IN_INVENTORY_HARNESS_BEFORE_EVIDENCE_OR_COMMIT",
+        "failing_root": "host/android-ssh-lab",
+        "failing_task": ":app:compileDebugKotlin",
+        "errors": [
+          "Unresolved reference LabResult",
+          "Unresolved reference JschStatusPeer"
+        ],
+        "root_cause": "The new inventory workflow omitted host/android-ssh-lab/stage-sources.sh, which the existing accepted android-ssh-lab workflow runs before Gradle. That script stages the required lab-support and SSH fixture source files into the app source tree.",
+        "classification": "WORKFLOW_HARNESS_DEFECT_NOT_PRODUCT_REGRESSION",
+        "product_code_changed": false,
+        "generated_metadata_committed": false,
+        "evidence_committed": false,
+        "remediation": "Run stage-sources.sh before assembling android-ssh-lab and android-bound-ssh-lab; use the exact accepted build tasks for all six roots; isolate GRADLE_USER_HOME per root so license/tooling inventory counts are not cross-contaminated.",
+        "unit_tests": "scripts/dependency-inventory Python unit tests PASS",
+        "earlier_first_pass": "All six original build/runtime workflows remain PASS; Android SSH and Bound SSH passed after the separately recorded Bound SSH retry."
+      },
+      "inventory_workflow": "FAILED_HARNESS_MISSING_STAGE_SOURCES_NOT_PRODUCT_REGRESSION"
     }
   }
 }

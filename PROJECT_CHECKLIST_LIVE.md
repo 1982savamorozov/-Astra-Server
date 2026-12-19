@@ -381,3 +381,14 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Scope inventory using lockfile configurations and corroborate the two missing POM license declarations.
 - [ ] Commit generated verification metadata and lockfiles; then run strict dependency verification.
 - [ ] Obtain independent re-review of AS-R05..AS-R08 only.
+
+
+#### FIX01 dependency-inventory attempt 01 — 2026-12-19
+- [x] New dependency-inventory parser tests PASS.
+- [x] Gradle 8.14.9 installation and Android SDK setup PASS.
+- [x] Native, JVM SSH and Android Crypto build roots completed before the failure.
+- [x] Root cause isolated: Android SSH inventory build omitted its required `stage-sources.sh` step; not a product-code regression.
+- [ ] Correct the inventory workflow to stage Android SSH and Bound SSH sources exactly as the accepted workflows do.
+- [ ] Use an isolated Gradle user home per build root.
+- [ ] Rerun inventory generation; commit only generated metadata, lockfiles and evidence after all six roots succeed.
+- [ ] Switch the six build workflows to strict dependency verification and run the final affected gates.
