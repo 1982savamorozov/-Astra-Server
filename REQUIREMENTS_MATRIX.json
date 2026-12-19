@@ -857,11 +857,11 @@
       "license_inventory_v2_tests": "PASS_NATIVE_CI_PREFLIGHT",
       "latest_ci_runs": {
         "50471446452": "SUCCESS_NATIVE",
-        "50471446418": "SUCCESS_ANDROID_SSH",
-        "50471446486": "SUCCESS_ANDROID_BOUND_SSH",
-        "50471446509": "SUCCESS_ANDROID_CRYPTO",
+        "50471446451": "SUCCESS_JVM_SSH",
         "50471446468": "SUCCESS_ANDROID_VAULT",
-        "50471446451": "SUCCESS_JVM_SSH"
+        "50471446461": "SUCCESS_ANDROID_BOUND_SSH",
+        "50471446486": "SUCCESS_ANDROID_SSH",
+        "50471446509": "SUCCESS_ANDROID_CRYPTO"
       },
       "inventory_v2_runs": {
         "50472190055": "IN_PROGRESS_NATIVE",
@@ -884,11 +884,11 @@
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
       "50471446452": "SUCCESS_NATIVE",
-      "50471446418": "SUCCESS_ANDROID_SSH",
-      "50471446486": "SUCCESS_ANDROID_BOUND_SSH",
-      "50471446509": "SUCCESS_ANDROID_CRYPTO",
+      "50471446451": "SUCCESS_JVM_SSH",
       "50471446468": "SUCCESS_ANDROID_VAULT",
-      "50471446451": "SUCCESS_JVM_SSH"
+      "50471446461": "SUCCESS_ANDROID_BOUND_SSH",
+      "50471446486": "SUCCESS_ANDROID_SSH",
+      "50471446509": "SUCCESS_ANDROID_CRYPTO"
     },
     "latest_branch_head": "8606a362fc121b1d5a0cc63f5a8160a985162469",
     "artifact_sha256": {
@@ -918,5 +918,13 @@
       "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
       "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
     }
+  },
+  "latest_ci_runs": {
+    "50471446452": "SUCCESS_NATIVE",
+    "50471446451": "SUCCESS_JVM_SSH",
+    "50471446468": "SUCCESS_ANDROID_VAULT",
+    "50471446461": "SUCCESS_ANDROID_BOUND_SSH",
+    "50471446486": "SUCCESS_ANDROID_SSH",
+    "50471446509": "SUCCESS_ANDROID_CRYPTO"
   }
 }
