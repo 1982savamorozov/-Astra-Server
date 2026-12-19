@@ -73,7 +73,7 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "BUILD_CHAIN_FIXES_CI_FIRST_PASS_GREEN_SECOND_EVIDENCE_PASS_PENDING",
+    "status": "COLLECTOR_CONFIGURATION_FIX_COMMITTED_CI_RUNNING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "PENDING_AS_R05_R08_SECOND_PASS_AND_LICENSE_TRIAGE",
-    "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+    "next": "Inspect six CI runs at 583107f9408895bc5c0ec2871541c1212d712fa2 and all evidence artifacts; commit generated verification metadata/lockfiles only after inspection; triage unresolved license metadata; independent AS-R05..AS-R08 review only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -813,6 +813,18 @@
         }
       },
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY"
+    },
+    "current_sha": "583107f9408895bc5c0ec2871541c1212d712fa2",
+    "evidence_collector_fix": "583107f9408895bc5c0ec2871541c1212d712fa2 corrects AGP unit-test configuration names, accepts empty graphs, prints failure diagnostics; synthetic Android/JVM collector regression test passed in native CI preflight; six workflows pending",
+    "collector_fix_commit": "583107f9408895bc5c0ec2871541c1212d712fa2",
+    "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
+    "latest_ci_runs": {
+      "50470181282": "IN_PROGRESS",
+      "50470181418": "IN_PROGRESS",
+      "50470181355": "IN_PROGRESS",
+      "50470181413": "IN_PROGRESS",
+      "50470181320": "IN_PROGRESS",
+      "50470181286": "IN_PROGRESS"
     }
   }
 }

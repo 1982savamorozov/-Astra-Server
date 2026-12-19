@@ -382,3 +382,15 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Commit generated verification metadata and dependency lockfiles for all six build roots.
 - [ ] Triage every unresolved license/NOTICE item; unknown license status remains HOLD, not PASS.
 - [ ] Independent re-review AS-R05..AS-R08 only; preserve AS-R01..AS-R04 acceptance.
+
+
+#### AS-003-04-08-FIX01 collector correction — 2026-12-19
+- [x] Root cause identified from six failed evidence-collection jobs: Android unit-test configurations were named `testDebugUnitTest*`; AGP exposes `debugUnitTest*`.
+- [x] Removed the invalid requirement that every resolved classpath contain at least one external coordinate; empty test graphs are valid and still reported.
+- [x] Added failure diagnostics that print the last 100 lines of a failed Gradle report.
+- [x] Added synthetic Android/JVM collector regression test and wired it into the native CI preflight.
+- [x] Commit `583107f9408895bc5c0ec2871541c1212d712fa2` pushed to the existing PR branch with expected-HEAD guard.
+- [x] Native CI preflight, including the synthetic collector test, passed.
+- [ ] Six affected Gradle/Android/JVM workflows complete; inspect all per-root reports and artifacts.
+- [ ] Commit generated verification metadata and lockfiles only after artifact review; triage unresolved license metadata.
+- [ ] Independent re-review AS-R05..AS-R08 only. AS-R01..AS-R04 remain accepted; no merge/main/POCO/recovery/release.

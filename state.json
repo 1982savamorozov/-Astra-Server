@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-08-FIX01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "AS_003_04_08_FIX01_TOOLCHAIN_AND_DIGEST_FIXES_CI_PASS_DEPENDENCY_GRAPH_CI_RUNNING",
+  "status": "COLLECTOR_FIX_COMMITTED_CI_RUNNING",
   "release": "HOLD",
-  "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+  "next": "Inspect six CI runs at 583107f9408895bc5c0ec2871541c1212d712fa2 and all evidence artifacts; commit generated verification metadata/lockfiles only after inspection; triage unresolved license metadata; independent AS-R05..AS-R08 review only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -875,5 +875,15 @@
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY"
     }
   },
-  "last_completed_task": "AS-003-04-08A"
+  "last_completed_task": "AS-003-04-08A",
+  "current_sha": "583107f9408895bc5c0ec2871541c1212d712fa2",
+  "latest_ci_runs": {
+    "50470181282": "IN_PROGRESS",
+    "50470181418": "IN_PROGRESS",
+    "50470181355": "IN_PROGRESS",
+    "50470181413": "IN_PROGRESS",
+    "50470181320": "IN_PROGRESS",
+    "50470181286": "IN_PROGRESS"
+  },
+  "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT"
 }
