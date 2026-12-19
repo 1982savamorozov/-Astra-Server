@@ -513,3 +513,7 @@ Reused service.run_bounded and existing worker configuration/schedule/backup.py/
 - [x] Close build substage on CI 50494899276: Python 6/6, Android JUnit 30/30, APK, lint, signature and dependency controls PASS.
 - [ ] Execute actual product management integration through OpenSSH/runit on Android API 28 and 36: 11 operations per Termux/Debian scope, backup and staging restore, isolation/denials, timeout/output caps and cleanup.
 - [ ] After integration PASS, proceed to separately authorized SSH/SFTP. Physical device, POCO, live restore and stable release remain HOLD.
+
+
+- [ ] Fix the negative SSH fixture key parser (ignore optional ssh-keygen comment), correct evidence digest generation and rerun the incomplete integration workflow.
+- [ ] Complete API 28/36 forced-command denials, timeout/process cleanup, 16 KiB output-cap and final Vault/app cleanup before accepting AS-003-04-15.

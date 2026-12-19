@@ -92,7 +92,7 @@ jobs:
             cp -a "$RUNNER_TEMP/astra-management-evidence/." native-management-result/
           fi
           git rev-parse HEAD > native-management-result/WORKFLOW_SOURCE_SHA.txt
-          find native-management-result -maxdepth 1 -type f -print0 | sort -z | xargs -0 -r sha256sum \
+          find native-management-result -maxdepth 1 -type f ! -name EVIDENCE-SHA256.txt -print0 | sort -z | xargs -0 -r sha256sum \
             > native-management-result/EVIDENCE-SHA256.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

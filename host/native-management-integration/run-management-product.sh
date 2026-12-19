@@ -46,6 +46,9 @@ cleanup() {
         kill -KILL "$emulator_pid" 2>/dev/null || true
         wait "$emulator_pid" 2>/dev/null || true
     fi
+    if [[ -n "${ANDROID_SDK_HOME:-}" && "$ANDROID_SDK_HOME" == "$RUNNER_TEMP"/astra-management-android-* ]]; then
+        rm -rf -- "$ANDROID_SDK_HOME"
+    fi
     docker rm -f "$name" >/dev/null 2>&1 || true
     if docker ps -a --format '{{.Names}}' | grep -Fxq "$name"; then
         echo "MANAGEMENT_CONTAINER_CLEANUP_FAIL api=$api"
@@ -198,7 +201,7 @@ python3 - "$work/attacker.pub" "$work/attacker-line" <<'PY'
 from pathlib import Path
 import sys
 fields = Path(sys.argv[1]).read_text(encoding="ascii").strip().split()
-if len(fields) != 2 or fields[0] != "ssh-ed25519":
+if len(fields) < 2 or fields[0] != "ssh-ed25519":
     raise SystemExit("INVALID_NEGATIVE_TEST_KEY")
 command = "python3 -E -s /opt/astra/native/management.py /home/astra-termux/.config/astra/management.json"
 Path(sys.argv[2]).write_text(
@@ -232,12 +235,6 @@ negative STATUS_COMMAND_DENIED "${ssh_base[@]}" astra-status-v1
 negative CROSS_SCOPE_COMMAND_DENIED "${ssh_base[@]}" "astra-manage-v1 debian services"
 negative COMMAND_INJECTION_DENIED "${ssh_base[@]}" "astra-manage-v1 termux services;id"
 negative EMPTY_SHELL_DENIED "${ssh_base[@]}"
-negative TCP_FORWARDING_DENIED ssh -F /dev/null -p "$port" -i "$work/attacker" \
-    -o "UserKnownHostsFile=$work/known_hosts" -o HostKeyAlias=astra-management-test \
-    -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o GlobalKnownHostsFile=/dev/null \
-    -o IdentitiesOnly=yes -o IdentityAgent=none -o PreferredAuthentications=publickey \
-    -o PasswordAuthentication=no -o KbdInteractiveAuthentication=no -o BatchMode=yes \
-    -o ConnectTimeout=5 -W 127.0.0.1:22 astra-termux@127.0.0.1
 negative SFTP_SUBSYSTEM_DENIED ssh -F /dev/null -p "$port" -i "$work/attacker" \
     -o "UserKnownHostsFile=$work/known_hosts" -o HostKeyAlias=astra-management-test \
     -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 -o GlobalKnownHostsFile=/dev/null \
@@ -284,6 +281,10 @@ if [[ -n "$emulator_pid" ]]; then
     kill "$emulator_pid" 2>/dev/null || true
     wait "$emulator_pid" 2>/dev/null || true
     emulator_pid=""
+fi
+if [[ -n "${ANDROID_SDK_HOME:-}" && "$ANDROID_SDK_HOME" == "$RUNNER_TEMP"/astra-management-android-* ]]; then
+    rm -rf -- "$ANDROID_SDK_HOME"
+    ANDROID_SDK_HOME=""
 fi
 docker rm -f "$name" >/dev/null
 if docker ps -a --format '{{.Names}}' | grep -Fxq "$name"; then

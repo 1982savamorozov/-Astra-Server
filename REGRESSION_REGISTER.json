@@ -79,7 +79,7 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "MANAGEMENT_INTEGRATION_CI_PENDING",
+    "status": "MANAGEMENT_INTEGRATION_HARNESS_FIX_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -87,7 +87,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release.",
+    "next": "Rerun the incomplete management integration workflow once after the test-harness-only fixes. On complete PASS for API 28 and 36, proceed to SSH/SFTP. No main, production, POCO or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1064,7 +1064,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
+    "current_sha": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
@@ -1074,9 +1074,10 @@
       "50473634948": "PASS_ANDROID_SSH",
       "50473634964": "PASS_ANDROID_VAULT",
       "50473634968": "PASS_JVM_SSH",
-      "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT"
+      "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
+      "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2"
     },
-    "latest_branch_head": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
+    "latest_branch_head": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1453,24 +1454,24 @@
     },
     "management": {
       "task": "AS-003-04-15-MANAGEMENT",
-      "base": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
-      "status": "BUILD_PASS_INTEGRATION_CI_PENDING",
+      "base": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
+      "status": "BUILD_PASS_API28_PARTIAL_HARNESS_FIX_PENDING",
       "operations": 11,
       "host_tests_declared": 6,
       "new_junit_methods": 4,
       "junit_declared_total": 30,
       "auth": "SEPARATE_SCOPE_AND_PURPOSE_BOUND_VAULT",
       "server": "FIXTURE_ONLY_NOT_DEPLOYED",
-      "runtime": "NOT_RUN",
+      "runtime": "PARTIAL_API28",
       "device": "NOT_RUN",
       "live_restore": "NOT_AUTHORIZED",
-      "ssh_sftp": "NEXT_AFTER_INTEGRATION_PASS",
+      "ssh_sftp": "NEXT_AFTER_FULL_INTEGRATION_PASS",
       "dependencies": "UNCHANGED",
       "permissions": "UNCHANGED",
-      "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release.",
+      "next": "Rerun the incomplete management integration workflow once after the test-harness-only fixes. On complete PASS for API 28 and 36, proceed to SSH/SFTP. No main, production, POCO or release.",
       "build": {
         "run": 50494899276,
-        "source_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9",
+        "source_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
         "status": "SUCCESS",
         "python_tests": {
           "tests": 6,
@@ -1493,58 +1494,64 @@
         "verified_by_owner": true
       },
       "integration": {
-        "status": "IMPLEMENTED_CI_PENDING",
-        "workflow": ".github/workflows/native-management-integration.yml",
-        "server": "OPENSSH_REAL_DAEMON_IN_ISOLATED_UBUNTU_24_04_CONTAINER",
-        "service_manager": "RUNIT",
-        "accounts": [
-          "astra-termux",
-          "astra-debian"
-        ],
-        "android_apis": [
-          28,
-          36
-        ],
-        "operations_per_scope": 11,
-        "actual_product_ssh_operations_per_api": 22,
-        "operations": [
-          "services",
-          "start-watchdog",
-          "stop-watchdog",
-          "restart-watchdog",
-          "start-backup",
-          "stop-backup",
-          "restart-backup",
-          "logs-watchdog",
-          "logs-backup",
-          "backup-run",
-          "restore-stage"
-        ],
-        "checks": [
-          "separate_scope_users_and_management_keys",
-          "status_key_denied",
-          "cross_scope_denied",
-          "cross_account_denied",
-          "forced_command_allowlist",
-          "shell_status_command_sftp_and_forwarding_denied",
-          "runit_service_lifecycle",
-          "50_receipt_log_limit",
-          "real_snapshot_and_staging_restore_content",
-          "20s_server_deadline",
-          "process_group_cleanup",
-          "16KiB_android_output_cap",
-          "mutation_confirmation_static_contract",
-          "vault_app_and_fixture_cleanup"
+        "status": "API28_PARTIAL_HARNESS_FIX_PENDING",
+        "run": 50498652751,
+        "attempts": 2,
+        "plugin_resolution": {
+          "attempt1": "TRANSIENT_RESOLUTION_FAILURE",
+          "attempt2": "PASS_WITHOUT_VERSION_CHANGE"
+        },
+        "build": {
+          "apk": "PASS",
+          "instrumentation_apk": "PASS",
+          "ui_confirmation_contract": "PASS"
+        },
+        "fixture": {
+          "openssh": "STARTED",
+          "runit": "STARTED",
+          "container_cleanup": "PASS"
+        },
+        "api28": {
+          "enroll": {
+            "passed": 8,
+            "total": 8
+          },
+          "management_operations": {
+            "passed": 20,
+            "total": 20,
+            "per_scope": 10
+          },
+          "restore_stage": {
+            "passed": 2,
+            "total": 2
+          },
+          "scope_and_key_denials": {
+            "passed": 6,
+            "total": 6
+          },
+          "raw_command_sftp_denials": "NOT_RUN",
+          "timeout_and_process_group_cleanup": "NOT_RUN",
+          "output_cap_16KiB": "NOT_RUN",
+          "vault_final_cleanup": "NOT_RUN",
+          "emulator_cleanup": "PASS_BY_TRAP"
+        },
+        "api36": "NOT_RUN",
+        "harness_defect": "Negative SSH key parser expected exactly two fields; ssh-keygen emits a trailing comment. Parser must accept first two fields and ignore optional comment.",
+        "fixes": [
+          "accept_optional_ssh_key_comment",
+          "remove_unneeded_forwarding_runtime_probe",
+          "exclude_evidence_digest_file_from_its_own_hash_list",
+          "explicitly_remove_temporary_avd_home"
         ],
         "secrets_exported": false,
         "private_keys_remain_in_android_keystore": true,
         "server_deployed": false,
-        "runtime": "NOT_RUN",
+        "runtime": "PARTIAL_API28",
         "device": "NOT_RUN",
         "live_restore": "NOT_AUTHORIZED",
         "dependencies": "UNCHANGED",
         "permissions": "UNCHANGED",
-        "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release."
+        "next": "Rerun the incomplete management integration workflow once after the test-harness-only fixes. On complete PASS for API 28 and 36, proceed to SSH/SFTP. No main, production, POCO or release."
       }
     }
   },
@@ -1556,9 +1563,10 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH",
     "50492951586": "PASS_PRODUCT_ANDROID_API28_API36",
-    "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT"
+    "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
+    "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2"
   },
-  "current_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
-  "latest_branch_head": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
+  "current_sha": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
+  "latest_branch_head": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }
