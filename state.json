@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-08-FIX01",
+  "task": "AS-003-04-08-FINAL",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "STRICT_VERIFICATION_PASS_INVENTORY_V2_CI_RUNNING",
+  "status": "FINAL_SIX_CI_PASS_INDEPENDENT_REVIEW_REQUESTED_PUBLISHER_PROVENANCE_HOLD",
   "release": "HOLD",
-  "next": "Inspect six CI runs at 583107f9408895bc5c0ec2871541c1212d712fa2 and all evidence artifacts; commit generated verification metadata/lockfiles only after inspection; triage unresolved license metadata; independent AS-R05..AS-R08 review only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
+  "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -133,15 +133,21 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "STRICT_VERIFICATION_PASS_INVENTORY_V2_CI_RUNNING_INDEPENDENT_REVIEW_PENDING",
+    "status": "FINAL_SIX_CI_PASS; LICENSE_INVENTORY_SCOPED_PASS; INDEPENDENT_REVIEW_REQUESTED; PUBLISHER_PROVENANCE_HOLD",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
-    "independent_review": "PENDING_REQUEST_TO_1982SAVAMOROZOV_AFTER_ALL_SIX_SCHEMA_V2_CI_RUNS",
-    "next": "Inspect remaining five schema-v2 inventories and classpath reports; finish cache/build-only license metadata and authoritative publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87; request independent AS-R05..AS-R08 review from repository owner. No main merge, POCO, production, recovery or release.",
+    "independent_review": {
+      "status": "REQUESTED_PENDING",
+      "reviewer": "1982savamorozov",
+      "pr": 1,
+      "scope": "AS-R05..AS-R08",
+      "requested": true
+    },
+    "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -786,7 +792,7 @@
       "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     },
     "build_chain_fix01": {
-      "status": "STRICT_VERIFICATION_PASS_INVENTORY_V2_CI_RUNNING",
+      "status": "FINAL_SIX_CI_PASS; LICENSE_INVENTORY_SCOPED_PASS; INDEPENDENT_REVIEW_REQUESTED; PUBLISHER_PROVENANCE_HOLD",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
       "branch": "docs/as-002-autonomous-host-checkpoint",
@@ -818,11 +824,17 @@
       "ci": "PASS_ALL_SIX_RUNS",
       "generated_verification_metadata": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
       "generated_lockfiles": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
-      "independent_review": "PENDING",
+      "independent_review": {
+        "status": "REQUESTED_PENDING",
+        "reviewer": "1982savamorozov",
+        "pr": 1,
+        "scope": "AS-R05..AS-R08",
+        "requested": true
+      },
       "release": "HOLD",
-      "next": "Inspect remaining five schema-v2 inventories and classpath reports; finish cache/build-only license metadata and authoritative publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87; request independent AS-R05..AS-R08 review from repository owner. No main merge, POCO, production, recovery or release.",
+      "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
       "owner_approval": true,
-      "current_sha": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+      "current_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
       "first_ci_runs": {
         "50418811143": "PASS",
         "50418811368": "PASS",
@@ -867,7 +879,7 @@
         }
       },
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
-      "latest_branch_head": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+      "latest_branch_head": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
       "artifact_sha256": {
         "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
         "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -912,41 +924,119 @@
         }
       },
       "strict_verification_commit": "bab995044da3aa25061c6c53df2845c96bea9e9f",
-      "strict_verification": "PASS_ALL_SIX_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
+      "strict_verification": "PASS_ALL_SIX_FINAL_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
       "license_inventory_v2_commit": "8606a362fc121b1d5a0cc63f5a8160a985162469",
-      "license_inventory_v2_tests": "PASS_NATIVE_CI_PREFLIGHT",
+      "license_inventory_v2_tests": "PASS_FINAL_NATIVE_CI_PREFLIGHT: recursive parent POM, missing/cyclic parent, binary notice exclusions, AL2.0/LGPL2.1 preservation",
       "latest_ci_runs": {
-        "50471446452": "SUCCESS_NATIVE",
-        "50471446451": "SUCCESS_JVM_SSH",
-        "50471446468": "SUCCESS_ANDROID_VAULT",
-        "50471446461": "SUCCESS_ANDROID_BOUND_SSH",
-        "50471446486": "SUCCESS_ANDROID_SSH",
-        "50471446509": "SUCCESS_ANDROID_CRYPTO"
+        "50473634934": "PASS_NATIVE",
+        "50473634928": "PASS_ANDROID_BOUND_SSH",
+        "50473634937": "PASS_ANDROID_CRYPTO",
+        "50473634948": "PASS_ANDROID_SSH",
+        "50473634964": "PASS_ANDROID_VAULT",
+        "50473634968": "PASS_JVM_SSH"
       },
       "inventory_v2_runs": {
-        "50472190055": "IN_PROGRESS_NATIVE",
-        "50472189987": "IN_PROGRESS_ANDROID_SSH",
-        "50472189957": "IN_PROGRESS_ANDROID_CRYPTO",
-        "50472189934": "IN_PROGRESS_ANDROID_BOUND_SSH",
-        "50472189931": "SUCCESS_JVM_SSH_SCHEMA2",
-        "50472189922": "IN_PROGRESS_ANDROID_VAULT"
+        "50473634934": "PASS_NATIVE",
+        "50473634928": "PASS_ANDROID_BOUND_SSH",
+        "50473634937": "PASS_ANDROID_CRYPTO",
+        "50473634948": "PASS_ANDROID_SSH",
+        "50473634964": "PASS_ANDROID_VAULT",
+        "50473634968": "PASS_JVM_SSH"
       },
       "license_inventory_v2_jvm_ssh": {
         "modules": 48,
         "unresolved": 1,
         "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
         "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
-      }
+      },
+      "license_inventory_final_commit": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+      "license_inventory_final": {
+        "schema_version": 2,
+        "all_six_roots_pass": true,
+        "roots": {
+          "native": {
+            "run_id": 50473634934,
+            "modules": 430,
+            "pom_license_declared": 356,
+            "pom_license_inherited": 70,
+            "unresolved_pom_only": 4,
+            "unresolved_coordinates": [
+              "net.java:jvnet-parent:1",
+              "net.java:jvnet-parent:3",
+              "org.sonatype.oss:oss-parent:7",
+              "org.sonatype.oss:oss-parent:9"
+            ]
+          },
+          "jvm_ssh": {
+            "run_id": 50473634968,
+            "modules": 48,
+            "pom_license_declared": 47,
+            "pom_license_inherited": 0,
+            "unresolved_marker_pom_only": 1,
+            "unresolved_coordinates": [
+              "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21"
+            ]
+          },
+          "android_crypto": {
+            "run_id": 50473634937,
+            "modules": 269,
+            "pom_license_declared": 200,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          },
+          "android_vault": {
+            "run_id": 50473634964,
+            "modules": 267,
+            "pom_license_declared": 198,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          },
+          "android_ssh": {
+            "run_id": 50473634948,
+            "modules": 308,
+            "pom_license_declared": 239,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          },
+          "android_bound_ssh": {
+            "run_id": 50473634928,
+            "modules": 308,
+            "pom_license_declared": 239,
+            "pom_license_inherited": 65,
+            "unresolved_pom_only": 4
+          }
+        },
+        "unresolved_scope": "The four Maven parent POM coordinates are metadata-only, have no binary artifacts and are absent from every dependencies-all configuration report. The JVM Kotlin plugin marker is also POM-only, has no binary artifact and is absent from application compile/runtime/test graphs. No unresolved license coordinate appears in any full configuration report.",
+        "embedded_notice_scan": "PASS: binary .class files excluded; META-INF/AL2.0 and META-INF/LGPL2.1 retained with SHA-256; no false class notices.",
+        "jna": "jna/jna-platform 5.6.0 are present in internal Unified Test Platform configurations, not application runtime classpaths. POM declares Apache-2.0 and LGPL-2.1; META-INF/AL2.0, META-INF/LGPL2.1 and META-INF/LICENSE notices captured with SHA-256.",
+        "jsсh_bc": "JSch 2.28.9 and Bouncy Castle 1.87 POM license metadata and embedded notices are present. Artifact SHA-256 values pinned and Gradle strict verification passed. Source tags are unsigned and vendor checksum/signature was not independently verified; provenance remains HOLD."
+      },
+      "final_artifact_sha256": {
+        "native_dependency_evidence": "sha256:bfd1fa8a913a45e2f3930a1984acfcd18c76a6e8fef50828758b57131e7aadde",
+        "native_test_apk_archive": "sha256:3ad1267ac7f3af8808a24459c095ba270a01cf4a339c1880e734a1f1ec1b6041",
+        "android_bound_ssh_evidence": "sha256:8d679c4eda8b9449cb2a66b056d5a02681d8612c19c71e9d1b387907cfd6b162",
+        "android_crypto_evidence": "sha256:0ff3c20013447e636c4804de324d25b5feb633d167b42d77c1ac920557c57261",
+        "android_ssh_evidence": "sha256:7412ba09557f8e96546f7a9285af2ac509a1a93bd679291e6ee47f2be3bea737",
+        "android_vault_evidence": "sha256:f504aa6330679c5a1aeb32a38a72548b41134684a240f43e4794641655684e30",
+        "jvm_ssh_evidence": "sha256:20901beb94277f8f130afb5816fb110b90fb96d288cc1145589852466caa3411",
+        "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
+        "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
+      },
+      "as_r05": "PASS_SCOPED: Gradle 8.14.9 distribution pinned by SHA-256 and installer retry tests pass",
+      "as_r06": "PASS_SCOPED: Kotlin 2.4.21 / R8 9.1.31 applied to Kotlin Android roots; Java-only crypto/vault roots do not apply Kotlin plugin; all six builds pass",
+      "as_r07": "HOLD_PROVENANCE: JSch 2.28.9 and Bouncy Castle 1.87 artifact SHA pins, strict verification and notices pass; source tags unsigned and vendor checksum/signature not independently verified",
+      "as_r08": "PASS_SCOPED: strict dependency verification, unchanged lock/metadata pins, complete six-root configuration inventory, parent-POM license inheritance, embedded notices; metadata-only unresolved POMs explicitly recorded",
+      "publisher_provenance_status": "HOLD_UNSIGNED_SOURCE_TAGS_AND_VENDOR_CHECKSUM_SIGNATURE_NOT_INDEPENDENTLY_VERIFIED"
     },
-    "current_sha": "8606a362fc121b1d5a0cc63f5a8160a985162469",
-    "latest_branch_head": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+    "current_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+    "latest_branch_head": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
     "latest_ci_runs": {
-      "50471446452": "SUCCESS_NATIVE",
-      "50471446451": "SUCCESS_JVM_SSH",
-      "50471446468": "SUCCESS_ANDROID_VAULT",
-      "50471446461": "SUCCESS_ANDROID_BOUND_SSH",
-      "50471446486": "SUCCESS_ANDROID_SSH",
-      "50471446509": "SUCCESS_ANDROID_CRYPTO"
+      "50473634934": "PASS_NATIVE",
+      "50473634928": "PASS_ANDROID_BOUND_SSH",
+      "50473634937": "PASS_ANDROID_CRYPTO",
+      "50473634948": "PASS_ANDROID_SSH",
+      "50473634964": "PASS_ANDROID_VAULT",
+      "50473634968": "PASS_JVM_SSH"
     },
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
@@ -960,42 +1050,137 @@
       "jvm_ssh": "sha256:216ed0688240f650f59f5c50b50c1930c23c5dcbc04833459aa26bfb8562e7ec"
     },
     "strict_verification_commit": "bab995044da3aa25061c6c53df2845c96bea9e9f",
-    "strict_verification": "PASS_ALL_SIX_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
+    "strict_verification": "PASS_ALL_SIX_FINAL_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
     "license_inventory_v2_commit": "8606a362fc121b1d5a0cc63f5a8160a985162469",
-    "license_inventory_v2_tests": "PASS_NATIVE_CI_PREFLIGHT",
+    "license_inventory_v2_tests": "PASS_FINAL_NATIVE_CI_PREFLIGHT: recursive parent POM, missing/cyclic parent, binary notice exclusions, AL2.0/LGPL2.1 preservation",
     "inventory_v2_runs": {
-      "50472190055": "IN_PROGRESS_NATIVE",
-      "50472189987": "IN_PROGRESS_ANDROID_SSH",
-      "50472189957": "IN_PROGRESS_ANDROID_CRYPTO",
-      "50472189934": "IN_PROGRESS_ANDROID_BOUND_SSH",
-      "50472189931": "SUCCESS_JVM_SSH_SCHEMA2",
-      "50472189922": "IN_PROGRESS_ANDROID_VAULT"
+      "50473634934": "PASS_NATIVE",
+      "50473634928": "PASS_ANDROID_BOUND_SSH",
+      "50473634937": "PASS_ANDROID_CRYPTO",
+      "50473634948": "PASS_ANDROID_SSH",
+      "50473634964": "PASS_ANDROID_VAULT",
+      "50473634968": "PASS_JVM_SSH"
     },
     "license_inventory_v2_jvm_ssh": {
       "modules": 48,
       "unresolved": 1,
       "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
       "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
-    }
+    },
+    "license_inventory_final_commit": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+    "license_inventory_final": {
+      "schema_version": 2,
+      "all_six_roots_pass": true,
+      "roots": {
+        "native": {
+          "run_id": 50473634934,
+          "modules": 430,
+          "pom_license_declared": 356,
+          "pom_license_inherited": 70,
+          "unresolved_pom_only": 4,
+          "unresolved_coordinates": [
+            "net.java:jvnet-parent:1",
+            "net.java:jvnet-parent:3",
+            "org.sonatype.oss:oss-parent:7",
+            "org.sonatype.oss:oss-parent:9"
+          ]
+        },
+        "jvm_ssh": {
+          "run_id": 50473634968,
+          "modules": 48,
+          "pom_license_declared": 47,
+          "pom_license_inherited": 0,
+          "unresolved_marker_pom_only": 1,
+          "unresolved_coordinates": [
+            "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21"
+          ]
+        },
+        "android_crypto": {
+          "run_id": 50473634937,
+          "modules": 269,
+          "pom_license_declared": 200,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        },
+        "android_vault": {
+          "run_id": 50473634964,
+          "modules": 267,
+          "pom_license_declared": 198,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        },
+        "android_ssh": {
+          "run_id": 50473634948,
+          "modules": 308,
+          "pom_license_declared": 239,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        },
+        "android_bound_ssh": {
+          "run_id": 50473634928,
+          "modules": 308,
+          "pom_license_declared": 239,
+          "pom_license_inherited": 65,
+          "unresolved_pom_only": 4
+        }
+      },
+      "unresolved_scope": "The four Maven parent POM coordinates are metadata-only, have no binary artifacts and are absent from every dependencies-all configuration report. The JVM Kotlin plugin marker is also POM-only, has no binary artifact and is absent from application compile/runtime/test graphs. No unresolved license coordinate appears in any full configuration report.",
+      "embedded_notice_scan": "PASS: binary .class files excluded; META-INF/AL2.0 and META-INF/LGPL2.1 retained with SHA-256; no false class notices.",
+      "jna": "jna/jna-platform 5.6.0 are present in internal Unified Test Platform configurations, not application runtime classpaths. POM declares Apache-2.0 and LGPL-2.1; META-INF/AL2.0, META-INF/LGPL2.1 and META-INF/LICENSE notices captured with SHA-256.",
+      "jsсh_bc": "JSch 2.28.9 and Bouncy Castle 1.87 POM license metadata and embedded notices are present. Artifact SHA-256 values pinned and Gradle strict verification passed. Source tags are unsigned and vendor checksum/signature was not independently verified; provenance remains HOLD."
+    },
+    "final_artifact_sha256": {
+      "native_dependency_evidence": "sha256:bfd1fa8a913a45e2f3930a1984acfcd18c76a6e8fef50828758b57131e7aadde",
+      "native_test_apk_archive": "sha256:3ad1267ac7f3af8808a24459c095ba270a01cf4a339c1880e734a1f1ec1b6041",
+      "android_bound_ssh_evidence": "sha256:8d679c4eda8b9449cb2a66b056d5a02681d8612c19c71e9d1b387907cfd6b162",
+      "android_crypto_evidence": "sha256:0ff3c20013447e636c4804de324d25b5feb633d167b42d77c1ac920557c57261",
+      "android_ssh_evidence": "sha256:7412ba09557f8e96546f7a9285af2ac509a1a93bd679291e6ee47f2be3bea737",
+      "android_vault_evidence": "sha256:f504aa6330679c5a1aeb32a38a72548b41134684a240f43e4794641655684e30",
+      "jvm_ssh_evidence": "sha256:20901beb94277f8f130afb5816fb110b90fb96d288cc1145589852466caa3411",
+      "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
+      "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
+    },
+    "as_r05": "PASS_SCOPED: Gradle 8.14.9 distribution pinned by SHA-256 and installer retry tests pass",
+    "as_r06": "PASS_SCOPED: Kotlin 2.4.21 / R8 9.1.31 applied to Kotlin Android roots; Java-only crypto/vault roots do not apply Kotlin plugin; all six builds pass",
+    "as_r07": "HOLD_PROVENANCE: JSch 2.28.9 and Bouncy Castle 1.87 artifact SHA pins, strict verification and notices pass; source tags unsigned and vendor checksum/signature not independently verified",
+    "as_r08": "PASS_SCOPED: strict dependency verification, unchanged lock/metadata pins, complete six-root configuration inventory, parent-POM license inheritance, embedded notices; metadata-only unresolved POMs explicitly recorded",
+    "publisher_provenance_status": "HOLD_UNSIGNED_SOURCE_TAGS_AND_VENDOR_CHECKSUM_SIGNATURE_NOT_INDEPENDENTLY_VERIFIED"
   },
-  "last_completed_task": "AS-003-STRICT-VERIFICATION-FIX",
-  "current_sha": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+  "last_completed_task": "AS-003-FINAL-SIX-ROOT-CI-AND-LICENSE-INVENTORY",
+  "current_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
   "latest_ci_runs": {
-    "50471446452": "SUCCESS_NATIVE",
-    "50471446451": "SUCCESS_JVM_SSH",
-    "50471446468": "SUCCESS_ANDROID_VAULT",
-    "50471446461": "SUCCESS_ANDROID_BOUND_SSH",
-    "50471446486": "SUCCESS_ANDROID_SSH",
-    "50471446509": "SUCCESS_ANDROID_CRYPTO"
+    "50473634934": "PASS_NATIVE",
+    "50473634928": "PASS_ANDROID_BOUND_SSH",
+    "50473634937": "PASS_ANDROID_CRYPTO",
+    "50473634948": "PASS_ANDROID_SSH",
+    "50473634964": "PASS_ANDROID_VAULT",
+    "50473634968": "PASS_JVM_SSH"
   },
-  "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+  "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
+  "latest_branch_head": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
   "inventory_v2_runs": {
-    "50472190055": "IN_PROGRESS_NATIVE",
-    "50472189987": "IN_PROGRESS_ANDROID_SSH",
-    "50472189957": "IN_PROGRESS_ANDROID_CRYPTO",
-    "50472189934": "IN_PROGRESS_ANDROID_BOUND_SSH",
-    "50472189931": "SUCCESS_JVM_SSH_SCHEMA2",
-    "50472189922": "IN_PROGRESS_ANDROID_VAULT"
+    "50473634934": "PASS_NATIVE",
+    "50473634928": "PASS_ANDROID_BOUND_SSH",
+    "50473634937": "PASS_ANDROID_CRYPTO",
+    "50473634948": "PASS_ANDROID_SSH",
+    "50473634964": "PASS_ANDROID_VAULT",
+    "50473634968": "PASS_JVM_SSH"
+  },
+  "final_artifact_sha256": {
+    "native_dependency_evidence": "sha256:bfd1fa8a913a45e2f3930a1984acfcd18c76a6e8fef50828758b57131e7aadde",
+    "native_test_apk_archive": "sha256:3ad1267ac7f3af8808a24459c095ba270a01cf4a339c1880e734a1f1ec1b6041",
+    "android_bound_ssh_evidence": "sha256:8d679c4eda8b9449cb2a66b056d5a02681d8612c19c71e9d1b387907cfd6b162",
+    "android_crypto_evidence": "sha256:0ff3c20013447e636c4804de324d25b5feb633d167b42d77c1ac920557c57261",
+    "android_ssh_evidence": "sha256:7412ba09557f8e96546f7a9285af2ac509a1a93bd679291e6ee47f2be3bea737",
+    "android_vault_evidence": "sha256:f504aa6330679c5a1aeb32a38a72548b41134684a240f43e4794641655684e30",
+    "jvm_ssh_evidence": "sha256:20901beb94277f8f130afb5816fb110b90fb96d288cc1145589852466caa3411",
+    "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
+    "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
+  },
+  "independent_review": {
+    "status": "REQUESTED_PENDING",
+    "reviewer": "1982savamorozov",
+    "pr": 1,
+    "scope": "AS-R05..AS-R08"
   }
 }

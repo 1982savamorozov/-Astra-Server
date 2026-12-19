@@ -418,3 +418,16 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Remaining five schema-v2 CI runs and inventory artifacts are still executing; refresh counts only from their new artifacts.
 - [ ] Finish license triage for unresolved cache/build-only metadata and authoritative publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87. Do not equate cache-wide unresolved counts with shipped runtime dependencies.
 - [ ] Request independent AS-R05..AS-R08 re-review from the repository owner after all six schema-v2 runs pass. PR remains Draft/open; no main merge, POCO provisioning, recovery activation or release.
+
+
+#### AS-003 final scanner + six-root acceptance checkpoint — 2026-12-19
+- [x] Final source candidate: `4c0026dc441f06ec793450c88ecf953d86c9a4f2`.
+- [x] All six final CI workflows completed SUCCESS at that exact SHA: native 50473634934; bound SSH 50473634928; Android crypto 50473634937; Android SSH 50473634948; Android vault 50473634964; JVM SSH 50473634968. Every post-build committed-pin check and dependency-evidence collector passed.
+- [x] Routine Gradle resolution uses `--dependency-verification=strict`; no automatic metadata/lockfile write flags. Synthetic tampered-JAR test rejects the altered artifact. All six committed verification metadata/lock files remain unchanged.
+- [x] Inventory schema v2 resolves recursive Maven parent-POM licenses with SHA-256 provenance. Final notice scanner excludes binary `.class` false positives while retaining `META-INF/AL2.0` and `META-INF/LGPL2.1`; regression tests pass.
+- [x] Final inventory: native 430 (356 direct, 70 inherited, 4 POM-only unresolved); JVM SSH 48 (47 direct, 1 marker POM-only unresolved); Android crypto 269 (200 direct, 65 inherited, 4 POM-only unresolved); Android vault 267 (198 direct, 65 inherited, 4 POM-only unresolved); Android SSH 308 (239 direct, 65 inherited, 4 POM-only unresolved); bound SSH 308 (239 direct, 65 inherited, 4 POM-only unresolved).
+- [x] All unresolved POM coordinates are metadata-only, have no binary artifacts and are absent from the full `dependencies-all` configuration reports. No unresolved license coordinate appears in any application/build/test configuration report. The JVM Kotlin plugin marker is also POM-only with no binary artifact.
+- [x] JNA 5.6.0 and jna-platform 5.6.0 dual Apache-2.0/LGPL-2.1 notices are recorded; they appear in internal Unified Test Platform configurations, not app runtime. JSch 2.28.9 and Bouncy Castle 1.87 POM license data and embedded notices are recorded.
+- [x] Native test APK SHA-256 `bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc`; V2 signature verified; debug certificate; package `com.atomgroup.astraserver`; min API 28/target API 36; no INTERNET permission. APK not installed or released.
+- [x] PR #1 remains Draft/open, base `main` unchanged, no merge/release/POCO/recovery. Independent review requested from `1982savamorozov` for AS-R05..AS-R08; response pending.
+- [ ] Publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 remains HOLD: source tags are unsigned and vendor-published checksum/signature was not independently verified. Do not release until reviewer accepts the risk or stronger provenance is obtained.
