@@ -87,7 +87,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Check only new Native CI for local connection draft. On independent AS-R05..AS-R08 PASS, connect existing SSH/Vault using the scoped loopback endpoint and existing authenticated binding; actual credential enrollment remains reviewed integration, not the draft. No main, POCO, recovery, production or release.",
+    "next": "Check the new native CI once complete; fix only material failures. Once AS-R05..AS-R08 independent PASS is recorded, integrate existing reviewed bound SSH/Vault transport and actual Linux status. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1003,7 +1003,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "2a738201868d04be4d6e8bc6b4fa27565162b01f",
+    "current_sha": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_fix_commit": "583107f9408895bc5c0ec2871541c1212d712fa2",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
@@ -1220,7 +1220,7 @@
     "connection_draft": {
       "task": "AS-003-04-11-CONNECTION-DRAFT",
       "base": "976cedec6fa913f65bac1d6bbba701a6899d634b",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PASS_NATIVE_CI_SCOPED",
       "new_test_methods": 5,
       "declared_total": 19,
       "network": "NOT_CONNECTED",
@@ -1228,7 +1228,42 @@
       "persistence": "NONE",
       "dependencies": "UNCHANGED",
       "device": "NOT_RUN",
-      "next": "Check only new Native CI for local connection draft. On independent AS-R05..AS-R08 PASS, connect existing SSH/Vault using the scoped loopback endpoint and existing authenticated binding; actual credential enrollment remains reviewed integration, not the draft. No main, POCO, recovery, production or release."
+      "next": "Check the new native CI once complete; fix only material failures. Once AS-R05..AS-R08 independent PASS is recorded, integrate existing reviewed bound SSH/Vault transport and actual Linux status. No main, POCO, recovery, production or release.",
+      "source": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+      "run": 50485873423,
+      "attempt": 1,
+      "job": 155777679300,
+      "junit": {
+        "tests": 19,
+        "passed": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "HostMetricsTest": 1,
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "LocalStatusEndpointTest": 5
+        },
+        "basis": "CI JUnit XML summary"
+      },
+      "apk_artifact": 17308832500,
+      "apk_archive_sha256": "8514f3435c62c22762d5cc4ea4ed309f88030595aef3733043182962693b31bb",
+      "dependency_artifact": 17308583136,
+      "dependency_archive_sha256": "305f5c8b9d75142387bc2f3a1fe640d6f9ac625891476124751b3894d501a9e8",
+      "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+      "release": "HOLD"
+    },
+    "host_telemetry": {
+      "task": "AS-003-04-12-HOST-TELEMETRY",
+      "base": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "new_test_methods": 4,
+      "declared_total": 23,
+      "permissions": "UNCHANGED",
+      "dependencies": "UNCHANGED",
+      "device": "NOT_RUN",
+      "next": "Check the new native CI once complete; fix only material failures. Once AS-R05..AS-R08 independent PASS is recorded, integrate existing reviewed bound SSH/Vault transport and actual Linux status. No main, POCO, recovery, production or release."
     }
   },
   "latest_ci_runs": {
@@ -1239,7 +1274,7 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH"
   },
-  "current_sha": "2a738201868d04be4d6e8bc6b4fa27565162b01f",
-  "latest_branch_head": "2a738201868d04be4d6e8bc6b4fa27565162b01f",
+  "current_sha": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+  "latest_branch_head": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }

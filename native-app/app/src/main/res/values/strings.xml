@@ -45,4 +45,18 @@
     <string name="connection_format_valid">Format valid. Peer identity has not been verified; connection is unavailable.</string>
     <string name="connection_format_help">Enter a port, account and one public key record: ssh-ed25519 followed by Base64 (no comment).</string>
     <string name="connection_clear">Clear draft</string>
+    <string name="host_processors">Logical processors available to the app</string>
+    <string name="host_network">Android network counters</string>
+    <string name="host_rx">Received since boot</string>
+    <string name="host_tx">Transmitted since boot</string>
+    <string name="traffic_bytes">%1$,d bytes</string>
+    <string name="host_network_note">Device-wide cumulative counters when supported by Android. Not Linux traffic, throughput or internet connectivity.</string>
+    <string name="host_thermal">Android thermal severity</string>
+    <string name="thermal_none">No throttling</string>
+    <string name="thermal_light">Light</string>
+    <string name="thermal_moderate">Moderate</string>
+    <string name="thermal_severe">Severe</string>
+    <string name="thermal_critical">Critical</string>
+    <string name="thermal_emergency">Emergency</string>
+    <string name="thermal_shutdown">Shutdown level</string>
 </resources>

@@ -2,6 +2,9 @@ package com.atomgroup.astraserver
 
 import android.app.ActivityManager
 import android.content.Context
+import android.net.TrafficStats
+import android.os.Build
+import android.os.PowerManager
 import android.os.StatFs
 import android.os.SystemClock
 import com.atomgroup.astraserver.battery.AndroidBatteryReader
@@ -12,6 +15,10 @@ data class HostSnapshot(
     val storage: Capacity?,
     val uptime: Long?,
     val battery: BatterySample?,
+    val availableProcessors: Int? = null,
+    val receivedBytes: Long? = null,
+    val transmittedBytes: Long? = null,
+    val thermal: HostThermalLevel? = null,
 )
 
 object AndroidHostReader {
@@ -34,6 +41,13 @@ object AndroidHostReader {
         return HostSnapshot(
             memory, storage, uptimeSeconds(SystemClock.elapsedRealtime()),
             readOrNull { AndroidBatteryReader.read(context) },
+            availableProcessors = readOrNull { availableProcessorCount(Runtime.getRuntime().availableProcessors()) },
+            receivedBytes = readOrNull { trafficCounter(TrafficStats.getTotalRxBytes()) },
+            transmittedBytes = readOrNull { trafficCounter(TrafficStats.getTotalTxBytes()) },
+            thermal = readOrNull {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) null
+                else context.getSystemService(PowerManager::class.java)?.currentThermalStatus?.let(::hostThermalLevel)
+            },
         )
     }
 }

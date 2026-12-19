@@ -62,13 +62,29 @@ private fun HostDashboard() {
         }) { Text(stringResource(if (loading) R.string.loading else R.string.refresh)) }
 
         Section(stringResource(R.string.host)) {
+            Metric(stringResource(R.string.host_processors), sample?.availableProcessors?.toString() ?: unknown)
             Metric(stringResource(R.string.memory), capacityText(sample?.memory))
             Metric(stringResource(R.string.storage), capacityText(sample?.storage))
             Metric(stringResource(R.string.uptime), sample?.uptime?.let {
                 stringResource(R.string.uptime_value, it / 3600, it % 3600 / 60)
             } ?: unknown)
         }
+        Section(stringResource(R.string.host_network)) {
+            Metric(stringResource(R.string.host_rx), trafficText(sample?.receivedBytes))
+            Metric(stringResource(R.string.host_tx), trafficText(sample?.transmittedBytes))
+            Text(stringResource(R.string.host_network_note), style = MaterialTheme.typography.bodySmall)
+        }
         Section(stringResource(R.string.battery)) {
+            Metric(stringResource(R.string.host_thermal), stringResource(when (sample?.thermal) {
+                HostThermalLevel.NONE -> R.string.thermal_none
+                HostThermalLevel.LIGHT -> R.string.thermal_light
+                HostThermalLevel.MODERATE -> R.string.thermal_moderate
+                HostThermalLevel.SEVERE -> R.string.thermal_severe
+                HostThermalLevel.CRITICAL -> R.string.thermal_critical
+                HostThermalLevel.EMERGENCY -> R.string.thermal_emergency
+                HostThermalLevel.SHUTDOWN -> R.string.thermal_shutdown
+                null -> R.string.unavailable
+            }))
             Metric(stringResource(R.string.charge), battery?.levelPercent?.let { stringResource(R.string.percent, it) } ?: unknown)
             Metric(stringResource(R.string.temperature), battery?.temperatureC?.let { stringResource(R.string.celsius, it) } ?: unknown)
             Metric(stringResource(R.string.voltage), battery?.voltageMv?.let { stringResource(R.string.millivolts, it) } ?: unknown)
@@ -89,6 +105,11 @@ private fun HostDashboard() {
         LinuxPanel("Debian AVF", LinuxScope.DEBIAN, source = null)
     }
 }
+
+@Composable
+private fun trafficText(bytes: Long?): String =
+    if (bytes == null) stringResource(R.string.unavailable)
+    else stringResource(R.string.traffic_bytes, bytes)
 
 @Composable
 private fun capacityText(capacity: Capacity?): String =
