@@ -79,7 +79,7 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "NATIVE_APP_BUILD_CHAIN_FIX01_STRICT_CI_PASS_REVIEW_HOLD",
+    "status": "NATIVE_APP_BUILD_CHAIN_FIX01_STRICT_CI_INVENTORY_PASS_REVIEW_HOLD",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -87,7 +87,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "PENDING_INDEPENDENT_REVIEW_AS_R05_R08",
-    "next": "Await read-only dependency inventory workflow 50424452491; then obtain independent review on PR #2 of AS-R05..AS-R08. Do not merge PR #2 into the existing PR #1 branch until independent review accepts the changed scope. PR #1 remains open/draft; main, production, POCO, recovery and release remain HOLD.",
+    "next": "AS-003-04-08-FIX01-REVIEW: independent reviewer to assess AS-R05..AS-R08. Strict CI and fail-closed digest negative tests pass. Six-root dependency inventory artifact is complete and SHA-256 verified; product dependency license-review count is zero. Thirty-eight build-tooling-only license attributions remain open. PR #2 is draft and reviewer 1982savamorozov has been requested. Do not merge main, use production/POCO, activate recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -793,23 +793,22 @@
           }
         },
         "inventory": {
-          "committed_verification_metadata_and_lockfiles": "PRESENT_FOR_ALL_SIX_BUILD_ROOTS",
-          "android_app_dependency_reports": ":app:dependencies",
+          "run_id": 50424452491,
+          "source_commit": "c745469f16835c364aa79fa084d21e50547a1b68",
+          "result": "SUCCESS",
+          "artifact_id": 17283995390,
+          "artifact_name": "Astra-Server-FIX01-DEPENDENCY-INVENTORY",
+          "artifact_url": "https://github.com/1982savamorozov/-Astra-Server/actions/runs/50424452491",
+          "roots": 6,
+          "root_sha256_manifests": "6_OF_6_PASS",
+          "canonical_verification_metadata_and_lockfile_hashes": "12_OF_12_PASS",
+          "full_android_app_dependency_graphs": "PASS_:app:dependencies",
           "project_modules_requiring_license_review": 0,
           "tooling_modules_requiring_license_review": 38,
-          "status": "PARTIAL_LICENSE_REVIEW_OPEN",
-          "latest_read_only_generation_run": {
-            "run_id": 50424452491,
-            "source_commit": "c745469f16835c364aa79fa084d21e50547a1b68",
-            "status": "IN_PROGRESS"
-          },
-          "prior_transient_failure": {
-            "run_id": 50424163464,
-            "source_commit": "6496da8e1befe258e6b4e88a6b033a73374d3e0c",
-            "reason": "KGP plugin marker resolution failed in isolated fresh cache; stale evidence upload path has since been corrected."
-          },
-          "stale_artifact_protection": "FIXED_CLEAR_OUTPUT_BEFORE_RUN_AND_UPLOAD_ONLY_ON_SUCCESS",
-          "inventory_auto_commit": "REMOVED; workflow contents:read and persist-credentials:false"
+          "tooling_license_scopes": "All 38 unresolved modules are build_tooling_or_other or unlocked_cache_or_plugin; none are product runtime/compile/test modules.",
+          "stale_artifacts": "No stale artifact uploaded; output directory cleared and upload step runs only on success.",
+          "repository_write_permission": "READ_ONLY_NO_AUTO_COMMIT",
+          "status": "PASS_SCOPED_LICENSE_REVIEW_REMAINS_OPEN"
         },
         "prior_AS_R01_R04": "RETAIN_SCOPED_ACCEPTANCE_PASS_NO_REPEAT",
         "independent_review": "PENDING",
@@ -893,23 +892,22 @@
           }
         },
         "inventory": {
-          "committed_verification_metadata_and_lockfiles": "PRESENT_FOR_ALL_SIX_BUILD_ROOTS",
-          "android_app_dependency_reports": ":app:dependencies",
+          "run_id": 50424452491,
+          "source_commit": "c745469f16835c364aa79fa084d21e50547a1b68",
+          "result": "SUCCESS",
+          "artifact_id": 17283995390,
+          "artifact_name": "Astra-Server-FIX01-DEPENDENCY-INVENTORY",
+          "artifact_url": "https://github.com/1982savamorozov/-Astra-Server/actions/runs/50424452491",
+          "roots": 6,
+          "root_sha256_manifests": "6_OF_6_PASS",
+          "canonical_verification_metadata_and_lockfile_hashes": "12_OF_12_PASS",
+          "full_android_app_dependency_graphs": "PASS_:app:dependencies",
           "project_modules_requiring_license_review": 0,
           "tooling_modules_requiring_license_review": 38,
-          "status": "PARTIAL_LICENSE_REVIEW_OPEN",
-          "latest_read_only_generation_run": {
-            "run_id": 50424452491,
-            "source_commit": "c745469f16835c364aa79fa084d21e50547a1b68",
-            "status": "IN_PROGRESS"
-          },
-          "prior_transient_failure": {
-            "run_id": 50424163464,
-            "source_commit": "6496da8e1befe258e6b4e88a6b033a73374d3e0c",
-            "reason": "KGP plugin marker resolution failed in isolated fresh cache; stale evidence upload path has since been corrected."
-          },
-          "stale_artifact_protection": "FIXED_CLEAR_OUTPUT_BEFORE_RUN_AND_UPLOAD_ONLY_ON_SUCCESS",
-          "inventory_auto_commit": "REMOVED; workflow contents:read and persist-credentials:false"
+          "tooling_license_scopes": "All 38 unresolved modules are build_tooling_or_other or unlocked_cache_or_plugin; none are product runtime/compile/test modules.",
+          "stale_artifacts": "No stale artifact uploaded; output directory cleared and upload step runs only on success.",
+          "repository_write_permission": "READ_ONLY_NO_AUTO_COMMIT",
+          "status": "PASS_SCOPED_LICENSE_REVIEW_REMAINS_OPEN"
         },
         "prior_AS_R01_R04": "RETAIN_SCOPED_ACCEPTANCE_PASS_NO_REPEAT",
         "independent_review": "PENDING",

@@ -307,3 +307,10 @@ Next: independent review of AS-R05..AS-R08 at the final FIX01 candidate. PR #1 r
 
 
 PR integration note (2026-12-19): PR #2 `https://github.com/1982savamorozov/-Astra-Server/pull/2` was opened as DRAFT from `fix/as-003-04-08-fix01-build-chain` into `docs/as-002-autonomous-host-checkpoint`, not main. Independent reviewer `1982savamorozov` (ID 318956676) was requested; review is pending. PR #1 remains OPEN/DRAFT/NOT MERGED. Do not merge PR #2 into the PR #1 working branch until independent review accepts AS-R05..AS-R08. Read-only dependency inventory run 50424452491 is still in progress at this checkpoint.
+
+
+### FIX01 isolated dependency inventory — final receipt (2026-12-19)
+
+Read-only workflow run [50424452491](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50424452491) completed SUCCESS at source `c745469f16835c364aa79fa084d21e50547a1b68`. Artifact ID `17283995390` (`Astra-Server-FIX01-DEPENDENCY-INVENTORY`) contains six independent build-root inventories. All six per-root SHA256SUMS manifests passed; all 12 canonical verification-metadata/lockfile hashes in the README matched the copied evidence. Full Android `:app:dependencies` graphs were emitted.
+
+Inventory counts: product modules requiring license review = 0 for each root; build-tooling modules requiring license review = 38 in the native/Android roots and 0 in JVM SSH. The 38 unresolved modules are scoped only to `build_tooling_or_other` or `unlocked_cache_or_plugin`; they are not product runtime/compile/test modules. Keep these license attributions open until corroborated or accepted by independent review. The workflow is read-only, has no repository write permission or auto-commit, clears prior output and uploads only on success.

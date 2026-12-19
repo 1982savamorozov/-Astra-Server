@@ -415,3 +415,12 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Wait for independent review of AS-R05..AS-R08.
 - [ ] Do not merge PR #2 into the PR #1 working branch until review accepts the scope.
 - [ ] Complete read-only dependency inventory run 50424452491; review artifact and keep unresolved tooling licenses visible.
+
+
+### FIX01 inventory receipt — final
+- [x] Read-only dependency inventory workflow 50424452491 SUCCESS; artifact 17283995390.
+- [x] Six isolated build roots inventoried; full Android :app dependency graphs emitted.
+- [x] Six per-root SHA256SUMS manifests PASS.
+- [x] Twelve canonical verification-metadata/lockfile hashes match the artifact.
+- [x] Product dependency license-review count 0 across all roots.
+- [ ] Resolve or obtain independent acceptance for 38 build-tooling-only license attributions; keep AS-R08 partial until then.
