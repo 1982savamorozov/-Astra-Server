@@ -239,3 +239,18 @@ No code, workflow, production, POCO or recovery changes were made for this revie
 Remaining gates: independent review of native-app source and the existing battery adapter; dependency provenance/authenticity/security/license inventory (JSch 2.28.9 and BouncyCastle 1.87 remain isolated test-lab dependencies, not product APK dependencies); reviewed product integration; physical device acceptance; authenticated read-only native/guest status; stable signing and public release.
 
 Next task: AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.
+
+
+### AS-003-04-08A — owner-supplied independent static review (2026-12-19)
+
+Reviewed report at PR #1 HEAD `9f65587ec015abc72bacbbc0870385035debb20a`; PR remains OPEN/DRAFT/NOT MERGED. Report verdict: REQUEST_CHANGES; P0=0, AS-R05 P1 and AS-R06–AS-R08 P2. The report was supplied in chat and explicitly states that no formal GitHub review was published. It is recorded as owner-supplied review evidence, not as a GitHub review event.
+
+Scoped results: Kotlin/Compose PASS_SCOPED; existing battery adapter PASS_SCOPED; source-level lab dependency isolation PASS; licensing PASS_SCOPED with inventory incomplete; SSH product integration HOLD. Existing native CI 50384992202 at source 4b7adade7d3983fe03083451dd18e175ab6994de was verified in the report; no duplicate build was run. Full APK binary/DEX/merged-manifest inspection remains unconfirmed because the archive could not be retrieved.
+
+Open findings: AS-R05 Gradle 8.13 in six workflows (P1); AS-R06 Kotlin Gradle Plugin 2.3.10 / CVE-2026-53914 (P2); AS-R07 missing fail-closed digest enforcement in Android Crypto BC and JVM SSH JSch (P2); AS-R08 missing full resolved dependency graphs, Gradle verification metadata and complete transitive license/NOTICE inventory (P2). JSch 2.28.9 and BC 1.87 remain lab-only; measured digest consistency is not publisher authenticity.
+
+Follow-up compatibility check: Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embeds R8 8.13.19. Proposed minimum remediation is Gradle 8.14.9 (official SHA-256 recorded in review artifact), AGP 8.13.2 retained, KGP/Compose 2.4.21 and R8 9.1.31 override. This is proposed, not applied. The exact Gradle/AGP/KGP/R8 combination must be verified by affected builds/lint before acceptance.
+
+No runtime code, workflow, build setting, dependency, CI run, GitHub review, POCO, recovery, production or release was changed for this review. Main/release/recovery remain HOLD.
+
+Next: AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.

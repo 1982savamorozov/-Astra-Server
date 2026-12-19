@@ -79,15 +79,15 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "NATIVE_APK_DEVELOPER_BINARY_INSPECTION_PASS_REVIEW_HOLD",
+    "status": "NATIVE_APP_BATTERY_STATIC_PASS_BUILD_CHAIN_REQUEST_CHANGES",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
-    "independent_review": "HOLD_NATIVE_APP_SOURCE_BATTERY_ADAPTER_AND_DEPENDENCY_PROVENANCE_LICENSE_REVIEW",
-    "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
+    "independent_review": "REQUEST_CHANGES_AS_R05_R08_BUILD_CHAIN_REMEDIATION_REQUIRED",
+    "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9, keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -671,6 +671,80 @@
         "initial_verdict": "REQUEST_CHANGES_RESOLVED_FOR_AS_R01_R04_ONLY",
         "full_pr_approval": "NOT_GRANTED"
       }
+    },
+    "build_chain_review_08a": {
+      "source": "OWNER_SUPPLIED_REVIEW_REPORT_IN_CHAT",
+      "reviewed_head": "9f65587ec015abc72bacbbc0870385035debb20a",
+      "verdict": "REQUEST_CHANGES",
+      "p0": 0,
+      "findings": {
+        "AS_R05": {
+          "priority": "P1",
+          "status": "OPEN",
+          "summary": "Gradle 8.13 used by six workflows; official release notes list 12 security advisories, including critical/high issues."
+        },
+        "AS_R06": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "Kotlin Gradle Plugin 2.3.10 is affected by CVE-2026-53914; patched line starts at 2.4.20-Beta1."
+        },
+        "AS_R07": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "Digest enforcement is inconsistent: Android Crypto logs BC digest without enforcing it; JVM SSH logs JSch digest without enforcing it."
+        },
+        "AS_R08": {
+          "priority": "P2",
+          "status": "OPEN",
+          "summary": "No complete resolved product/test dependency graphs, dependency verification metadata, and full transitive license inventory."
+        }
+      },
+      "scoped_results": {
+        "android_kotlin_compose": "PASS_SCOPED",
+        "battery_adapter": "PASS_SCOPED",
+        "lab_dependency_source_isolation": "PASS",
+        "licensing": "PASS_SCOPED_INVENTORY_INCOMPLETE",
+        "ssh_product_integration": "HOLD",
+        "binary_apk_independent_inspection": "NOT_CONFIRMED"
+      },
+      "prior_AS_R01_R04": "RETAIN_SCOPED_ACCEPTANCE_PASS_NO_REPEAT",
+      "native_ci": {
+        "run_id": 50384992202,
+        "source": "4b7adade7d3983fe03083451dd18e175ab6994de",
+        "result": "SUCCESS_ALREADY_VERIFIED_NO_RERUN"
+      },
+      "formal_github_review_published": false,
+      "code_or_workflow_changes": false,
+      "ci_reruns": false,
+      "physical_poco": "NOT_RUN",
+      "release": "HOLD",
+      "proposed_remediation": {
+        "gradle": "8.14.9",
+        "gradle_distribution_sha256": "4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788",
+        "agp": "8.13.2_KEEP_PENDING_COMPATIBILITY_TEST",
+        "kotlin_gradle_plugin": "2.4.21",
+        "compose_compiler_plugin": "2.4.21",
+        "r8": "9.1.31",
+        "r8_override_required_reason": "Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embeds R8 8.13.19",
+        "status": "PROPOSED_NOT_APPLIED_PENDING_OWNER_APPROVAL"
+      },
+      "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9, keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release."
+    },
+    "build_chain_regressions_08a": {
+      "status": "REQUIRED_NOT_RUN",
+      "source_review": "OWNER_SUPPLIED_REVIEW_REPORT_IN_CHAT",
+      "candidate_head": "9f65587ec015abc72bacbbc0870385035debb20a",
+      "required_checks": [
+        "Gradle distribution checksum mismatch fails closed before execution",
+        "KGP/Compose/R8/AGP compatibility build, lint and APK identity checks pass",
+        "Android Crypto rejects JSch or BC digest mismatch and missing JAR",
+        "JVM SSH rejects JSch digest mismatch and missing JAR",
+        "Gradle dependency verification rejects a modified artifact",
+        "Resolved product runtime classpath contains no JSch/BC lab artifacts",
+        "Product compile/runtime/test and each lab dependency graph are captured",
+        "All distributed dependencies have license/NOTICE disposition or explicit unresolved status"
+      ],
+      "no_duplicate_tests": "AS-R01..AS-R04 and accepted Android runtime suites remain accepted; rerun only material affected checks."
     }
   }
 }

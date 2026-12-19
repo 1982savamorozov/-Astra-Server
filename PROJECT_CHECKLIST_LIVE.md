@@ -328,7 +328,26 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Main merge, recovery activation and stable public release remain HOLD.
 
 ### AS-003-04-08A — independent native source and dependency review
-- [ ] Review Kotlin/Compose native-app sources, tests, build configuration and existing battery adapter read-only at the current PR HEAD.
-- [ ] Verify direct/transitive dependency provenance, artifact authenticity, security advisories, licenses and notices, including test-only JSch/BC artifacts.
-- [ ] Confirm no test-lab dependency is imported into the product APK without separate approval and review.
-- [ ] Return evidence-based PASS/REQUEST_CHANGES; do not modify code, merge, provision POCO, activate recovery or release.
+- [x] Static review of Kotlin/Compose sources and existing battery adapter: PASS_SCOPED; no architecture rewrite recommended.
+- [ ] Complete dependency provenance, artifact authenticity, security advisories, full transitive inventory and licenses/notices; JSch/BC provenance remains OPEN.
+- [x] Source-level isolation of lab JSch/BC dependencies confirmed; final APK binary composition remains not independently confirmed.
+- [x] Verdict returned: REQUEST_CHANGES (AS-R05 P1, AS-R06–AS-R08 P2); no code, CI, POCO, recovery or release changes.
+
+
+### AS-003-04-08A — static native and build-chain review (2026-12-19)
+- [x] Kotlin/Compose and existing battery adapter static review: PASS_SCOPED.
+- [x] Lab dependency source isolation: PASS; JSch/BC remain lab-only.
+- [x] Existing native CI run 50384992202 rechecked; no duplicate build.
+- [x] Review result recorded: REQUEST_CHANGES; AS-R05 P1 and AS-R06–AS-R08 P2.
+- [ ] AS-R05: update six Gradle workflows to a patched, checksum-pinned Gradle distribution.
+- [ ] AS-R06: upgrade Kotlin Gradle/Compose plugins to a patched, compatible stable version; account for required R8 level.
+- [ ] AS-R07: enforce existing JSch and BC digests in the two incomplete lab builds.
+- [ ] AS-R08: generate dependency verification metadata, locks, resolved product/test/lab graphs and full license/NOTICE inventory.
+- [ ] Obtain independent re-review of AS-R05–AS-R08 only; preserve AS-R01–AS-R04 acceptance.
+
+### AS-003-04-08-FIX01 — build-chain remediation (pending owner approval)
+- [ ] Apply the proposed Gradle 8.14.9 / KGP 2.4.21 / Compose 2.4.21 / R8 9.1.31 compatibility set; retain AGP 8.13.2 unless actual checks demonstrate a blocker.
+- [ ] Enforce JSch/BC digest checks in Android Crypto and JVM SSH labs.
+- [ ] Produce complete dependency verification, resolved classpath, lock and license/notice evidence for each separate Gradle build root.
+- [ ] Run only materially affected checks and obtain independent re-review; do not repeat accepted AS-R01–AS-R04 suites.
+- [ ] Do not merge main, use production/POCO, activate recovery or release.
