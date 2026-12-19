@@ -774,7 +774,7 @@
       "release": "HOLD",
       "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
       "owner_approval": true,
-      "current_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+      "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
       "first_ci_runs": {
         "50418811143": "PASS",
         "50418811368": "PASS",
@@ -819,7 +819,7 @@
         }
       },
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
-      "latest_branch_head": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+      "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
       "artifact_sha256": {
         "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
         "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -970,7 +970,7 @@
       "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
       "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938"
     },
-    "current_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+    "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_fix_commit": "583107f9408895bc5c0ec2871541c1212d712fa2",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
@@ -982,7 +982,7 @@
       "50473634964": "PASS_ANDROID_VAULT",
       "50473634968": "PASS_JVM_SSH"
     },
-    "latest_branch_head": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+    "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1099,7 +1099,7 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH"
   },
-  "current_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
-  "latest_branch_head": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+  "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+  "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }

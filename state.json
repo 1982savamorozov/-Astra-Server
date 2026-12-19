@@ -834,7 +834,7 @@
       "release": "HOLD",
       "next": "Await independent AS-R05..AS-R08 review from 1982savamorozov. Address review findings. Before any release, independently verify publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 or obtain explicit acceptance of the documented risk. Keep PR Draft; no main merge, production, POCO or recovery activation.",
       "owner_approval": true,
-      "current_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+      "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
       "first_ci_runs": {
         "50418811143": "PASS",
         "50418811368": "PASS",
@@ -879,7 +879,7 @@
         }
       },
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
-      "latest_branch_head": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+      "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
       "artifact_sha256": {
         "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
         "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1030,8 +1030,8 @@
       "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
       "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938"
     },
-    "current_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
-    "latest_branch_head": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+    "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
+    "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
     "latest_ci_runs": {
       "50473634934": "PASS_NATIVE",
       "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1151,7 +1151,7 @@
     "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938"
   },
   "last_completed_task": "AS-003-FINAL-SIX-ROOT-CI-AND-LICENSE-INVENTORY",
-  "current_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+  "current_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1161,7 +1161,7 @@
     "50473634968": "PASS_JVM_SSH"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+  "latest_branch_head": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1194,7 +1194,7 @@
     "draft": true,
     "merged": false,
     "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
-    "head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
+    "head_sha": "dd5ff3224a178e078f21d714bf9c7d57a2168c66",
     "reviewer_requested": "1982savamorozov"
   }
 }
