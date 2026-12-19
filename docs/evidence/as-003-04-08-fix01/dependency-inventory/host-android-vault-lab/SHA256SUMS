@@ -1,0 +1,4 @@
+58dd0521e6642769299f2e137791dfd6cb9d5f118212801ae56d9a90c9ec11c0  ./dependencies.txt
+9f088e3d65c50c390e477dece2df3c46916858c9e17bb600039df2ed67e2aa43  ./dependency-inventory.json
+497c120792f70aa013c0f2cbab4dce0f3664e5ec6ab09efcd393dcbf9777dda2  ./gradle-state/app/gradle.lockfile
+8fedfbff027d68bf859c66a636a7776023c992c2db373d5fbdc49052eb41cdda  ./gradle-state/gradle/verification-metadata.xml
