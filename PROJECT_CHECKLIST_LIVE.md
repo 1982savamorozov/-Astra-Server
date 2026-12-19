@@ -515,10 +515,12 @@ Reused service.run_bounded and existing worker configuration/schedule/backup.py/
 - [ ] After integration PASS, proceed to separately authorized SSH/SFTP. Physical device, POCO, live restore and stable release remain HOLD.
 
 
-- [ ] Fix the negative SSH fixture key parser (ignore optional ssh-keygen comment), correct evidence digest generation and rerun the incomplete integration workflow.
-- [ ] Complete API 28/36 forced-command denials, timeout/process cleanup, 16 KiB output-cap and final Vault/app cleanup before accepting AS-003-04-15.
+- [x] Correct the negative SSH fixture key parser and evidence digest generation; API 28 and API 36 runtime receipts now confirm the negative SSH checks and artifact digests.
+- [x] API 28 and API 36 forced-command denials, timeout/process cleanup, 16 KiB output cap and Vault/app/fixture/emulator cleanup passed; API 36 artifact hashes independently verified.
 
 
 - [x] API 28 product integration evidence verified: 22 SSH operations, 8/8 enrollment, 20/20 operations, 2/2 restore, 6/6 isolation denials, timeout/output-cap and cleanup PASS. Evidence receipt: `docs/evidence/as-003-04-15/api-28-receipt.json`; GitHub Actions artifact 17314427268.
-- [ ] Run only API 36 with corrected cleanup wrapper. Do not repeat accepted API 28 or JUnit 30/30.
+- [x] API 36 runtime phases passed: 22 product SSH operations, 8/8 enrollment, 20/20 operations, 2/2 restore, 6/6 denials and cleanup; artifact 17315017143 verified 12/12.
 - [ ] After API 36 PASS, close AS-003-04-15 and proceed to SSH/SFTP.
+
+- [ ] Fix the duplicated trailing shell fragment in run-management-product.sh, keep one success marker plus explicit exit 0, and rerun only API 36 once to obtain a green workflow. Do not repeat API 28 or JUnit 30/30.

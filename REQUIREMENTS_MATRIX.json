@@ -73,7 +73,7 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "MANAGEMENT_API28_PASS_API36_PENDING",
+    "status": "MANAGEMENT_API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Run the API 36 management integration only with the corrected cleanup wrapper; do not repeat accepted API 28 or JUnit 30/30. On API 36 PASS, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO or release.",
+    "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1390,20 +1390,20 @@
     "management": {
       "task": "AS-003-04-15-MANAGEMENT",
       "base": "6ac0499a9c331d66b41dda150d7296feae048ed8",
-      "status": "API28_PASS_API36_CI_PENDING",
+      "status": "API28_API36_RUNTIME_PASS_WRAPPER_CI_PENDING",
       "operations": 11,
       "host_tests_declared": 6,
       "new_junit_methods": 4,
       "junit_declared_total": 30,
       "auth": "SEPARATE_SCOPE_AND_PURPOSE_BOUND_VAULT",
       "server": "FIXTURE_ONLY_NOT_DEPLOYED",
-      "runtime": "API28_PASS_API36_PENDING",
+      "runtime": "API28_API36_RUNTIME_PASS",
       "device": "NOT_RUN",
       "live_restore": "NOT_AUTHORIZED",
       "ssh_sftp": "NEXT_AFTER_API36_PASS",
       "dependencies": "UNCHANGED",
       "permissions": "UNCHANGED",
-      "next": "Run the API 36 management integration only with the corrected cleanup wrapper; do not repeat accepted API 28 or JUnit 30/30. On API 36 PASS, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO or release.",
+      "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
       "build": {
         "run": 50494899276,
         "source_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
@@ -1429,7 +1429,7 @@
         "verified_by_owner": true
       },
       "integration": {
-        "status": "API28_PASS_API36_PENDING",
+        "status": "API28_API36_RUNTIME_PASS_WRAPPER_SYNTAX_FAILURE",
         "api28": {
           "status": "PASS_EVIDENCE_VERIFIED",
           "run": 50499808040,
@@ -1462,15 +1462,52 @@
           "ui_confirmation_contract": "STATIC_PASS",
           "workflow_exit": "2_AFTER_SUCCESS_MARKER_AND_ALL_PHASE_RECEIPTS"
         },
-        "api36": "NOT_RUN",
-        "next": "Run the API 36 management integration only with the corrected cleanup wrapper; do not repeat accepted API 28 or JUnit 30/30. On API 36 PASS, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO or release.",
+        "api36": {
+          "status": "RUNTIME_PHASES_PASS_WORKFLOW_FAIL_WRAPPER",
+          "run": 50500976824,
+          "job": 155824033109,
+          "source_sha": "41819e4a6560241050beea64c87f99ef3684593c",
+          "artifact_id": 17315017143,
+          "artifact_sha256": "629bed3b26c69124994c562d68d171db2ee9e20654325d7fe848e9b71c9318fe",
+          "manifest_entries_verified": 12,
+          "actual_product_ssh_operations": 22,
+          "operations_per_scope": 11,
+          "scopes": [
+            "termux",
+            "debian"
+          ],
+          "enroll": "8/8",
+          "operations": "20/20",
+          "restore": "2/2",
+          "denials": "6/6",
+          "forced_command_shell_sftp_denials": "PASS",
+          "service_lifecycle": "PASS",
+          "logs": "PASS_50_RECORD_LIMIT",
+          "backup": "PASS",
+          "restore_content_integrity": "PASS",
+          "server_deadline_ms": 20357,
+          "process_group_cleanup": "PASS",
+          "output_cap": "PASS_16_KIB",
+          "vault_cleanup": "PASS",
+          "app_uninstall": "PASS",
+          "fixture_cleanup": "PASS",
+          "emulator_cleanup": "PASS",
+          "ui_confirmation_contract": "STATIC_PASS",
+          "workflow_conclusion": "FAIL_RUNNER_SYNTAX_AFTER_RUNTIME_PASS",
+          "failure": "line 388: unexpected EOF while looking for matching single quote"
+        },
+        "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
         "wrapper_fix": "EXPLICIT_EXIT_0_AND_CONDITIONAL_ADB_CLEANUP",
         "secrets_exported": false,
         "private_keys_remain_in_android_keystore": true,
         "server_deployed": false,
         "dependencies": "UNCHANGED",
         "permissions": "UNCHANGED"
-      }
+      },
+      "wrapper_fix": "REMOVE_DUPLICATE_TAIL_AFTER_FIRST_PASS_MARKER_AND_EXPLICIT_EXIT_0",
+      "secrets_exported": false,
+      "private_keys_remain_in_android_keystore": true,
+      "server_deployed": false
     }
   },
   "latest_ci_runs": {
@@ -1483,9 +1520,10 @@
     "50492951586": "PASS_PRODUCT_ANDROID_API28_API36",
     "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
     "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
-    "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING"
+    "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING",
+    "50500976824": "API36_RUNTIME_PHASES_PASS_WRAPPER_SYNTAX_FAILURE_ARTIFACT_VERIFIED"
   },
-  "current_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
-  "latest_branch_head": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+  "current_sha": "41819e4a6560241050beea64c87f99ef3684593c",
+  "latest_branch_head": "41819e4a6560241050beea64c87f99ef3684593c",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }
