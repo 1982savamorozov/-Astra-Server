@@ -24,6 +24,7 @@ jobs:
         with:
           ref: docs/as-002-autonomous-host-checkpoint
           persist-credentials: true
+          fetch-depth: 0
 
       - name: Verify completed CI runs and artifact digests
         env:
