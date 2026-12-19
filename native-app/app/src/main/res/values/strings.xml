@@ -29,4 +29,10 @@
     <string name="local_server">Local Linux server</string>
     <string name="not_connected">Connection not implemented</string>
     <string name="server_note">Guest state is unknown until an authenticated connection is implemented.</string>
+    <string name="connection">Connection status</string>
+    <string name="linux_received">Authenticated response received</string>
+    <string name="linux_error">Unable to read status</string>
+    <string name="linux_stale">Data expired — refresh required</string>
+    <string name="linux_storage">Root filesystem used / total</string>
+    <string name="linux_uptime">Linux uptime</string>
 </resources>

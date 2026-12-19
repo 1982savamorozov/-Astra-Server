@@ -1,6 +1,7 @@
 package com.atomgroup.astraserver
 
 import android.os.Bundle
+import android.os.SystemClock
 import android.os.BatteryManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -77,11 +80,10 @@ private fun HostDashboard() {
             }))
             Text(stringResource(R.string.battery_note), style = MaterialTheme.typography.bodySmall)
         }
-        Section(stringResource(R.string.local_server)) {
-            Metric("Termux", stringResource(R.string.not_connected))
-            Metric("Debian AVF", stringResource(R.string.not_connected))
-            Text(stringResource(R.string.server_note), style = MaterialTheme.typography.bodySmall)
-        }
+        Text(stringResource(R.string.server_note), style = MaterialTheme.typography.bodySmall)
+        // The reviewed transport is not installed yet. No synthetic data or Android metric substitution.
+        LinuxPanel("Termux", LinuxScope.TERMUX, source = null)
+        LinuxPanel("Debian AVF", LinuxScope.DEBIAN, source = null)
     }
 }
 
@@ -105,5 +107,51 @@ private fun Metric(label: String, value: String) {
     Column(Modifier.fillMaxWidth()) {
         Text(label, style = MaterialTheme.typography.bodySmall)
         Text(value, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+internal fun LinuxPanel(title: String, scope: LinuxScope, source: AuthenticatedLinuxStatusSource?) {
+    val state = remember(scope, source) { LinuxStatusState(scope) }
+    var reading by remember(state) { mutableStateOf(LinuxReading()) }
+    var request by remember(state) { mutableIntStateOf(0) }
+    LaunchedEffect(state, request) {
+        if (source == null) return@LaunchedEffect
+        val token = state.begin()
+        reading = state.reading(SystemClock.elapsedRealtime())
+        try {
+            val raw = withContext(Dispatchers.IO) { source.read(scope) }
+            state.acceptAuthenticated(token, raw, SystemClock.elapsedRealtime())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            state.fail(token)
+        }
+        reading = state.reading(SystemClock.elapsedRealtime())
+        if (reading.phase == LinuxPhase.RECEIVED) {
+            delay(60_000L)
+            reading = state.reading(SystemClock.elapsedRealtime())
+        }
+    }
+    val status = reading.status.takeIf { reading.phase == LinuxPhase.RECEIVED }
+    Section(title) {
+        Metric(stringResource(R.string.connection), stringResource(when (reading.phase) {
+            LinuxPhase.UNAVAILABLE -> R.string.not_connected
+            LinuxPhase.LOADING -> R.string.loading
+            LinuxPhase.RECEIVED -> R.string.linux_received
+            LinuxPhase.ERROR -> R.string.linux_error
+            LinuxPhase.STALE -> R.string.linux_stale
+        }))
+        Metric(stringResource(R.string.memory), capacityText(status?.memoryCapacity()))
+        Metric(stringResource(R.string.linux_storage), capacityText(status?.rootCapacity()))
+        Metric(stringResource(R.string.linux_uptime), status?.uptimeSeconds?.let {
+            stringResource(R.string.uptime_value, it / 3600, it % 3600 / 60)
+        } ?: stringResource(R.string.unavailable))
+        if (source != null) {
+            Button(enabled = reading.phase != LinuxPhase.LOADING, onClick = {
+                reading = LinuxReading(LinuxPhase.LOADING)
+                request++
+            }) { Text(stringResource(R.string.refresh)) }
+        }
     }
 }

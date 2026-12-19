@@ -29,4 +29,10 @@
     <string name="local_server">Локальный Linux-сервер</string>
     <string name="not_connected">Подключение ещё не реализовано</string>
     <string name="server_note">Состояние гостевой системы неизвестно до реализации проверенного подключения.</string>
+    <string name="connection">Состояние подключения</string>
+    <string name="linux_received">Проверенный ответ получен</string>
+    <string name="linux_error">Не удалось получить состояние</string>
+    <string name="linux_stale">Данные устарели — требуется обновление</string>
+    <string name="linux_storage">Корневой раздел: занято / всего</string>
+    <string name="linux_uptime">Время работы Linux</string>
 </resources>
