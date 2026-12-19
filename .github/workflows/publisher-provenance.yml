@@ -1,0 +1,74 @@
+name: Scoped publisher provenance
+on:
+  push:
+    branches: ['docs/as-002-autonomous-host-checkpoint']
+    paths: ['.github/workflows/publisher-provenance.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and verify exact Maven artifacts without execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/provenance"
+          cd "$RUNNER_TEMP/provenance"
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          trap 'rm -rf -- "$GNUPGHOME"' EXIT
+          gpg --version | head -n 2
+          fetch() { curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 10 --max-time 60 "$1" -o "$2"; }
+          base=https://repo.maven.apache.org/maven2
+          j=com/github/mwiede/jsch/2.28.9/jsch-2.28.9.jar
+          b=org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar
+          for p in "$j" "$b"; do
+            fetch "$base/$p" "${p##*/}"
+            fetch "$base/$p.asc" "${p##*/}.asc"
+          done
+          printf '%s\n' 'c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98  jsch-2.28.9.jar' '12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa  bcprov-jdk18on-1.87.jar' | sha256sum -c | tee digest-match.txt
+          sha256sum *.jar *.asc > SHA256SUMS
+          fetch https://raw.githubusercontent.com/bcgit/bc-java/dd1e61c26066d0793d3f348bf6b4d9b73b701e77/bc_maven_public_key.asc bc-key.asc
+          gpg --batch --with-colons --show-keys bc-key.asc > bc-key-info.txt
+          cat bc-key-info.txt
+          test "$(awk -F: '$1=="fpr"{print $10;exit}' bc-key-info.txt)" = 7B121B76A7ED6CE6E60AD51784E913A8E3A748C0
+          gpg --batch --import bc-key.asc
+          set +e
+          gpg --batch --no-auto-key-retrieve --status-fd 1 --verify bcprov-jdk18on-1.87.jar.asc bcprov-jdk18on-1.87.jar >bc-status.txt 2>bc-gpg.txt
+          bc_rc=$?
+          set -e
+          cat bc-status.txt bc-gpg.txt
+          echo "BC_GPG_EXIT=$bc_rc"
+          # The maintainer's GitHub account is identified by the upstream release.
+          # A keyserver lookup alone is NOT an identity trust anchor.
+          if fetch https://github.com/mwiede.gpg jsch-github-key.asc; then
+            if gpg --batch --with-colons --show-keys jsch-github-key.asc >jsch-key-info.txt; then
+              cat jsch-key-info.txt
+              gpg --batch --import jsch-github-key.asc
+            fi
+          fi
+          gpg --batch --list-packets jsch-2.28.9.jar.asc >jsch-signature-packets.txt
+          cat jsch-signature-packets.txt
+          set +e
+          gpg --batch --no-auto-key-retrieve --status-fd 1 --verify jsch-2.28.9.jar.asc jsch-2.28.9.jar >jsch-status.txt 2>jsch-gpg.txt
+          j_rc=$?
+          set -e
+          cat jsch-status.txt jsch-gpg.txt
+          echo "JSCH_GPG_EXIT=$j_rc"
+          printf 'BC_GPG_EXIT=%s\nJSCH_GPG_EXIT=%s\n' "$bc_rc" "$j_rc" > results.txt
+          sha256sum *key.asc >> SHA256SUMS
+          # Exit nonzero on any failed signature. Identity acceptance is a separate review.
+          test "$bc_rc" = 0 && test "$j_rc" = 0
+      - name: Preserve scoped public evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: publisher-provenance-evidence
+          path: |
+            ${{ runner.temp }}/provenance/*.txt
+            ${{ runner.temp }}/provenance/*.asc
+            ${{ runner.temp }}/provenance/SHA256SUMS
+          retention-days: 7
+          if-no-files-found: error
