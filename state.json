@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-08-FIX01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "AS_003_04_08_FIX01_IN_PROGRESS",
+  "status": "AS_003_04_08_FIX01_TOOLCHAIN_AND_DIGEST_FIXES_CI_PASS_DEPENDENCY_GRAPH_CI_RUNNING",
   "release": "HOLD",
-  "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+  "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -27,7 +27,7 @@
     "release": "HOLD"
   },
   "review_gate": {
-    "status": "HOLD_AS_R05_R08_FIX01_VALIDATION_PENDING",
+    "status": "HOLD_AS_R05_R08_FIX01_CI_AND_LICENSE_TRIAGE",
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
@@ -118,8 +118,8 @@
     }
   },
   "documentation_continuity": {
-    "status": "AS_003_04_08_FIX01_PROGRESS_RECORDED",
-    "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+    "status": "FIX01_TOOLCHAIN_COMMITTED_EVIDENCE_COLLECTION_RUNNING",
+    "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
     "release_documentation_review": "PENDING",
     "history_rewrite": "NOT_AUTHORIZED"
   },
@@ -133,7 +133,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "BUILD_CHAIN_REMEDIATION_IN_PROGRESS",
+    "status": "BUILD_CHAIN_FIXES_COMMITTED_CI_SECOND_PASS_RUNNING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -141,7 +141,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "REQUEST_CHANGES_AS_R05_R08_BUILD_CHAIN_REMEDIATION_REQUIRED",
-    "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+    "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -786,11 +786,11 @@
       "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     },
     "build_chain_fix01": {
-      "status": "SOURCE_CHANGES_PREPARED_CI_NOT_RUN",
+      "status": "SOURCE_CHANGES_COMMITTED_FIRST_CI_PASS_SECOND_EVIDENCE_RUN_IN_PROGRESS",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
-      "branch": "fix/as-003-04-08-fix01-build-chain",
-      "base_sha": "c77c08f7faa865b1feb7cc5f21264a034b5b08bb",
+      "branch": "docs/as-002-autonomous-host-checkpoint",
+      "base_sha": "341f19de98a9c7d65a11532750eee8af9f64225a",
       "intended_target_branch": "docs/as-002-autonomous-host-checkpoint",
       "gradle": {
         "version": "8.14.9",
@@ -817,10 +817,62 @@
       ],
       "ci": "NOT_RUN",
       "generated_verification_metadata": "NOT_YET_COLLECTED",
-      "generated_lockfiles": "NOT_YET_COLLECTED",
+      "generated_lockfiles": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
       "independent_review": "PENDING",
       "release": "HOLD",
-      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
+      "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+      "owner_approval": true,
+      "current_sha": "752fc577aa239ff35cc15b33cc0a9a7859c18f3c",
+      "first_ci_runs": {
+        "50418811143": "PASS",
+        "50418811368": "PASS",
+        "50418811264": "PASS",
+        "50418811159": "PASS",
+        "50418811173": "PASS",
+        "50418811224": "PASS"
+      },
+      "second_ci_runs": {
+        "50418811143": "SUCCESS",
+        "50418811368": "SUCCESS",
+        "50418811264": "SUCCESS",
+        "50418811159": "SUCCESS",
+        "50418811173": "SUCCESS",
+        "50418811224": "SUCCESS",
+        "50425548790": "IN_PROGRESS",
+        "50425548823": "IN_PROGRESS",
+        "50425548843": "IN_PROGRESS",
+        "50425548864": "IN_PROGRESS",
+        "50425548875": "IN_PROGRESS",
+        "50425548888": "IN_PROGRESS"
+      },
+      "evidence_collector_fix": "752fc577aa239ff35cc15b33cc0a9a7859c18f3c collects app-level debugCompileClasspath/debugRuntimeClasspath/test compile+runtime and JVM compile/runtime/test graphs; validation pending",
+      "first_inventory_unresolved": {
+        "native": {
+          "modules": 461,
+          "unresolved_license_metadata": 74
+        },
+        "android_crypto": {
+          "modules": 273,
+          "unresolved_license_metadata": 69
+        },
+        "android_ssh": {
+          "modules": 312,
+          "unresolved_license_metadata": 69
+        },
+        "android_bound_ssh": {
+          "modules": 312,
+          "unresolved_license_metadata": 69
+        },
+        "android_vault": {
+          "modules": 271,
+          "unresolved_license_metadata": 69
+        },
+        "jvm_ssh": {
+          "modules": 48,
+          "unresolved_license_metadata": 1
+        }
+      },
+      "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY"
     }
   },
   "last_completed_task": "AS-003-04-08A"

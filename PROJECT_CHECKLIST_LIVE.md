@@ -366,3 +366,19 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Collect and review generated dependency verification metadata, lockfiles, full dependency graphs and license/NOTICE inventory.
 - [ ] Independently re-review AS-R05..AS-R08 only; preserve AS-R01..AS-R04 scoped acceptance.
 - [ ] Keep main merge, production, POCO, recovery and release HOLD.
+
+
+### AS-003-04-08-FIX01 — toolchain, integrity and dependency evidence
+- [x] Owner approval received; no main merge or release authorization.
+- [x] Gradle 8.14.9 binary distribution SHA-256 pinned to official value.
+- [x] KGP/Compose 2.4.21 and R8 9.1.31 compatibility set applied; AGP 8.13.2 retained.
+- [x] JSch/BC digest mismatch and missing-artifact fail-closed checks implemented.
+- [x] Synthetic tampered Maven artifact rejected by strict Gradle dependency verification.
+- [x] First six workflows passed at 341f19de98a9c7d65a11532750eee8af9f64225a.
+- [x] First artifact review detected incomplete Android app classpath reporting and unresolved license metadata; no false PASS recorded.
+- [x] Collector amended at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c to capture Android app and JVM compile/runtime/test graphs.
+- [ ] Six second-pass workflows at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c complete successfully.
+- [ ] Inspect all six second-pass evidence artifacts and verify classpath reports contain resolved coordinates.
+- [ ] Commit generated verification metadata and dependency lockfiles for all six build roots.
+- [ ] Triage every unresolved license/NOTICE item; unknown license status remains HOLD, not PASS.
+- [ ] Independent re-review AS-R05..AS-R08 only; preserve AS-R01..AS-R04 acceptance.

@@ -267,3 +267,14 @@ Implementation prepared: common fail-closed Gradle 8.14.9 installer and checksum
 No CI result is claimed yet. Generated verification metadata/lockfiles and full resolved dependency inventories are pending Actions evidence. AS-R01..AS-R04 remain accepted and will not be rerun absent material cause. No production, POCO, recovery, main merge or release action.
 
 Next: Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.
+
+
+### AS-003-04-08-FIX01 — toolchain remediation and evidence collection (2026-12-19)
+
+Owner approval received. Commit `341f19de98a9c7d65a11532750eee8af9f64225a` applied Gradle 8.14.9 (official binary ZIP SHA-256 `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`), KGP/Compose 2.4.21, R8 9.1.31 override in Kotlin Android roots, fail-closed JSch/BC digest checks, dependency locking, inventory tooling and six workflow migrations. All six workflows passed at that SHA: 50418811143, 50418811368, 50418811264, 50418811159, 50418811173, 50418811224. Native tests/lint/debug APK/signature/identity and tampered-artifact rejection passed; lab API28/API36 runtime tests passed.
+
+First artifact inspection found the dependency collector ran `:dependencies` at the Android root, which printed `No configurations`; the root build did not expose app classpaths. It also found POM license metadata unresolved for native 74/461 modules, Android crypto 69/273, Android SSH 69/312, bound SSH 69/312, vault 69/271, and JVM SSH 1/48. These are explicit unresolved inventory entries, not license PASS. Most Android/JVM entries reflect POMs with no license declaration; some JARs contain embedded notices, which are hashed separately. This does not establish full license clearance.
+
+To close the graph-collection defect, `scripts/ci/collect-gradle-evidence.sh` was updated in commit `752fc577aa239ff35cc15b33cc0a9a7859c18f3c` to capture Android app-level debug compile/runtime and unit-test compile/runtime classpaths plus app build environment, and JVM compile/runtime/test classpaths plus build environment. Six CI workflows are running at this exact HEAD: 50425548790, 50425548823, 50425548843, 50425548864, 50425548875, 50425548888. Their final results are pending.
+
+Generated verification metadata and lockfiles exist in first-pass CI artifacts, but have not yet been committed into the repository. Next: verify second-pass reports/artifacts, commit generated metadata/lockfiles where complete, triage remaining license metadata without guessing, then request independent review of AS-R05..AS-R08 only. Main/release/recovery/POCO remain HOLD.
