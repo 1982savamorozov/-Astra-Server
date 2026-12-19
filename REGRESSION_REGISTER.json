@@ -93,7 +93,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
+    "next": "AS-003-04-11: prepare native connection configuration UI without importing SSH/Vault or accessing credentials; preserve separate Termux/Debian settings, no network until applicable review. After scoped AS-R05..AS-R08 PASS integrate existing bound SSH/Vault. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1070,7 +1070,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "82534b3c422e46187395be56993138f511b3797f",
+    "current_sha": "2a738201868d04be4d6e8bc6b4fa27565162b01f",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
@@ -1247,19 +1247,41 @@
     "linux_status_adapter": {
       "task": "AS-003-04-10-STATUS-ADAPTER",
       "base": "87004943f45362ab566f1bc445239a43082acb4e",
-      "status": "CI_ATTEMPT_1_DEPENDENCY_RESOLUTION_FAILED_RETRY_REQUESTED",
+      "status": "PASS_NATIVE_CI_SCOPED",
       "new_test_methods": 2,
       "declared_total": 14,
-      "transport": "REVIEW_GATED_NOT_CONNECTED",
+      "transport": "NOT_CONNECTED_REVIEW_GATE",
       "dependencies": "UNCHANGED",
       "device": "NOT_RUN",
-      "next": "Check failed-job-only retry of Native CI 50484772280 (attempt 2). If plugin resolution still fails, diagnose repository transport/status and strict verification before changes; do not change pinned versions or relax verification. On successful CI record actual JUnit XML counts. After independent AS-R05..AS-R08 PASS integrate existing SSH/Vault. Release HOLD.",
+      "next": "AS-003-04-11: prepare native connection configuration UI without importing SSH/Vault or accessing credentials; preserve separate Termux/Debian settings, no network until applicable review. After scoped AS-R05..AS-R08 PASS integrate existing bound SSH/Vault. No main, POCO, recovery, production or release.",
       "source": "88943f8ac2dffdc99834b600ceee88dda367ebca",
       "run": 50484772280,
       "failed_job": 155774308363,
       "unit_tests": "NOT_RUN_ATTEMPT_1",
       "failure": "Kotlin Android plugin marker 2.4.21 unresolved; upstream cause unconfirmed",
-      "retry": "FAILED_JOBS_ONLY_REQUEST_ACCEPTED"
+      "retry": "FAILED_JOBS_ONLY_REQUEST_ACCEPTED",
+      "attempt": 2,
+      "job": 155774849473,
+      "junit": {
+        "tests": 14,
+        "passed": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "HostMetricsTest": 1
+        },
+        "basis": "CI JUnit XML summary"
+      },
+      "apk_artifact": 17308189239,
+      "apk_archive_sha256": "b5143da4f5a1fd474a9805729f89cf38783e6cb449c7a4776ecc84bd8a8a7bd2",
+      "dependency_artifact": 17308383344,
+      "dependency_archive_sha256": "269cbd7c7f6df529646ba91aec572c69ecd4b28bc8ea1698843cd9340339bfc2",
+      "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+      "attempt_1": "Plugin resolution failed before compilation; same revision succeeded on retry; underlying repository failure not established.",
+      "release": "HOLD"
     }
   },
   "latest_ci_runs": {
@@ -1270,7 +1292,7 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH"
   },
-  "current_sha": "82534b3c422e46187395be56993138f511b3797f",
-  "latest_branch_head": "82534b3c422e46187395be56993138f511b3797f",
+  "current_sha": "2a738201868d04be4d6e8bc6b4fa27565162b01f",
+  "latest_branch_head": "2a738201868d04be4d6e8bc6b4fa27565162b01f",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }
