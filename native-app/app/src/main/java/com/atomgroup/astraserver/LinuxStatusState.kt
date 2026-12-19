@@ -6,9 +6,9 @@ internal enum class LinuxScope(val wireName: String) {
 internal enum class LinuxPhase { UNAVAILABLE, LOADING, RECEIVED, ERROR, STALE }
 internal data class LinuxReading(val phase: LinuxPhase = LinuxPhase.UNAVAILABLE, val status: LinuxStatus? = null)
 
-/** Contract for a future reviewed, authenticated, bounded read-only transport. */
+/** A reviewed transport must authenticate, bound and decode the response before returning. */
 internal fun interface AuthenticatedLinuxStatusSource {
-    suspend fun read(scope: LinuxScope): ByteArray
+    suspend fun read(scope: LinuxScope): LinuxStatus
 }
 
 /** One instance per scope, owned by the UI thread; no I/O or persistence. */
@@ -27,15 +27,9 @@ internal class LinuxStatusState(private val scope: LinuxScope, private val maxAg
     }
 
     /** Caller must have authenticated the peer, bounded the response and checked success. */
-    fun acceptAuthenticated(request: Long, bytes: ByteArray, nowMillis: Long) {
+    fun acceptAuthenticated(request: Long, decoded: LinuxStatus, nowMillis: Long) {
         if (request != generation || phase != LinuxPhase.LOADING) return
-        if (nowMillis < 0) { fail(request); return }
-        val decoded = try {
-            LinuxStatusDecoder.decode(bytes, scope.wireName)
-        } catch (_: IllegalArgumentException) {
-            fail(request)
-            return
-        }
+        if (nowMillis < 0 || decoded.scope != scope.wireName) { fail(request); return }
         sample = decoded
         receivedAt = nowMillis
         phase = LinuxPhase.RECEIVED
@@ -53,10 +47,16 @@ internal class LinuxStatusState(private val scope: LinuxScope, private val maxAg
         phase = LinuxPhase.UNAVAILABLE
     }
 
+    /** Null means no current sample; zero means expired, including clock rollback. */
+    fun remainingFreshMillis(nowMillis: Long): Long? {
+        if (phase != LinuxPhase.RECEIVED) return null
+        if (nowMillis < receivedAt) return 0L
+        return (maxAgeMillis - (nowMillis - receivedAt)).coerceAtLeast(0L)
+    }
+
     /** Monotonic elapsed time. Expired values are hidden, not presented as live. */
     fun reading(nowMillis: Long): LinuxReading {
-        if (phase == LinuxPhase.RECEIVED &&
-            (nowMillis < receivedAt || nowMillis - receivedAt >= maxAgeMillis)) {
+        if (remainingFreshMillis(nowMillis) == 0L) {
             sample = null
             phase = LinuxPhase.STALE
         }

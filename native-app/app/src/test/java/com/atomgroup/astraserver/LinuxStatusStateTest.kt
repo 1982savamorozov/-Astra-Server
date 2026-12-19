@@ -5,7 +5,10 @@ import org.junit.Test
 
 class LinuxStatusStateTest {
     private fun sample(scope: String = "termux", memory: String = "100", available: String = "40") =
-        """{"version":1,"scope":"$scope","uptime_s":120,"memory_total_bytes":$memory,"memory_available_bytes":$available,"root_total_bytes":200,"root_available_bytes":0}""".toByteArray()
+        LinuxStatusDecoder.decode(
+            """{"version":1,"scope":"$scope","uptime_s":120,"memory_total_bytes":$memory,"memory_available_bytes":$available,"root_total_bytes":200,"root_available_bytes":0}""".toByteArray(),
+            scope,
+        )
 
     @Test fun noDataWithoutTransport() {
         assertEquals(LinuxReading(), LinuxStatusState(LinuxScope.TERMUX).reading(0))
@@ -84,11 +87,28 @@ class LinuxStatusStateTest {
         assertEquals(LinuxReading(), state.reading(2))
     }
 
-    @Test fun malformedResponseAndNegativeClockFail() {
+    @Test fun negativeClockFails() {
         val state = LinuxStatusState(LinuxScope.TERMUX)
-        state.acceptAuthenticated(state.begin(), byteArrayOf(1), 0)
-        assertEquals(LinuxReading(LinuxPhase.ERROR), state.reading(0))
         state.acceptAuthenticated(state.begin(), sample(), -1)
         assertEquals(LinuxReading(LinuxPhase.ERROR), state.reading(0))
+    }
+
+    @Test fun elapsedBudgetRecomputedOnResume() {
+        val state = LinuxStatusState(LinuxScope.TERMUX, 100)
+        assertNull(state.remainingFreshMillis(0))
+        state.acceptAuthenticated(state.begin(), sample(), 20)
+        assertEquals(70L, state.remainingFreshMillis(50)!!)
+        assertEquals(0L, state.remainingFreshMillis(130)!!)
+        assertEquals(LinuxReading(LinuxPhase.STALE), state.reading(130))
+        assertNull(state.remainingFreshMillis(131))
+    }
+
+    @Test fun refreshResetsExpiryEvenForIdenticalData() {
+        val state = LinuxStatusState(LinuxScope.TERMUX, 100)
+        state.acceptAuthenticated(state.begin(), sample(), 20)
+        state.acceptAuthenticated(state.begin(), sample(), 90)
+        assertEquals(70L, state.remainingFreshMillis(120)!!)
+        assertEquals(LinuxPhase.RECEIVED, state.reading(120).phase)
+        assertEquals(LinuxPhase.STALE, state.reading(190).phase)
     }
 }

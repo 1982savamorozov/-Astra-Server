@@ -16,6 +16,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
@@ -113,23 +116,41 @@ private fun Metric(label: String, value: String) {
 @Composable
 internal fun LinuxPanel(title: String, scope: LinuxScope, source: AuthenticatedLinuxStatusSource?) {
     val state = remember(scope, source) { LinuxStatusState(scope) }
-    var reading by remember(state) { mutableStateOf(LinuxReading()) }
-    var request by remember(state) { mutableIntStateOf(0) }
+    var request by remember(state) { mutableLongStateOf(if (source == null) 0L else state.begin()) }
+    var reading by remember(state) { mutableStateOf(state.reading(SystemClock.elapsedRealtime())) }
+    val owner = LocalLifecycleOwner.current
+    var resumeGeneration by remember(state) { mutableIntStateOf(0) }
+    if (source != null) {
+        DisposableEffect(owner, state) {
+            val observer = LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_RESUME) {
+                    reading = state.reading(SystemClock.elapsedRealtime())
+                    resumeGeneration++
+                }
+            }
+            owner.lifecycle.addObserver(observer)
+            onDispose { owner.lifecycle.removeObserver(observer) }
+        }
+    }
     LaunchedEffect(state, request) {
         if (source == null) return@LaunchedEffect
-        val token = state.begin()
-        reading = state.reading(SystemClock.elapsedRealtime())
+        val token = request
         try {
-            val raw = withContext(Dispatchers.IO) { source.read(scope) }
-            state.acceptAuthenticated(token, raw, SystemClock.elapsedRealtime())
+            val decoded = withContext(Dispatchers.IO) { source.read(scope) }
+            state.acceptAuthenticated(token, decoded, SystemClock.elapsedRealtime())
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             state.fail(token)
         }
         reading = state.reading(SystemClock.elapsedRealtime())
-        if (reading.phase == LinuxPhase.RECEIVED) {
-            delay(60_000L)
+    }
+    // Recalculate remaining elapsed-realtime budget after device sleep or resume.
+    // The delay does not establish freshness by itself.
+    LaunchedEffect(state, request, reading, resumeGeneration) {
+        val remaining = state.remainingFreshMillis(SystemClock.elapsedRealtime())
+        if (remaining != null) {
+            delay(remaining)
             reading = state.reading(SystemClock.elapsedRealtime())
         }
     }
@@ -149,8 +170,8 @@ internal fun LinuxPanel(title: String, scope: LinuxScope, source: AuthenticatedL
         } ?: stringResource(R.string.unavailable))
         if (source != null) {
             Button(enabled = reading.phase != LinuxPhase.LOADING, onClick = {
-                reading = LinuxReading(LinuxPhase.LOADING)
-                request++
+                request = state.begin()
+                reading = state.reading(SystemClock.elapsedRealtime())
             }) { Text(stringResource(R.string.refresh)) }
         }
     }
