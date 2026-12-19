@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-15-MANAGEMENT",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
+  "status": "MANAGEMENT_CI_PENDING",
   "release": "HOLD",
-  "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
+  "next": "Check new native CI once complete (six targeted Python methods and 30 declared JUnit methods). Then verify actual management forced-command transport with a disposable server/Android target, including separation from the status key; address only material defects. Continue SSH/SFTP with separate explicit authorization and remaining approved product features. Live restore and arbitrary shell not authorized; no main, POCO, recovery activation, production or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -151,7 +151,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
+    "status": "MANAGEMENT_CI_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -159,7 +159,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
+    "next": "Check new native CI once complete (six targeted Python methods and 30 declared JUnit methods). Then verify actual management forced-command transport with a disposable server/Android target, including separation from the status key; address only material defects. Continue SSH/SFTP with separate explicit authorization and remaining approved product features. Live restore and arbitrary shell not authorized; no main, POCO, recovery activation, production or release.",
     "release": "HOLD",
     "kotlin": "2.4.21",
     "agp": "8.13.2",
@@ -1075,8 +1075,8 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
-    "latest_branch_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+    "current_sha": "7bf72c32a53e09620ef795e73a8619e84430afc9",
+    "latest_branch_head": "7bf72c32a53e09620ef795e73a8619e84430afc9",
     "latest_ci_runs": {
       "50473634934": "PASS_NATIVE",
       "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1460,10 +1460,28 @@
       "cleanup": "PASS_BOTH_APIS",
       "pins": "UNCHANGED_PASS",
       "release": "HOLD"
+    },
+    "management": {
+      "task": "AS-003-04-15-MANAGEMENT",
+      "base": "7bf72c32a53e09620ef795e73a8619e84430afc9",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "operations": 11,
+      "host_tests_declared": 6,
+      "new_junit_methods": 4,
+      "junit_declared_total": 30,
+      "auth": "SEPARATE_SCOPE_AND_PURPOSE_BOUND_VAULT",
+      "server": "RESTRICTED_HELPER_NOT_DEPLOYED",
+      "runtime": "NOT_RUN",
+      "device": "NOT_RUN",
+      "live_restore": "NOT_AUTHORIZED",
+      "ssh_sftp": "NEXT_APPROVED_SLICE",
+      "dependencies": "UNCHANGED",
+      "permissions": "UNCHANGED",
+      "next": "Check new native CI once complete (six targeted Python methods and 30 declared JUnit methods). Then verify actual management forced-command transport with a disposable server/Android target, including separation from the status key; address only material defects. Continue SSH/SFTP with separate explicit authorization and remaining approved product features. Live restore and arbitrary shell not authorized; no main, POCO, recovery activation, production or release."
     }
   },
   "last_completed_task": "AS-003-04-14-PRODUCT-SSH-RUNTIME",
-  "current_sha": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
+  "current_sha": "7bf72c32a53e09620ef795e73a8619e84430afc9",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1474,7 +1492,7 @@
     "50492951586": "PASS_PRODUCT_ANDROID_API28_API36"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
+  "latest_branch_head": "7bf72c32a53e09620ef795e73a8619e84430afc9",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1507,7 +1525,7 @@
     "draft": true,
     "merged": false,
     "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
-    "head_sha": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
+    "head_sha": "7bf72c32a53e09620ef795e73a8619e84430afc9",
     "reviewer_requested": "1982savamorozov"
   }
 }

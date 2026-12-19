@@ -22,6 +22,9 @@ final class VaultFormat {
         final UUID id;
         private final byte[] binding;
         Profile(UUID id, String scope, String host, int port, String user, byte[] pin) {
+            this(id, scope, host, port, user, pin, false);
+        }
+        Profile(UUID id, String scope, String host, int port, String user, byte[] pin, boolean management) {
             this.id = Objects.requireNonNull(id);
             if (!("debian".equals(scope) || "termux".equals(scope)) || host == null
                     || !host.matches("[A-Za-z0-9][A-Za-z0-9.:-]{0,252}")
@@ -31,7 +34,7 @@ final class VaultFormat {
                     || !Arrays.equals(PREFIX, Arrays.copyOf(pin, PREFIX.length))) {
                 throw new IllegalArgumentException("INVALID_PROFILE");
             }
-            binding = String.join("\n", "astra-credential-v1", id.toString(), scope, host,
+            binding = String.join("\n", management ? "astra-management-credential-v1" : "astra-credential-v1", id.toString(), scope, host,
                     Integer.toString(port), user, Base64.getEncoder().encodeToString(pin))
                     .getBytes(StandardCharsets.US_ASCII);
         }

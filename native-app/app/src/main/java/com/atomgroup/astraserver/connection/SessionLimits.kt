@@ -38,7 +38,7 @@ internal class CappedOutput(private val limit: Int) : OutputStream() {
 
 /** Pre-created socket, loopback only, monotonic total I/O budget. */
 internal class DeadlineSocket(private val budgetMs: Long) : AutoCloseable {
-    init { require(budgetMs in 1..10_000) }
+    init { require(budgetMs in 1..205_000) }
     private val start = System.nanoTime()
     val socket = Socket()
     private val timer = Executors.newSingleThreadScheduledExecutor { r ->

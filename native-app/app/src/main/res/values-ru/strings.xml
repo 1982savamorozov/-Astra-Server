@@ -69,4 +69,25 @@
     <string name="connection_delete_note">Локальный приватный ключ и параметры будут удалены. Это не отзывает открытый ключ на сервере. Удалите разрешение на сервере отдельно.</string>
     <string name="connection_cancel">Отмена</string>
     <string name="connection_enroll">Создать отдельный ключ</string>
+    <string name="management_title">Профиль управления</string>
+    <string name="management_authorize_note">Разрешите этот отдельный открытый ключ только для настроенного администратором помощника Astra. Не используйте ключ чтения статуса. Ничего не устанавливается и не запускается автоматически.</string>
+    <string name="management_show">Показать управление</string>
+    <string name="management_hide">Скрыть управление</string>
+    <string name="management_note">Только настроенные службы Astra и структурированные записи журнала. Резервное копирование учитывает расписание. Восстановление создаёт отдельную копию, не заменяя рабочие файлы.</string>
+    <string name="management_services">Состояние служб</string>
+    <string name="management_start_watchdog">Запустить watchdog</string>
+    <string name="management_stop_watchdog">Остановить watchdog</string>
+    <string name="management_restart_watchdog">Перезапустить watchdog</string>
+    <string name="management_start_backup">Запустить службу бэкапа</string>
+    <string name="management_stop_backup">Остановить службу бэкапа</string>
+    <string name="management_restart_backup">Перезапустить службу бэкапа</string>
+    <string name="management_logs_watchdog">Журнал watchdog</string>
+    <string name="management_logs_backup">Журнал резервного копирования</string>
+    <string name="management_backup_run">Проверить расписание бэкапа</string>
+    <string name="management_restore_stage">Подготовить восстановление последней копии</string>
+    <string name="management_running">Выполняется: %1$s</string>
+    <string name="management_unknown">Результат не подтверждён. Перед повтором проверьте состояние службы или копии. Автоматического повтора нет.</string>
+    <string name="management_receipt">Ответ сервера: %1$s</string>
+    <string name="management_confirm">Выполнить операцию в выбранном Linux-профиле? Управление службами может прервать их работу. Восстановление только в отдельную папку. При обрыве связи сначала проверьте состояние.</string>
+    <string name="management_execute">Выполнить</string>
 </resources>

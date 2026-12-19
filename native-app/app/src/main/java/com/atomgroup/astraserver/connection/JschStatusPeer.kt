@@ -1,6 +1,8 @@
 package com.atomgroup.astraserver.connection
 
 import com.atomgroup.astraserver.LinuxStatus
+import com.atomgroup.astraserver.LinuxScope
+import java.io.IOException
 import com.atomgroup.astraserver.LinuxStatusDecoder
 import com.jcraft.jsch.ChannelExec
 import com.jcraft.jsch.JSch
@@ -19,7 +21,7 @@ internal sealed interface StatusResult {
         OUTPUT_REJECTED, COMMAND_FAILED, INVALID_STATUS, CANCELLED }
 }
 
-/** Read-only pinned local status transport; no non-loopback peer. */
+/** Pinned local SSH transport; public entry points are typed status and management only. */
 internal object JschStatusPeer {
     private const val HOST = "127.0.0.1"
     private const val ALIAS = "astra-status-peer"
@@ -27,19 +29,41 @@ internal object JschStatusPeer {
     private val edPrefix = byteArrayOf(0, 0, 0, 11) + "ssh-ed25519".toByteArray(Charsets.US_ASCII) +
         byteArrayOf(0, 0, 0, 32)
 
-    fun read(port: Int, user: String, pin: ByteArray, privateKey: ByteArray, scope: String): StatusResult {
+    private sealed interface Exchange {
+        data class Bytes(val bytes: ByteArray) : Exchange
+        data class Failed(val reason: StatusResult.Failure) : Exchange
+    }
+
+    fun read(port: Int, user: String, pin: ByteArray, privateKey: ByteArray, scope: String): StatusResult =
+        when (val result = exchange(port, user, pin, privateKey, scope, COMMAND, LinuxStatusDecoder.MAX_BYTES, 10_000)) {
+            is Exchange.Failed -> result.reason
+            is Exchange.Bytes -> try { StatusResult.Data(LinuxStatusDecoder.decode(result.bytes, scope)) }
+                catch (_: IllegalArgumentException) { StatusResult.Failure.INVALID_STATUS }
+        }
+
+    fun manage(port: Int, user: String, pin: ByteArray, privateKey: ByteArray, scope: LinuxScope,
+        operation: ManagementOperation): ManagementReceipt {
+        return when (val result = exchange(port, user, pin, privateKey, scope.wireName,
+            operation.command(scope), ManagementReceipt.MAX_BYTES, operation.budgetMillis)) {
+            is Exchange.Failed -> throw IOException("MANAGEMENT_OUTCOME_UNKNOWN")
+            is Exchange.Bytes -> ManagementReceipt.decode(scope, operation, result.bytes)
+        }
+    }
+
+    private fun exchange(port: Int, user: String, pin: ByteArray, privateKey: ByteArray, scope: String,
+        command: String, limit: Int, budget: Long): Exchange {
         if (port !in 1024..65535 || !user.matches(Regex("[A-Za-z_][A-Za-z0-9_-]{0,31}")) ||
             pin.size != 51 || !pin.copyOfRange(0, edPrefix.size).contentEquals(edPrefix) ||
             privateKey.size !in 1..16384 || scope !in setOf("termux", "debian"))
-            return StatusResult.Failure.INVALID_INPUT
+            return Exchange.Failed(StatusResult.Failure.INVALID_INPUT)
         val pinned = pin.copyOf()
         val key = privateKey.copyOf()
         val jsch = JSch()
         var session: Session? = null
         var channel: ChannelExec? = null
-        val stdout = CappedOutput(LinuxStatusDecoder.MAX_BYTES)
+        val stdout = CappedOutput(limit)
         val stderr = CappedOutput(1024)
-        return DeadlineSocket(10_000).use { deadline ->
+        return DeadlineSocket(budget).use { deadline ->
             try {
                 jsch.setKnownHosts(ByteArrayInputStream(
                     (ALIAS + " ssh-ed25519 " + Base64.getEncoder().encodeToString(pinned) + "\n")
@@ -75,10 +99,10 @@ internal object JschStatusPeer {
                 peer.connect(deadline.remainingMs())
                 // Strict known_hosts already checked before auth; recheck before opening any channel.
                 if (!MessageDigest.isEqual(pinned, Base64.getDecoder().decode(peer.hostKey.key)))
-                    return@use StatusResult.Failure.PIN_MISMATCH
+                    return@use Exchange.Failed(StatusResult.Failure.PIN_MISMATCH)
                 val exec = peer.openChannel("exec") as ChannelExec
                 channel = exec
-                exec.setCommand(COMMAND)
+                exec.setCommand(command)
                 exec.setPty(false)
                 exec.setAgentForwarding(false)
                 exec.setXForwarding(false)
@@ -87,26 +111,25 @@ internal object JschStatusPeer {
                 exec.setErrStream(stderr, true)
                 exec.connect(deadline.remainingMs())
                 while (!exec.isClosed) {
-                    if (stdout.overflow || stderr.overflow) return@use StatusResult.Failure.OUTPUT_REJECTED
+                    if (stdout.overflow || stderr.overflow) return@use Exchange.Failed(StatusResult.Failure.OUTPUT_REJECTED)
                     Thread.sleep(minOf(20, deadline.remainingMs()).toLong())
                 }
                 deadline.remainingMs()
                 if (stdout.overflow || stderr.overflow || stderr.bytes().isNotEmpty())
-                    return@use StatusResult.Failure.OUTPUT_REJECTED
-                if (exec.exitStatus != 0) return@use StatusResult.Failure.COMMAND_FAILED
-                try { StatusResult.Data(LinuxStatusDecoder.decode(stdout.bytes(), scope)) }
-                catch (_: IllegalArgumentException) { StatusResult.Failure.INVALID_STATUS }
+                    return@use Exchange.Failed(StatusResult.Failure.OUTPUT_REJECTED)
+                if (exec.exitStatus != 0) return@use Exchange.Failed(StatusResult.Failure.COMMAND_FAILED)
+                Exchange.Bytes(stdout.bytes())
             } catch (_: InterruptedException) {
                 Thread.currentThread().interrupt()
-                StatusResult.Failure.CANCELLED
+                Exchange.Failed(StatusResult.Failure.CANCELLED)
             } catch (_: JSchHostKeyException) {
-                StatusResult.Failure.PIN_MISMATCH
+                Exchange.Failed(StatusResult.Failure.PIN_MISMATCH)
             } catch (_: SocketTimeoutException) {
-                StatusResult.Failure.DEADLINE_OR_CLOSED
+                Exchange.Failed(StatusResult.Failure.DEADLINE_OR_CLOSED)
             } catch (_: Exception) {
-                if (stdout.overflow || stderr.overflow) StatusResult.Failure.OUTPUT_REJECTED
-                else if (deadline.expired()) StatusResult.Failure.DEADLINE_OR_CLOSED
-                else StatusResult.Failure.SESSION_FAILED
+                if (stdout.overflow || stderr.overflow) Exchange.Failed(StatusResult.Failure.OUTPUT_REJECTED)
+                else if (deadline.expired()) Exchange.Failed(StatusResult.Failure.DEADLINE_OR_CLOSED)
+                else Exchange.Failed(StatusResult.Failure.SESSION_FAILED)
             } finally {
                 // Close I/O first; do not allow cleanup exceptions to return raw peer/key information.
                 runCatching { deadline.socket.close() }

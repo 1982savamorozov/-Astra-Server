@@ -27,6 +27,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import com.atomgroup.astraserver.connection.LocalStatusConnections
 import com.atomgroup.astraserver.connection.StatusProfile
+import com.atomgroup.astraserver.connection.ProfilePurpose
+import com.atomgroup.astraserver.connection.ManagementOperation
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -106,6 +108,8 @@ private fun HostDashboard() {
         Text(stringResource(R.string.server_note), style = MaterialTheme.typography.bodySmall)
         ManagedLinuxPanel("Termux", LinuxScope.TERMUX)
         ManagedLinuxPanel("Debian AVF", LinuxScope.DEBIAN)
+        ManagedLinuxPanel("Termux", LinuxScope.TERMUX, ProfilePurpose.MANAGEMENT)
+        ManagedLinuxPanel("Debian AVF", LinuxScope.DEBIAN, ProfilePurpose.MANAGEMENT)
     }
 }
 
@@ -203,20 +207,21 @@ internal fun LinuxPanel(title: String, scope: LinuxScope, source: AuthenticatedL
 
 /** Profile enrollment is explicit; a connection is never attempted merely by opening the app. */
 @Composable
-private fun ManagedLinuxPanel(title: String, scope: LinuxScope) {
+private fun ManagedLinuxPanel(title: String, scope: LinuxScope, purpose: ProfilePurpose = ProfilePurpose.STATUS) {
+    val management = purpose == ProfilePurpose.MANAGEMENT
     val context = LocalContext.current.applicationContext
     val jobs = rememberCoroutineScope()
-    var profile by remember(scope) { mutableStateOf<StatusProfile?>(null) }
-    var loaded by remember(scope) { mutableStateOf(false) }
-    var busy by remember(scope) { mutableStateOf(true) }
-    var error by remember(scope) { mutableStateOf(false) }
-    var enabled by remember(scope) { mutableStateOf(false) }
-    var confirmDelete by remember(scope) { mutableStateOf(false) }
+    var profile by remember(scope, purpose) { mutableStateOf<StatusProfile?>(null) }
+    var loaded by remember(scope, purpose) { mutableStateOf(false) }
+    var busy by remember(scope, purpose) { mutableStateOf(true) }
+    var error by remember(scope, purpose) { mutableStateOf(false) }
+    var enabled by remember(scope, purpose) { mutableStateOf(false) }
+    var confirmDelete by remember(scope, purpose) { mutableStateOf(false) }
 
     suspend fun reloadProfile() {
         loaded = false
         try {
-            profile = withContext(Dispatchers.IO) { LocalStatusConnections.load(context, scope) }
+            profile = withContext(Dispatchers.IO) { LocalStatusConnections.load(context, scope, purpose) }
             loaded = true
         } catch (cancelled: CancellationException) {
             throw cancelled
@@ -226,17 +231,18 @@ private fun ManagedLinuxPanel(title: String, scope: LinuxScope) {
         }
     }
 
-    LaunchedEffect(scope) {
+    LaunchedEffect(scope, purpose) {
         try { reloadProfile() } finally { busy = false }
     }
 
     val current = profile
     val source = remember(context, current, enabled, loaded) {
-        if (enabled && loaded && current?.ready == true) LocalStatusConnections.source(context, current)
+        if (!management && enabled && loaded && current?.ready == true) LocalStatusConnections.source(context, current)
         else null
     }
-    LinuxPanel(title, scope, source)
-    Section(stringResource(R.string.connection_profile_title)) {
+    if (!management) LinuxPanel(title, scope, source)
+    Section(if (management) title + " — " + stringResource(R.string.management_title)
+        else title + " — " + stringResource(R.string.connection_profile_title)) {
         if (busy) Text(stringResource(R.string.loading))
         if (error) Text(stringResource(R.string.connection_profile_error))
         if (!loaded && !busy) {
@@ -254,7 +260,7 @@ private fun ManagedLinuxPanel(title: String, scope: LinuxScope) {
                 error = false
                 jobs.launch {
                     try {
-                        withContext(Dispatchers.IO) { LocalStatusConnections.enroll(context, endpoint) }
+                        withContext(Dispatchers.IO) { LocalStatusConnections.enroll(context, endpoint, purpose) }
                     } catch (cancelled: CancellationException) {
                         throw cancelled
                     } catch (_: Exception) {
@@ -270,10 +276,14 @@ private fun ManagedLinuxPanel(title: String, scope: LinuxScope) {
             Metric(stringResource(R.string.connection_port), current.endpoint.port.toString())
             Metric(stringResource(R.string.connection_user), current.endpoint.user)
             if (current.ready) {
-                Text(stringResource(R.string.connection_authorize_note), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(if (management) R.string.management_authorize_note else R.string.connection_authorize_note), style = MaterialTheme.typography.bodySmall)
                 SelectionContainer { Text(current.publicKey, style = MaterialTheme.typography.bodySmall) }
-                Button(enabled = !busy && loaded, onClick = { enabled = !enabled }) {
-                    Text(stringResource(if (enabled) R.string.connection_disconnect else R.string.connection_connect))
+                if (management) {
+                    ManagementActions(current, busy || !loaded, onBusy = { busy = it })
+                } else {
+                    Button(enabled = !busy && loaded, onClick = { enabled = !enabled }) {
+                        Text(stringResource(if (enabled) R.string.connection_disconnect else R.string.connection_connect))
+                    }
                 }
             } else {
                 Text(stringResource(R.string.connection_pending))
@@ -296,7 +306,7 @@ private fun ManagedLinuxPanel(title: String, scope: LinuxScope) {
                     error = false
                     jobs.launch {
                         try {
-                            withContext(Dispatchers.IO) { LocalStatusConnections.delete(context, scope) }
+                            withContext(Dispatchers.IO) { LocalStatusConnections.delete(context, scope, purpose) }
                         } catch (cancelled: CancellationException) {
                             throw cancelled
                         } catch (_: Exception) {
@@ -354,5 +364,90 @@ private fun LocalConnectionDraft(scope: LinuxScope, onEnroll: (LocalStatusEndpoi
     }
     TextButton(onClick = { port = ""; user = ""; key = "" }) {
         Text(stringResource(R.string.connection_clear))
+    }
+}
+
+@Composable
+private fun managementLabel(operation: ManagementOperation): String = stringResource(when (operation) {
+    ManagementOperation.SERVICES -> R.string.management_services
+    ManagementOperation.START_WATCHDOG -> R.string.management_start_watchdog
+    ManagementOperation.STOP_WATCHDOG -> R.string.management_stop_watchdog
+    ManagementOperation.RESTART_WATCHDOG -> R.string.management_restart_watchdog
+    ManagementOperation.START_BACKUP -> R.string.management_start_backup
+    ManagementOperation.STOP_BACKUP -> R.string.management_stop_backup
+    ManagementOperation.RESTART_BACKUP -> R.string.management_restart_backup
+    ManagementOperation.LOGS_WATCHDOG -> R.string.management_logs_watchdog
+    ManagementOperation.LOGS_BACKUP -> R.string.management_logs_backup
+    ManagementOperation.BACKUP_RUN -> R.string.management_backup_run
+    ManagementOperation.RESTORE_STAGE -> R.string.management_restore_stage
+})
+
+@Composable
+private fun ManagementActions(profile: StatusProfile, busy: Boolean, onBusy: (Boolean) -> Unit) {
+    val context = LocalContext.current.applicationContext
+    val jobs = rememberCoroutineScope()
+    var expanded by remember(profile.id) { mutableStateOf(false) }
+    var running by remember(profile.id) { mutableStateOf<ManagementOperation?>(null) }
+    var pending by remember(profile.id) { mutableStateOf<ManagementOperation?>(null) }
+    var completed by remember(profile.id) { mutableStateOf<ManagementOperation?>(null) }
+    var receipt by remember(profile.id) { mutableStateOf<List<String>?>(null) }
+    var unknown by remember(profile.id) { mutableStateOf(false) }
+
+    fun execute(operation: ManagementOperation) {
+        if (busy || running != null) return
+        running = operation
+        onBusy(true)
+        receipt = null
+        completed = null
+        unknown = false
+        jobs.launch {
+            try {
+                receipt = withContext(Dispatchers.IO) { LocalStatusConnections.manage(context, profile, operation).lines }
+                completed = operation
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                unknown = true
+            } finally {
+                running = null
+                onBusy(false)
+            }
+        }
+    }
+
+    TextButton(onClick = { expanded = !expanded }) {
+        Text(stringResource(if (expanded) R.string.management_hide else R.string.management_show))
+    }
+    if (!expanded) return
+    Text(stringResource(R.string.management_note), style = MaterialTheme.typography.bodySmall)
+    for (operation in ManagementOperation.entries) {
+        OutlinedButton(enabled = !busy && running == null, onClick = {
+            if (operation.mutation) pending = operation else execute(operation)
+        }) { Text(managementLabel(operation)) }
+    }
+    running?.let {
+        Text(stringResource(R.string.management_running, managementLabel(it)))
+        CircularProgressIndicator(modifier = Modifier.size(24.dp))
+    }
+    if (unknown) Text(stringResource(R.string.management_unknown))
+    completed?.let { Text(stringResource(R.string.management_receipt, managementLabel(it))) }
+    receipt?.let { lines ->
+        SelectionContainer { Text(lines.joinToString("\n"), style = MaterialTheme.typography.bodySmall) }
+    }
+    pending?.let { operation ->
+        AlertDialog(
+            onDismissRequest = { pending = null },
+            title = { Text(managementLabel(operation)) },
+            text = { Text(stringResource(R.string.management_confirm)) },
+            confirmButton = {
+                TextButton(enabled = !busy && running == null, onClick = {
+                    pending = null
+                    execute(operation)
+                }) { Text(stringResource(R.string.management_execute)) }
+            },
+            dismissButton = { TextButton(onClick = { pending = null }) {
+                Text(stringResource(R.string.connection_cancel))
+            } },
+        )
     }
 }

@@ -69,4 +69,25 @@
     <string name="connection_delete_note">Destroys the local private key and settings. This does not revoke the public key on the server. Remove its authorization separately.</string>
     <string name="connection_cancel">Cancel</string>
     <string name="connection_enroll">Create dedicated key</string>
+    <string name="management_title">Management profile</string>
+    <string name="management_authorize_note">Authorize this separate public key only for the administrator-configured Astra management helper. Do not reuse the status key. Nothing is installed or started automatically.</string>
+    <string name="management_show">Show management actions</string>
+    <string name="management_hide">Hide management actions</string>
+    <string name="management_note">Only configured Astra-owned services and structured receipts. Backup follows the configured schedule. Restore creates a staging copy, never overwrites live files.</string>
+    <string name="management_services">Service status</string>
+    <string name="management_start_watchdog">Start watchdog</string>
+    <string name="management_stop_watchdog">Stop watchdog</string>
+    <string name="management_restart_watchdog">Restart watchdog</string>
+    <string name="management_start_backup">Start backup service</string>
+    <string name="management_stop_backup">Stop backup service</string>
+    <string name="management_restart_backup">Restart backup service</string>
+    <string name="management_logs_watchdog">Watchdog log</string>
+    <string name="management_logs_backup">Backup log</string>
+    <string name="management_backup_run">Run scheduled backup check</string>
+    <string name="management_restore_stage">Stage latest backup for restore</string>
+    <string name="management_running">Running: %1$s</string>
+    <string name="management_unknown">Outcome not confirmed. Inspect service or backup state before retrying. No automatic retry.</string>
+    <string name="management_receipt">Server receipt: %1$s</string>
+    <string name="management_confirm">Execute this operation on the selected Linux profile? Service operations may interrupt workloads. Restore is staging only. If the connection fails, inspect state before retrying.</string>
+    <string name="management_execute">Execute</string>
 </resources>

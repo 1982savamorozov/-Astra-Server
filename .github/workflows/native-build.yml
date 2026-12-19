@@ -42,6 +42,9 @@ jobs:
           "$sdkmanager" "platforms;android-36" "build-tools;35.0.0"
       - name: Test Gradle dependency verification against a tampered artifact
         run: bash scripts/ci/test-gradle-verification.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+      - name: Targeted management helper tests
+        working-directory: host/native
+        run: python3 -m unittest -v test_management
       - name: Native tests lint and debug APK
         run: |
           set -euo pipefail
