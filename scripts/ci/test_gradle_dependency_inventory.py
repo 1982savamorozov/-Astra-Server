@@ -44,6 +44,8 @@ class GradleDependencyInventoryTests(unittest.TestCase):
             archive.writestr("sample/Sample.class", b"\xca\xfe\xba\xbe")
             archive.writestr("org/bouncycastle/LICENSE.class", b"\xca\xfe\xba\xbe")
             archive.writestr("org/bouncycastle/asn1/x509/NoticeReference.class", b"\xca\xfe\xba\xbe")
+            archive.writestr("META-INF/AL2.0", "Apache License text")
+            archive.writestr("META-INF/LGPL2.1", "LGPL License text")
 
         inventory = collect_inventory(self.home)
         module = next(item for item in inventory["modules"] if item["coordinate"] == "com.example:sample:1.0")
@@ -52,7 +54,7 @@ class GradleDependencyInventoryTests(unittest.TestCase):
         self.assertEqual(module["licenses"][0]["name"], "Apache-2.0")
         self.assertEqual(
             {item["path"] for item in module["embedded_license_notice_files"]},
-            {"META-INF/LICENSE.txt", "META-INF/NOTICE"},
+            {"META-INF/LICENSE.txt", "META-INF/NOTICE", "META-INF/AL2.0", "META-INF/LGPL2.1"},
         )
         self.assertEqual(
             next(item["sha256"] for item in module["embedded_license_notice_files"] if item["path"] == "META-INF/LICENSE.txt"),

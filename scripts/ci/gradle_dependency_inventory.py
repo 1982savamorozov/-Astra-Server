@@ -248,12 +248,11 @@ TEXT_NOTICE_SUFFIXES = {
 
 def is_license_notice_path(name: str) -> bool:
     base = name.rsplit("/", 1)[-1].upper()
+    if base in {"AL2.0", "LGPL2.1"}:
+        return True
     if Path(base).suffix not in TEXT_NOTICE_SUFFIXES:
         return False
-    return any(base.startswith(marker) for marker in LICENSE_MARKERS) or base in {
-        "AL2.0",
-        "LGPL2.1",
-    }
+    return any(base.startswith(marker) for marker in LICENSE_MARKERS)
 
 
 def archive_license_entries(
