@@ -31,6 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           bash scripts/ci/test-install-gradle.sh
+          bash scripts/ci/test-collect-gradle-evidence.sh
           python3 -m unittest discover -s scripts/ci -p 'test_*.py' -v
       - name: Install pinned Gradle 8.14.9 and Android SDK
         run: |

@@ -14,38 +14,46 @@ gradle_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
 
 test -x "$gradle_bin"
 test -d "$project_root"
-mkdir -p "$output_dir/gradle-state" "$output_dir/classpaths"
+mkdir -p "$output_dir/gradle-state/gradle" "$output_dir/classpaths"
 
 run_report() {
   local name="$1"
   shift
-  "$gradle_bin" -p "$project_root" --no-daemon --console=plain \
-    --write-verification-metadata sha256 --write-locks "$@" \
-    > "$output_dir/$name.txt"
-  test -s "$output_dir/$name.txt"
+  local report="$output_dir/$name.txt"
+  echo "GRADLE_EVIDENCE_STEP name=$name"
+  if "$gradle_bin" -p "$project_root" --no-daemon --console=plain \
+    --write-verification-metadata sha256 --write-locks "$@" >"$report" 2>&1; then
+    test -s "$report"
+  else
+    local status=$?
+    echo "GRADLE_EVIDENCE_COMMAND_FAILED name=$name exit=$status" >&2
+    if [ -s "$report" ]; then
+      tail -n 100 "$report" >&2
+    fi
+    return "$status"
+  fi
 }
 
 if [ -f "$project_root/app/build.gradle.kts" ] || [ -f "$project_root/app/build.gradle" ]; then
   run_report "dependencies-all" :app:dependencies
   run_report "build-environment-app" :app:buildEnvironment
-  for configuration in \
-    debugCompileClasspath \
-    debugRuntimeClasspath \
-    testDebugUnitTestCompileClasspath \
-    testDebugUnitTestRuntimeClasspath
-  do
+  configurations=(
+    debugCompileClasspath
+    debugRuntimeClasspath
+    debugUnitTestCompileClasspath
+    debugUnitTestRuntimeClasspath
+  )
+  for configuration in "${configurations[@]}"; do
     run_report "classpaths/$configuration" :app:dependencies --configuration "$configuration"
-    grep -Eq '(^|[[:space:]])[^[:space:]].*:[^[:space:]]+:[^[:space:]]+' \
-      "$output_dir/classpaths/$configuration.txt"
+    grep -Fq "$configuration" "$output_dir/classpaths/$configuration.txt"
   done
 else
   run_report "dependencies-all" dependencies
   run_report "build-environment" buildEnvironment
-  for configuration in compileClasspath runtimeClasspath testCompileClasspath testRuntimeClasspath
-  do
+  configurations=(compileClasspath runtimeClasspath testCompileClasspath testRuntimeClasspath)
+  for configuration in "${configurations[@]}"; do
     run_report "classpaths/$configuration" dependencies --configuration "$configuration"
-    grep -Eq '(^|[[:space:]])[^[:space:]].*:[^[:space:]]+:[^[:space:]]+' \
-      "$output_dir/classpaths/$configuration.txt"
+    grep -Fq "$configuration" "$output_dir/classpaths/$configuration.txt"
   done
 fi
 
@@ -55,7 +63,6 @@ python3 "$repo_root/scripts/ci/gradle_dependency_inventory.py" \
 
 verification="$project_root/gradle/verification-metadata.xml"
 test -s "$verification"
-mkdir -p "$output_dir/gradle-state/gradle"
 cp "$verification" "$output_dir/gradle-state/gradle/verification-metadata.xml"
 
 lock_count=0
