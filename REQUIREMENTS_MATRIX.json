@@ -87,7 +87,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "AS-003-04-11: prepare native connection configuration UI without importing SSH/Vault or accessing credentials; preserve separate Termux/Debian settings, no network until applicable review. After scoped AS-R05..AS-R08 PASS integrate existing bound SSH/Vault. No main, POCO, recovery, production or release.",
+    "next": "Check only new Native CI for local connection draft. On independent AS-R05..AS-R08 PASS, connect existing SSH/Vault using the scoped loopback endpoint and existing authenticated binding; actual credential enrollment remains reviewed integration, not the draft. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1216,6 +1216,19 @@
       "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
       "attempt_1": "Plugin resolution failed before compilation; same revision succeeded on retry; underlying repository failure not established.",
       "release": "HOLD"
+    },
+    "connection_draft": {
+      "task": "AS-003-04-11-CONNECTION-DRAFT",
+      "base": "976cedec6fa913f65bac1d6bbba701a6899d634b",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "new_test_methods": 5,
+      "declared_total": 19,
+      "network": "NOT_CONNECTED",
+      "credentials": "NOT_COLLECTED",
+      "persistence": "NONE",
+      "dependencies": "UNCHANGED",
+      "device": "NOT_RUN",
+      "next": "Check only new Native CI for local connection draft. On independent AS-R05..AS-R08 PASS, connect existing SSH/Vault using the scoped loopback endpoint and existing authenticated binding; actual credential enrollment remains reviewed integration, not the draft. No main, POCO, recovery, production or release."
     }
   },
   "latest_ci_runs": {

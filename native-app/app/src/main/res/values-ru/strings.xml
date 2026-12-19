@@ -35,4 +35,14 @@
     <string name="linux_stale">Данные устарели — требуется обновление</string>
     <string name="linux_storage">Корневой раздел: занято / всего</string>
     <string name="linux_uptime">Время работы Linux</string>
+    <string name="connection_draft">Параметры подключения (черновик)</string>
+    <string name="connection_draft_hide">Скрыть параметры</string>
+    <string name="connection_draft_note">Локальный несохранённый черновик. Не вводите пароль или приватный ключ. Подключение и регистрация ключей пока не выполняются.</string>
+    <string name="connection_host">Локальный адрес</string>
+    <string name="connection_port">Порт (1024–65535)</string>
+    <string name="connection_user">Учётная запись чтения статуса</string>
+    <string name="connection_public_key">Открытый ключ сервера (Ed25519)</string>
+    <string name="connection_format_valid">Формат корректен. Подлинность сервера не проверена; подключение недоступно.</string>
+    <string name="connection_format_help">Введите порт, имя пользователя и одну запись открытого ключа: ssh-ed25519 и Base64 (без комментария).</string>
+    <string name="connection_clear">Очистить черновик</string>
 </resources>

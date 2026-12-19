@@ -35,4 +35,14 @@
     <string name="linux_stale">Data expired — refresh required</string>
     <string name="linux_storage">Root filesystem used / total</string>
     <string name="linux_uptime">Linux uptime</string>
+    <string name="connection_draft">Connection settings (draft)</string>
+    <string name="connection_draft_hide">Hide connection settings</string>
+    <string name="connection_draft_note">Unsaved local draft. Do not enter a password or private key. No connection or enrollment is performed yet.</string>
+    <string name="connection_host">Local address</string>
+    <string name="connection_port">Port (1024–65535)</string>
+    <string name="connection_user">Restricted status account</string>
+    <string name="connection_public_key">Public host key (Ed25519)</string>
+    <string name="connection_format_valid">Format valid. Peer identity has not been verified; connection is unavailable.</string>
+    <string name="connection_format_help">Enter a port, account and one public key record: ssh-ed25519 followed by Base64 (no comment).</string>
+    <string name="connection_clear">Clear draft</string>
 </resources>

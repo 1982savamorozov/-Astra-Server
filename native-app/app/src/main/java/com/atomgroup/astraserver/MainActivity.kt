@@ -173,6 +173,48 @@ internal fun LinuxPanel(title: String, scope: LinuxScope, source: AuthenticatedL
                 request = state.begin()
                 reading = state.reading(SystemClock.elapsedRealtime())
             }) { Text(stringResource(R.string.refresh)) }
+        } else {
+            LocalConnectionDraft(scope)
         }
+    }
+}
+
+/** Volatile configuration draft only. No persistence, credential collection or network calls. */
+@Composable
+private fun LocalConnectionDraft(scope: LinuxScope) {
+    var expanded by remember(scope) { mutableStateOf(false) }
+    var port by remember(scope) { mutableStateOf("") }
+    var user by remember(scope) { mutableStateOf("") }
+    var key by remember(scope) { mutableStateOf("") }
+    TextButton(onClick = { expanded = !expanded }) {
+        Text(stringResource(if (expanded) R.string.connection_draft_hide else R.string.connection_draft))
+    }
+    if (!expanded) return
+    Text(stringResource(R.string.connection_draft_note), style = MaterialTheme.typography.bodySmall)
+    Metric(stringResource(R.string.connection_host), "127.0.0.1")
+    OutlinedTextField(
+        value = port, onValueChange = { if (it.length <= 5) port = it },
+        modifier = Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(stringResource(R.string.connection_port)) },
+    )
+    OutlinedTextField(
+        value = user, onValueChange = { if (it.length <= 32) user = it },
+        modifier = Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(stringResource(R.string.connection_user)) },
+    )
+    OutlinedTextField(
+        value = key, onValueChange = { if (it.length <= 128) key = it },
+        modifier = Modifier.fillMaxWidth(), singleLine = true,
+        label = { Text(stringResource(R.string.connection_public_key)) },
+    )
+    val valid = remember(scope, port, user, key) {
+        LocalStatusEndpoint.parse(scope, port, user, key) != null
+    }
+    Text(
+        stringResource(if (valid) R.string.connection_format_valid else R.string.connection_format_help),
+        style = MaterialTheme.typography.bodySmall,
+    )
+    TextButton(onClick = { port = ""; user = ""; key = "" }) {
+        Text(stringResource(R.string.connection_clear))
     }
 }
