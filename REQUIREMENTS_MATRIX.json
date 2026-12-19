@@ -73,15 +73,15 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "INVENTORY_WORKFLOW_HARNESS_FIX_REQUIRED",
+    "status": "NATIVE_APP_BUILD_CHAIN_FIX01_STRICT_CI_PASS_REVIEW_HOLD",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
-    "independent_review": "REQUEST_CHANGES_AS_R05_R08_BUILD_CHAIN_REMEDIATION_REQUIRED",
-    "next": "Correct the dependency-inventory workflow to mirror the existing Android SSH lab build sequence: stage-sources.sh must run before building android-ssh-lab and android-bound-ssh-lab. Use an isolated GRADLE_USER_HOME per build root, then rerun the inventory-only pass. After generated metadata/lockfiles and full :app:dependencies graphs are committed, switch the six production-facing build workflows to --dependency-verification=strict and rerun their accepted build/runtime gates.",
+    "independent_review": "PENDING_INDEPENDENT_REVIEW_AS_R05_R08",
+    "next": "AS-003-04-08-FIX01-REVIEW: obtain independent review of AS-R05..AS-R08 at the final FIX01 candidate. AS-R05..AS-R07 have strict CI and fail-closed negative-test evidence. AS-R08 has committed dependency verification metadata/locks and resolved dependency graphs; product dependencies have zero unresolved license entries, but 38 build-tooling dependency license attributions remain open. Do not merge main, use production/POCO, activate recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -726,7 +726,7 @@
       "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     },
     "build_chain_fix01": {
-      "status": "FIRST_PASS_CI_PASS_DEPENDENCY_INVENTORY_PENDING",
+      "status": "STRICT_CI_PASS_LICENSE_TOOLING_REVIEW_PARTIAL",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
       "branch": "fix/as-003-04-08-fix01-build-chain",
@@ -743,7 +743,7 @@
         "kotlin_gradle_plugin": "2.4.21",
         "compose_compiler_plugin": "2.4.21",
         "r8_override": "9.1.31",
-        "build_result": "FIRST_PASS_ALL_ANDROID_BUILD_ROOTS_SUCCESS"
+        "build_result": "STRICT_CI_PASS"
       },
       "source_changes": [
         "Centralized checksum-verified Gradle 8.14.9 installer and fail-closed checksum-mismatch test.",
@@ -755,7 +755,75 @@
         "Added first-pass CI collection of Gradle verification metadata, lockfiles, dependency graphs and license/notice inventory evidence.",
         "Updated six Gradle 8.13 workflows to use the common pinned installer."
       ],
-      "ci": "FIRST_PASS_ALL_SIX_SUCCESS_AFTER_ONE_BOUND_SSH_RETRY",
+      "ci": {
+        "source_commit": "e6a301fcd3e08ef429da13e8616b284b7f3e5f82",
+        "strict_build_workflows": {
+          "native_build": {
+            "run_id": 50423245090,
+            "result": "SUCCESS"
+          },
+          "jvm_ssh_lab": {
+            "run_id": 50423245165,
+            "result": "SUCCESS"
+          },
+          "android_crypto_lab": {
+            "run_id": 50423245144,
+            "result": "SUCCESS"
+          },
+          "android_ssh_lab": {
+            "run_id": 50423245104,
+            "result": "SUCCESS"
+          },
+          "android_vault_lab": {
+            "run_id": 50423245093,
+            "result": "SUCCESS"
+          },
+          "android_bound_ssh_lab": {
+            "run_id": 50423245108,
+            "result": "SUCCESS"
+          }
+        },
+        "checks": {
+          "gradle_8_14_9_official_binary_checksum": "PASS",
+          "gradle_verification_strict_all_six_roots": "PASS",
+          "gradle_tampered_artifact_negative": "PASS",
+          "native_unit_tests_lint_debug_apk_identity_signature": "PASS_DEBUG_ARTIFACT_ONLY",
+          "android_api28_api36_runtime": "PASS_ALL_FOUR_ANDROID_LABS",
+          "jvm_real_openssh_loopback": "PASS",
+          "android_crypto_bc_digest_mismatch_negative": {
+            "run_id": 50424163483,
+            "result": "PASS"
+          },
+          "jvm_ssh_jsch_digest_mismatch_negative": {
+            "run_id": 50424163481,
+            "result": "PASS"
+          }
+        },
+        "inventory": {
+          "committed_verification_metadata_and_lockfiles": "PRESENT_FOR_ALL_SIX_BUILD_ROOTS",
+          "android_app_dependency_reports": ":app:dependencies",
+          "project_modules_requiring_license_review": 0,
+          "tooling_modules_requiring_license_review": 38,
+          "status": "PARTIAL_LICENSE_REVIEW_OPEN",
+          "latest_read_only_generation_run": {
+            "run_id": 50424452491,
+            "source_commit": "c745469f16835c364aa79fa084d21e50547a1b68",
+            "status": "IN_PROGRESS"
+          },
+          "prior_transient_failure": {
+            "run_id": 50424163464,
+            "source_commit": "6496da8e1befe258e6b4e88a6b033a73374d3e0c",
+            "reason": "KGP plugin marker resolution failed in isolated fresh cache; stale evidence upload path has since been corrected."
+          },
+          "stale_artifact_protection": "FIXED_CLEAR_OUTPUT_BEFORE_RUN_AND_UPLOAD_ONLY_ON_SUCCESS",
+          "inventory_auto_commit": "REMOVED; workflow contents:read and persist-credentials:false"
+        },
+        "prior_AS_R01_R04": "RETAIN_SCOPED_ACCEPTANCE_PASS_NO_REPEAT",
+        "independent_review": "PENDING",
+        "release": "HOLD",
+        "no_main_merge": true,
+        "no_production_poco_recovery_or_release": true
+      },
       "ci_first_pass": {
         "source_commit": "341f19de98a9c7d65a11532750eee8af9f64225a",
         "overall": "ALL_SIX_WORKFLOWS_SUCCESS_AFTER_ONE_BOUND_SSH_RETRY",
@@ -832,7 +900,7 @@
       "strict_validation": "NOT_RUN",
       "independent_review": "PENDING",
       "release": "HOLD",
-      "next": "Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release.",
+      "next": "AS-003-04-08-FIX01-REVIEW: obtain independent review of AS-R05..AS-R08 at the final FIX01 candidate. AS-R05..AS-R07 have strict CI and fail-closed negative-test evidence. AS-R08 has committed dependency verification metadata/locks and resolved dependency graphs; product dependencies have zero unresolved license entries, but 38 build-tooling dependency license attributions remain open. Do not merge main, use production/POCO, activate recovery or release.",
       "inventory_attempt_01": {
         "run_id": 50420717560,
         "source_commit": "08abb6b9a0ce2880f7eeb9495268a90479ecd251",
@@ -852,7 +920,14 @@
         "unit_tests": "scripts/dependency-inventory Python unit tests PASS",
         "earlier_first_pass": "All six original build/runtime workflows remain PASS; Android SSH and Bound SSH passed after the separately recorded Bound SSH retry."
       },
-      "inventory_workflow": "FAILED_HARNESS_MISSING_STAGE_SOURCES_NOT_PRODUCT_REGRESSION"
+      "inventory_workflow": "FAILED_HARNESS_MISSING_STAGE_SOURCES_NOT_PRODUCT_REGRESSION",
+      "candidate_head": "c745469f16835c364aa79fa084d21e50547a1b68",
+      "findings": {
+        "AS_R05": "FIXED_STRICT_CI_PASS",
+        "AS_R06": "FIXED_STRICT_CI_PASS",
+        "AS_R07": "FIXED_FAIL_CLOSED_POSITIVE_AND_NEGATIVE_TESTS_PASS",
+        "AS_R08": "PARTIAL_PROJECT_LICENSE_REVIEW_ZERO_TOOLING_LICENSE_REVIEW_38"
+      }
     }
   }
 }

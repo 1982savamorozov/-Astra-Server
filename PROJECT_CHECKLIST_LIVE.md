@@ -392,3 +392,18 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Use an isolated Gradle user home per build root.
 - [ ] Rerun inventory generation; commit only generated metadata, lockfiles and evidence after all six roots succeed.
 - [ ] Switch the six build workflows to strict dependency verification and run the final affected gates.
+
+
+### AS-003-04-08-FIX01 — strict CI and digest-negative acceptance (2026-12-19)
+- [x] Gradle 8.14.9 official binary-only ZIP checksum pinned and tested.
+- [x] KGP/Compose 2.4.21, AGP 8.13.2, R8 9.1.31 compatibility build and lint pass.
+- [x] Six build roots pass strict Gradle dependency verification (runs 50423245090, 50423245165, 50423245144, 50423245104, 50423245093, 50423245108).
+- [x] Synthetic tampered-JAR Gradle dependency-verification negative test passes.
+- [x] Android API 28/36 runtime and JVM real OpenSSH loopback checks pass.
+- [x] Android Crypto forced Bouncy Castle digest mismatch fails closed (50424163483).
+- [x] JVM SSH forced JSch digest mismatch fails closed (50424163481).
+- [x] Read-only inventory workflow no longer has repository write permission or auto-commit; clears stale output and uploads only on success.
+- [ ] Complete remaining 38 build-tooling license attributions or obtain independent acceptance of the build-only scope.
+- [ ] Complete current inventory workflow run 50424452491 and verify its artifact/source commit.
+- [ ] Obtain independent re-review of AS-R05..AS-R08 only; preserve AS-R01..AS-R04 acceptance.
+- [ ] Keep main merge, production, POCO, recovery and release on HOLD.
