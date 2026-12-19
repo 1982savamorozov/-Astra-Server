@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-15-MANAGEMENT",
+  "task": "AS-003-04-15-MANAGEMENT-INTEGRATION",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "MANAGEMENT_CI_PENDING",
+  "status": "MANAGEMENT_INTEGRATION_CI_PENDING",
   "release": "HOLD",
-  "next": "Check new native CI once complete (six targeted Python methods and 30 declared JUnit methods). Then verify actual management forced-command transport with a disposable server/Android target, including separation from the status key; address only material defects. Continue SSH/SFTP with separate explicit authorization and remaining approved product features. Live restore and arbitrary shell not authorized; no main, POCO, recovery activation, production or release.",
+  "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -151,7 +151,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "MANAGEMENT_CI_PENDING",
+    "status": "MANAGEMENT_INTEGRATION_CI_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -159,7 +159,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Check new native CI once complete (six targeted Python methods and 30 declared JUnit methods). Then verify actual management forced-command transport with a disposable server/Android target, including separation from the status key; address only material defects. Continue SSH/SFTP with separate explicit authorization and remaining approved product features. Live restore and arbitrary shell not authorized; no main, POCO, recovery activation, production or release.",
+    "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release.",
     "release": "HOLD",
     "kotlin": "2.4.21",
     "agp": "8.13.2",
@@ -1075,15 +1075,16 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "7bf72c32a53e09620ef795e73a8619e84430afc9",
-    "latest_branch_head": "7bf72c32a53e09620ef795e73a8619e84430afc9",
+    "current_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
+    "latest_branch_head": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
     "latest_ci_runs": {
       "50473634934": "PASS_NATIVE",
       "50473634928": "PASS_ANDROID_BOUND_SSH",
       "50473634937": "PASS_ANDROID_CRYPTO",
       "50473634948": "PASS_ANDROID_SSH",
       "50473634964": "PASS_ANDROID_VAULT",
-      "50473634968": "PASS_JVM_SSH"
+      "50473634968": "PASS_JVM_SSH",
+      "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT"
     },
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
@@ -1463,25 +1464,103 @@
     },
     "management": {
       "task": "AS-003-04-15-MANAGEMENT",
-      "base": "7bf72c32a53e09620ef795e73a8619e84430afc9",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "base": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
+      "status": "BUILD_PASS_INTEGRATION_CI_PENDING",
       "operations": 11,
       "host_tests_declared": 6,
       "new_junit_methods": 4,
       "junit_declared_total": 30,
       "auth": "SEPARATE_SCOPE_AND_PURPOSE_BOUND_VAULT",
-      "server": "RESTRICTED_HELPER_NOT_DEPLOYED",
+      "server": "FIXTURE_ONLY_NOT_DEPLOYED",
       "runtime": "NOT_RUN",
       "device": "NOT_RUN",
       "live_restore": "NOT_AUTHORIZED",
-      "ssh_sftp": "NEXT_APPROVED_SLICE",
+      "ssh_sftp": "NEXT_AFTER_INTEGRATION_PASS",
       "dependencies": "UNCHANGED",
       "permissions": "UNCHANGED",
-      "next": "Check new native CI once complete (six targeted Python methods and 30 declared JUnit methods). Then verify actual management forced-command transport with a disposable server/Android target, including separation from the status key; address only material defects. Continue SSH/SFTP with separate explicit authorization and remaining approved product features. Live restore and arbitrary shell not authorized; no main, POCO, recovery activation, production or release."
+      "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release.",
+      "build": {
+        "run": 50494899276,
+        "source_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9",
+        "status": "SUCCESS",
+        "python_tests": {
+          "tests": 6,
+          "passed": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "android_junit": {
+          "tests": 30,
+          "passed": 30,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "apk": "PASS",
+        "lint": "PASS",
+        "signature": "PASS",
+        "dependency_controls": "PASS",
+        "verified_by_owner": true
+      },
+      "integration": {
+        "status": "IMPLEMENTED_CI_PENDING",
+        "workflow": ".github/workflows/native-management-integration.yml",
+        "server": "OPENSSH_REAL_DAEMON_IN_ISOLATED_UBUNTU_24_04_CONTAINER",
+        "service_manager": "RUNIT",
+        "accounts": [
+          "astra-termux",
+          "astra-debian"
+        ],
+        "android_apis": [
+          28,
+          36
+        ],
+        "operations_per_scope": 11,
+        "actual_product_ssh_operations_per_api": 22,
+        "operations": [
+          "services",
+          "start-watchdog",
+          "stop-watchdog",
+          "restart-watchdog",
+          "start-backup",
+          "stop-backup",
+          "restart-backup",
+          "logs-watchdog",
+          "logs-backup",
+          "backup-run",
+          "restore-stage"
+        ],
+        "checks": [
+          "separate_scope_users_and_management_keys",
+          "status_key_denied",
+          "cross_scope_denied",
+          "cross_account_denied",
+          "forced_command_allowlist",
+          "shell_status_command_sftp_and_forwarding_denied",
+          "runit_service_lifecycle",
+          "50_receipt_log_limit",
+          "real_snapshot_and_staging_restore_content",
+          "20s_server_deadline",
+          "process_group_cleanup",
+          "16KiB_android_output_cap",
+          "mutation_confirmation_static_contract",
+          "vault_app_and_fixture_cleanup"
+        ],
+        "secrets_exported": false,
+        "private_keys_remain_in_android_keystore": true,
+        "server_deployed": false,
+        "runtime": "NOT_RUN",
+        "device": "NOT_RUN",
+        "live_restore": "NOT_AUTHORIZED",
+        "dependencies": "UNCHANGED",
+        "permissions": "UNCHANGED",
+        "next": "Check the one management integration workflow after completion; fix only concrete failures. On PASS continue the separate SSH/SFTP slice. No main, production, POCO or release."
+      }
     }
   },
-  "last_completed_task": "AS-003-04-14-PRODUCT-SSH-RUNTIME",
-  "current_sha": "7bf72c32a53e09620ef795e73a8619e84430afc9",
+  "last_completed_task": "AS-003-04-15-MANAGEMENT-BUILD",
+  "current_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1489,10 +1568,11 @@
     "50473634948": "PASS_ANDROID_SSH",
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH",
-    "50492951586": "PASS_PRODUCT_ANDROID_API28_API36"
+    "50492951586": "PASS_PRODUCT_ANDROID_API28_API36",
+    "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "7bf72c32a53e09620ef795e73a8619e84430afc9",
+  "latest_branch_head": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",

@@ -1,0 +1,103 @@
+name: Astra Server authorized Linux management integration
+on:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'host/native/**'
+      - 'host/native-management-integration/**'
+      - 'native-app/app/src/main/**'
+      - 'native-app/app/build.gradle.kts'
+      - '.github/workflows/native-management-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-management-integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  management-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Install pinned Gradle and Android SDK
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          sdkmanager="${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - name: Stage product-process management probe and build only required APKs
+        run: |
+          set -euo pipefail
+          bash host/native-management-integration/stage-test.sh
+          gradle="$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+          "$gradle" -p native-app --no-daemon --dependency-verification=strict \
+            :app:assembleDebug :app:assembleDebugAndroidTest
+          sdk="${ANDROID_HOME:?}/build-tools/35.0.0"
+          apk=native-app/app/build/outputs/apk/debug/app-debug.apk
+          test_apk=native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          "$sdk/apksigner" verify --verbose "$apk"
+          "$sdk/apksigner" verify --verbose "$test_apk"
+          "$sdk/aapt" dump badging "$apk" | grep -F "package: name='com.atomgroup.astraserver'"
+          "$sdk/aapt" dump badging "$test_apk" | grep -F "package: name='com.atomgroup.astraserver.test'"
+          mkdir -p "$RUNNER_TEMP/astra-management-evidence"
+          sha256sum "$apk" "$test_apk" > "$RUNNER_TEMP/astra-management-evidence/APK-SHA256.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/astra-management-evidence/SOURCE-SHA.txt"
+          bash scripts/ci/check-gradle-pins.sh native-app app/gradle.lockfile
+          git diff --exit-code -- native-app/app/src/main native-app/app/gradle.lockfile native-app/gradle/verification-metadata.xml
+      - name: Verify mutation confirmation UI contract
+        run: python3 host/native-management-integration/test_ui_contract.py
+      - name: Install emulator runtime library
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          test -r /usr/lib/x86_64-linux-gnu/libpulse.so.0
+      - name: Build disposable OpenSSH and runit fixture
+        run: |
+          set -euo pipefail
+          docker build --pull --iidfile "$RUNNER_TEMP/astra-management-image" \
+            host/native-management-integration/fixture
+          image="$(cat "$RUNNER_TEMP/astra-management-image")"
+          [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
+          docker image inspect --format 'MANAGEMENT_FIXTURE_IMAGE={{.Id}}' "$image"
+      - name: Product management integration on Android API 28
+        run: |
+          set -euo pipefail
+          bash host/native-management-integration/run-management-product.sh 28 \
+            native-app/app/build/outputs/apk/debug/app-debug.apk \
+            native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
+            "$(cat "$RUNNER_TEMP/astra-management-image")"
+      - name: Product management integration on Android API 36
+        run: |
+          set -euo pipefail
+          bash host/native-management-integration/run-management-product.sh 36 \
+            native-app/app/build/outputs/apk/debug/app-debug.apk \
+            native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
+            "$(cat "$RUNNER_TEMP/astra-management-image")"
+      - name: Collect sanitized integration evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p native-management-result
+          if [[ -d "$RUNNER_TEMP/astra-management-evidence" ]]; then
+            cp -a "$RUNNER_TEMP/astra-management-evidence/." native-management-result/
+          fi
+          git rev-parse HEAD > native-management-result/WORKFLOW_SOURCE_SHA.txt
+          find native-management-result -maxdepth 1 -type f -print0 | sort -z | xargs -0 -r sha256sum \
+            > native-management-result/EVIDENCE-SHA256.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: Astra-Server-MANAGEMENT-INTEGRATION-${{ github.run_id }}
+          path: native-management-result/
+          if-no-files-found: warn
+          retention-days: 7
