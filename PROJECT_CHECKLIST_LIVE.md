@@ -407,3 +407,14 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Native app runtime graph includes `com.google.guava:listenablefuture:1.0` with no POM license declaration; unit-test graph includes `org.hamcrest:hamcrest-core:1.3` with no POM license declaration. Resolve from authoritative source or exclude/replace where appropriate.
 - [x] Crypto and both Android SSH graphs use JSch 2.28.9 and Bouncy Castle 1.87 with POM license declarations and embedded notices; JVM SSH uses JSch 2.28.9 with embedded notices. Vault app compile/runtime graphs are empty; its checks are scoped to isolated probe/test code.
 - [ ] Independent re-review AS-R05..AS-R08 only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO provisioning, recovery activation or release.
+
+
+#### AS-003 strict verification and license-inventory parser v2 — 2026-12-19
+- [x] Removed `--write-verification-metadata` and `--write-locks` from all six routine CI builds and the evidence collector. Routine Gradle resolution now uses `--dependency-verification=strict`.
+- [x] Added `check-gradle-pins.sh`; all six strict CI runs at `bab995044da3aa25061c6c53df2845c96bea9e9f` completed SUCCESS, including the tampered-JAR rejection test, all six runtime/build checks, and unchanged committed verification/lock files.
+- [x] Identified POM parent-license inheritance as the reason the inventory falsely marked `listenablefuture:1.0` and `hamcrest-core:1.3` unresolved. Updated inventory schema to v2 with recursive parent-POM resolution, parent POM SHA-256 provenance, cycle/missing-parent handling and regression tests.
+- [x] Parser v2 regression tests passed in native CI preflight.
+- [x] First schema-v2 inventory completed for JVM SSH run 50472189931: 48 cached modules, one unresolved entry `org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21`; it is a build-environment marker POM with no binary artifact, not an application runtime dependency. Compile/runtime/test classpaths have no unresolved license entries.
+- [ ] Remaining five schema-v2 CI runs and inventory artifacts are still executing; refresh counts only from their new artifacts.
+- [ ] Finish license triage for unresolved cache/build-only metadata and authoritative publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87. Do not equate cache-wide unresolved counts with shipped runtime dependencies.
+- [ ] Request independent AS-R05..AS-R08 re-review from the repository owner after all six schema-v2 runs pass. PR remains Draft/open; no main merge, POCO provisioning, recovery activation or release.

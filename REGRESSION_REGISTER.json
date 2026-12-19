@@ -79,15 +79,15 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "SIX_ROOT_CI_PASS_METADATA_AND_LOCKS_COMMITTED_LICENSE_TRIAGE_AND_AS_R05_R08_REVIEW_OPEN",
+    "status": "STRICT_VERIFICATION_PASS_INVENTORY_V2_CI_RUNNING_INDEPENDENT_REVIEW_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
-    "independent_review": "PENDING_AS_R05_R08_SECOND_PASS_AND_LICENSE_TRIAGE",
-    "next": "Resolve native runtime/test POM license metadata and complete provenance/authenticity review; then independent re-review AS-R05..AS-R08 only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
+    "independent_review": "PENDING_REQUEST_TO_1982SAVAMOROZOV_AFTER_ALL_SIX_SCHEMA_V2_CI_RUNS",
+    "next": "Inspect remaining five schema-v2 inventories and classpath reports; finish cache/build-only license metadata and authoritative publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87; request independent AS-R05..AS-R08 review from repository owner. No main merge, POCO, production, recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -793,7 +793,7 @@
       ]
     },
     "build_chain_fix01": {
-      "status": "SIX_CI_PASS_ARTIFACTS_REVIEWED_METADATA_AND_LOCKFILES_COMMITTED_LICENSE_TRIAGE_OPEN",
+      "status": "STRICT_VERIFICATION_PASS_INVENTORY_V2_CI_RUNNING",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
       "branch": "docs/as-002-autonomous-host-checkpoint",
@@ -827,9 +827,9 @@
       "generated_lockfiles": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
       "independent_review": "PENDING",
       "release": "HOLD",
-      "next": "Resolve native runtime/test POM license metadata and complete provenance/authenticity review; then independent re-review AS-R05..AS-R08 only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
+      "next": "Inspect remaining five schema-v2 inventories and classpath reports; finish cache/build-only license metadata and authoritative publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87; request independent AS-R05..AS-R08 review from repository owner. No main merge, POCO, production, recovery or release.",
       "owner_approval": true,
-      "current_sha": "583107f9408895bc5c0ec2871541c1212d712fa2",
+      "current_sha": "8606a362fc121b1d5a0cc63f5a8160a985162469",
       "first_ci_runs": {
         "50418811143": "PASS",
         "50418811368": "PASS",
@@ -874,7 +874,7 @@
         }
       },
       "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
-      "latest_branch_head": "142d144bc62d0c43d73264972483011e1a43aad3",
+      "latest_branch_head": "8606a362fc121b1d5a0cc63f5a8160a985162469",
       "artifact_sha256": {
         "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
         "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -917,20 +917,46 @@
           "unresolved_pom_license_metadata": 1,
           "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21 (marker POM only; no artifact)"
         }
+      },
+      "strict_verification_commit": "bab995044da3aa25061c6c53df2845c96bea9e9f",
+      "strict_verification": "PASS_ALL_SIX_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
+      "license_inventory_v2_commit": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+      "license_inventory_v2_tests": "PASS_NATIVE_CI_PREFLIGHT",
+      "latest_ci_runs": {
+        "50471446452": "SUCCESS_NATIVE",
+        "50471446418": "SUCCESS_ANDROID_SSH",
+        "50471446486": "SUCCESS_ANDROID_BOUND_SSH",
+        "50471446509": "SUCCESS_ANDROID_CRYPTO",
+        "50471446468": "SUCCESS_ANDROID_VAULT",
+        "50471446451": "SUCCESS_JVM_SSH"
+      },
+      "inventory_v2_runs": {
+        "50472190055": "IN_PROGRESS_NATIVE",
+        "50472189987": "IN_PROGRESS_ANDROID_SSH",
+        "50472189957": "IN_PROGRESS_ANDROID_CRYPTO",
+        "50472189934": "IN_PROGRESS_ANDROID_BOUND_SSH",
+        "50472189931": "SUCCESS_JVM_SSH_SCHEMA2",
+        "50472189922": "IN_PROGRESS_ANDROID_VAULT"
+      },
+      "license_inventory_v2_jvm_ssh": {
+        "modules": 48,
+        "unresolved": 1,
+        "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
+        "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
       }
     },
-    "current_sha": "583107f9408895bc5c0ec2871541c1212d712fa2",
+    "current_sha": "8606a362fc121b1d5a0cc63f5a8160a985162469",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
-      "50470181282": "SUCCESS_NATIVE",
-      "50470181418": "SUCCESS_ANDROID_SSH",
-      "50470181355": "SUCCESS_ANDROID_BOUND_SSH",
-      "50470181413": "SUCCESS_ANDROID_CRYPTO",
-      "50470181320": "SUCCESS_ANDROID_VAULT",
-      "50470181286": "SUCCESS_JVM_SSH"
+      "50471446452": "SUCCESS_NATIVE",
+      "50471446418": "SUCCESS_ANDROID_SSH",
+      "50471446486": "SUCCESS_ANDROID_BOUND_SSH",
+      "50471446509": "SUCCESS_ANDROID_CRYPTO",
+      "50471446468": "SUCCESS_ANDROID_VAULT",
+      "50471446451": "SUCCESS_JVM_SSH"
     },
-    "latest_branch_head": "142d144bc62d0c43d73264972483011e1a43aad3",
+    "latest_branch_head": "8606a362fc121b1d5a0cc63f5a8160a985162469",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -939,6 +965,24 @@
       "android_bound_ssh": "sha256:fd00906b0ad23a0eeb1711337890a20293f4b1fc97a456e6da1791e38a500161",
       "android_ssh": "sha256:5c3e53f8b8c07153e2c39faaf112b31bc888216d80b68bc1fda23f6ecd47524c",
       "jvm_ssh": "sha256:216ed0688240f650f59f5c50b50c1930c23c5dcbc04833459aa26bfb8562e7ec"
+    },
+    "strict_verification_commit": "bab995044da3aa25061c6c53df2845c96bea9e9f",
+    "strict_verification": "PASS_ALL_SIX_CI_RUNS; TAMPERED_JAR_REJECTED; ALL_SIX_PIN_CHECKS_UNCHANGED",
+    "license_inventory_v2_commit": "8606a362fc121b1d5a0cc63f5a8160a985162469",
+    "license_inventory_v2_tests": "PASS_NATIVE_CI_PREFLIGHT",
+    "inventory_v2_runs": {
+      "50472190055": "IN_PROGRESS_NATIVE",
+      "50472189987": "IN_PROGRESS_ANDROID_SSH",
+      "50472189957": "IN_PROGRESS_ANDROID_CRYPTO",
+      "50472189934": "IN_PROGRESS_ANDROID_BOUND_SSH",
+      "50472189931": "SUCCESS_JVM_SSH_SCHEMA2",
+      "50472189922": "IN_PROGRESS_ANDROID_VAULT"
+    },
+    "license_inventory_v2_jvm_ssh": {
+      "modules": 48,
+      "unresolved": 1,
+      "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21",
+      "classification": "BUILD_ENVIRONMENT_MARKER_POM_ONLY_NO_ARTIFACT; NOT_APP_RUNTIME"
     }
   }
 }
