@@ -1,0 +1,85 @@
+name: Astra Server integrated product SSH and Vault
+on:
+  push:
+    branches:
+      - 'docs/as-002-autonomous-host-checkpoint'
+    paths:
+      - 'host/native-app-integration/**'
+      - '.github/workflows/native-product-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-product-integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  product-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Build native target APK and separate instrumentation APK
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          bash host/native-app-integration/stage-test.sh
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p native-app --no-daemon --dependency-verification=strict :app:assembleDebug :app:assembleDebugAndroidTest
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          apk=native-app/app/build/outputs/apk/debug/app-debug.apk
+          test_apk=native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          "$sdk/apksigner" verify "$apk"
+          "$sdk/apksigner" verify "$test_apk"
+          "$sdk/aapt" dump badging "$apk" | grep -F "package: name='com.atomgroup.astraserver'"
+          "$sdk/aapt" dump badging "$test_apk" | grep -F "package: name='com.atomgroup.astraserver.test'"
+          sha256sum "$apk" "$test_apk"
+          bash scripts/ci/check-gradle-pins.sh native-app app/gradle.lockfile
+      - name: Install missing emulator runtime library
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpulse0
+          dpkg-query -W libpulse0
+          test -r /usr/lib/x86_64-linux-gnu/libpulse.so.0
+          echo EMULATOR_LIBPULSE_PRESENT
+      - name: Build disposable OpenSSH image
+        run: |
+          set -euo pipefail
+          context="$(mktemp -d)"
+          trap 'rm -rf -- "$context"' EXIT
+          cp host/ssh-lab/fixture/* "$context/"
+          grep -Fx "LogLevel ERROR" "$context/sshd_config"
+          sed -i 's/^LogLevel ERROR$/LogLevel VERBOSE/' "$context/sshd_config"
+          grep -Fx "LogLevel VERBOSE" "$context/sshd_config"
+          cp host/native/status_snapshot.py "$context/"
+          # Add one synthetic scope variant to the existing restricted fixture, never to the product.
+          python3 - "$context/command.sh" <<'PY'
+          from pathlib import Path
+          import sys
+          p = Path(sys.argv[1])
+          s = p.read_text()
+          assert s.count("good|stdout|") == 1 and s.count("    good) exec") == 1
+          s = s.replace("good|stdout|", "good|good-termux|stdout|")
+          s = s.replace("    good) exec /usr/bin/python3 -I /opt/astra/status_snapshot.py debian ;;",
+                        "    good-termux) exec /usr/bin/python3 -I /opt/astra/status_snapshot.py termux ;;\n"
+                        "    good) exec /usr/bin/python3 -I /opt/astra/status_snapshot.py debian ;;")
+          assert "good-termux) exec" in s
+          p.write_text(s)
+          PY
+          docker build --pull --iidfile "$RUNNER_TEMP/astra-bound-ssh-image" "$context"
+      - name: Android API 28 runtime
+        run: >-
+          bash host/native-app-integration/run-product.sh 28 native-app/app/build/outputs/apk/debug/app-debug.apk "$(cat "$RUNNER_TEMP/astra-bound-ssh-image")" native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+      - name: Android API 36 runtime
+        run: >-
+          bash host/native-app-integration/run-product.sh 36 native-app/app/build/outputs/apk/debug/app-debug.apk "$(cat "$RUNNER_TEMP/astra-bound-ssh-image")" native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+      - name: Verify tracked product source and pins unchanged
+        run: |
+          git diff --exit-code -- native-app/app/src/main native-app/app/gradle.lockfile native-app/gradle/verification-metadata.xml
+          bash scripts/ci/check-gradle-pins.sh native-app app/gradle.lockfile
