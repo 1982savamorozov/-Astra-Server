@@ -6,7 +6,7 @@ repo_root="$(cd "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
 gradle_home="${GRADLE_USER_HOME:-$HOME/.gradle}"
 test -x "$gradle_bin"; mkdir -p "$output_dir/gradle-state"
 if [ -f "$project_root/app/build.gradle.kts" ] || [ -f "$project_root/app/build.gradle" ]; then task=":app:dependencies"; else task="dependencies"; fi
-"$gradle_bin" -p "$project_root" --no-daemon --write-verification-metadata sha256 --write-locks "$task" > "$output_dir/dependencies.txt"
+"$gradle_bin" -p "$project_root" --no-daemon --dependency-verification=strict "$task" > "$output_dir/dependencies.txt"
 lockfile=""
 if [ -f "$project_root/app/gradle.lockfile" ]; then lockfile="$project_root/app/gradle.lockfile"; elif [ -f "$project_root/gradle.lockfile" ]; then lockfile="$project_root/gradle.lockfile"; fi
 args=(--gradle-home "$gradle_home" --output "$output_dir/dependency-inventory.json")

@@ -3,10 +3,12 @@ on:
   push:
     branches:
       - 'docs/as-002-autonomous-host-checkpoint'
+      - 'fix/as-003-04-08-fix01-build-chain'
     paths:
       - 'host/android-vault-lab/**'
       - '!host/android-vault-lab/README.md'
       - 'scripts/ci/**'
+      - 'scripts/dependency-inventory/**'
       - '.github/workflows/android-vault-lab.yml'
 permissions:
   contents: read
@@ -36,7 +38,7 @@ jobs:
           set -euo pipefail
           bash scripts/ci/install-gradle.sh
           "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
-          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-vault-lab --no-daemon --write-verification-metadata sha256 --write-locks :app:assembleDebug
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-vault-lab --no-daemon --dependency-verification=strict :app:assembleDebug
           apk=host/android-vault-lab/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
@@ -58,7 +60,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-vault-lab "$RUNNER_TEMP/astra-gradle-evidence"
+          bash scripts/dependency-inventory/collect.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-vault-lab "$RUNNER_TEMP/astra-gradle-evidence"
           mkdir -p "$RUNNER_TEMP/astra-gradle-upload"
           cp -a "$RUNNER_TEMP/astra-gradle-evidence/." "$RUNNER_TEMP/astra-gradle-upload/"
       - name: Upload Gradle dependency evidence
