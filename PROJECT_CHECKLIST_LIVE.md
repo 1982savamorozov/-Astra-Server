@@ -394,3 +394,16 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Six affected Gradle/Android/JVM workflows complete; inspect all per-root reports and artifacts.
 - [ ] Commit generated verification metadata and lockfiles only after artifact review; triage unresolved license metadata.
 - [ ] Independent re-review AS-R05..AS-R08 only. AS-R01..AS-R04 remain accepted; no merge/main/POCO/recovery/release.
+
+
+#### AS-003-04-08-FIX01 — six-root CI and dependency evidence accepted — 2026-12-19
+- [x] All six second-pass workflows at source commit `583107f9408895bc5c0ec2871541c1212d712fa2` completed SUCCESS: native 50470181282; Android SSH 50470181418; bound SSH 50470181355; Android crypto 50470181413; Android vault 50470181320; JVM SSH 50470181286.
+- [x] Downloaded and SHA-256 verified all six dependency-evidence archives against GitHub artifact digests; native APK artifact archive also verified.
+- [x] Inspected all per-root compile/runtime/unit-test reports, inventories, Gradle lockfiles and verification XML. XML parsed; six metadata roots contain 778, 471, 467, 547, 547 and 92 SHA-256 artifact hashes respectively.
+- [x] Committed all six Gradle verification-metadata.xml files and six lockfiles in `4b6a06a4eb0f80fe82e88572f73bd46c164a3c01`; verified Git blob IDs against the downloaded source files.
+- [x] One-shot artifact-commit workflow was removed after use; its first run's shallow-history guard failure was corrected with full-history checkout, second run passed and pushed the evidence commit.
+- [x] Native APK candidate SHA-256 `3050df5d3c6c410bf418a0c0d00498d57a2cebab07b9696924cb111fa7dd81aa`; package `com.atomgroup.astraserver`, min API 28, target API 36, v2 debug signature, debuggable, no INTERNET permission. Test APK only; not a release artifact.
+- [ ] Complete license triage. Cache inventory still flags missing POM declarations: native 74/461; crypto 69/273; vault 69/271; Android SSH 69/312; bound SSH 69/312; JVM SSH 1/48. These counts include build/plugin/cache-only modules and must not be interpreted as all being shipped dependencies.
+- [ ] Native app runtime graph includes `com.google.guava:listenablefuture:1.0` with no POM license declaration; unit-test graph includes `org.hamcrest:hamcrest-core:1.3` with no POM license declaration. Resolve from authoritative source or exclude/replace where appropriate.
+- [x] Crypto and both Android SSH graphs use JSch 2.28.9 and Bouncy Castle 1.87 with POM license declarations and embedded notices; JVM SSH uses JSch 2.28.9 with embedded notices. Vault app compile/runtime graphs are empty; its checks are scoped to isolated probe/test code.
+- [ ] Independent re-review AS-R05..AS-R08 only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO provisioning, recovery activation or release.

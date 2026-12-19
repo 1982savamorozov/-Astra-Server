@@ -73,7 +73,7 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "COLLECTOR_CONFIGURATION_FIX_COMMITTED_CI_RUNNING",
+    "status": "SIX_ROOT_CI_PASS_METADATA_AND_LOCKS_COMMITTED_LICENSE_TRIAGE_AND_AS_R05_R08_REVIEW_OPEN",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "PENDING_AS_R05_R08_SECOND_PASS_AND_LICENSE_TRIAGE",
-    "next": "Inspect six CI runs at 583107f9408895bc5c0ec2871541c1212d712fa2 and all evidence artifacts; commit generated verification metadata/lockfiles only after inspection; triage unresolved license metadata; independent AS-R05..AS-R08 review only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
+    "next": "Resolve native runtime/test POM license metadata and complete provenance/authenticity review; then independent re-review AS-R05..AS-R08 only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -726,7 +726,7 @@
       "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     },
     "build_chain_fix01": {
-      "status": "SOURCE_CHANGES_COMMITTED_FIRST_CI_PASS_SECOND_EVIDENCE_RUN_IN_PROGRESS",
+      "status": "SIX_CI_PASS_ARTIFACTS_REVIEWED_METADATA_AND_LOCKFILES_COMMITTED_LICENSE_TRIAGE_OPEN",
       "approved_by_owner": true,
       "approved_date": "2026-12-19",
       "branch": "docs/as-002-autonomous-host-checkpoint",
@@ -755,14 +755,14 @@
         "Added per-root Gradle dependency verification, resolved dependency graph and POM/license/embedded notice inventory evidence collection.",
         "Updated six Gradle 8.13 workflows to use the common pinned installer and collect evidence."
       ],
-      "ci": "NOT_RUN",
-      "generated_verification_metadata": "NOT_YET_COLLECTED",
-      "generated_lockfiles": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
+      "ci": "PASS_ALL_SIX_RUNS",
+      "generated_verification_metadata": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
+      "generated_lockfiles": "COMMITTED_4b6a06a4eb0f80fe82e88572f73bd46c164a3c01",
       "independent_review": "PENDING",
       "release": "HOLD",
-      "next": "Wait for six GitHub Actions runs at 752fc577aa239ff35cc15b33cc0a9a7859c18f3c. Verify per-configuration compile/runtime/test dependency reports for each of the six Gradle roots, confirm strict checksum rejection and no JSch/BC in product runtime classpath. Inspect artifacts, retain generated verification metadata/lockfiles, triage unresolved license metadata (initial inventories: native 74/461; Android labs 69 each; JVM SSH 1/48), then request independent review AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
+      "next": "Resolve native runtime/test POM license metadata and complete provenance/authenticity review; then independent re-review AS-R05..AS-R08 only. Preserve AS-R01..AS-R04 acceptance. No main merge, POCO, production, recovery or release.",
       "owner_approval": true,
-      "current_sha": "752fc577aa239ff35cc15b33cc0a9a7859c18f3c",
+      "current_sha": "583107f9408895bc5c0ec2871541c1212d712fa2",
       "first_ci_runs": {
         "50418811143": "PASS",
         "50418811368": "PASS",
@@ -772,18 +772,12 @@
         "50418811224": "PASS"
       },
       "second_ci_runs": {
-        "50418811143": "SUCCESS",
-        "50418811368": "SUCCESS",
-        "50418811264": "SUCCESS",
-        "50418811159": "SUCCESS",
-        "50418811173": "SUCCESS",
-        "50418811224": "SUCCESS",
-        "50425548790": "IN_PROGRESS",
-        "50425548823": "IN_PROGRESS",
-        "50425548843": "IN_PROGRESS",
-        "50425548864": "IN_PROGRESS",
-        "50425548875": "IN_PROGRESS",
-        "50425548888": "IN_PROGRESS"
+        "50470181282": "SUCCESS_NATIVE",
+        "50470181418": "SUCCESS_ANDROID_SSH",
+        "50470181355": "SUCCESS_ANDROID_BOUND_SSH",
+        "50470181413": "SUCCESS_ANDROID_CRYPTO",
+        "50470181320": "SUCCESS_ANDROID_VAULT",
+        "50470181286": "SUCCESS_JVM_SSH"
       },
       "evidence_collector_fix": "752fc577aa239ff35cc15b33cc0a9a7859c18f3c collects app-level debugCompileClasspath/debugRuntimeClasspath/test compile+runtime and JVM compile/runtime/test graphs; validation pending",
       "first_inventory_unresolved": {
@@ -812,19 +806,73 @@
           "unresolved_license_metadata": 1
         }
       },
-      "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY"
+      "generated_metadata": "PRESENT_IN_FIRST_CI_ARTIFACTS_NOT_YET_COMMITTED_TO_REPOSITORY",
+      "latest_branch_head": "142d144bc62d0c43d73264972483011e1a43aad3",
+      "artifact_sha256": {
+        "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
+        "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
+        "android_crypto": "sha256:813213bf7dfa6b134ae7fa718afebf3a16430e58f5c2d46f00f17220d0dd721f",
+        "android_vault": "sha256:4e45913a6cd3f81844a3cc3fa6a59448c709f2c962b4e9d821da8db2f15b811b",
+        "android_bound_ssh": "sha256:fd00906b0ad23a0eeb1711337890a20293f4b1fc97a456e6da1791e38a500161",
+        "android_ssh": "sha256:5c3e53f8b8c07153e2c39faaf112b31bc888216d80b68bc1fda23f6ecd47524c",
+        "jvm_ssh": "sha256:216ed0688240f650f59f5c50b50c1930c23c5dcbc04833459aa26bfb8562e7ec"
+      },
+      "artifact_review": "ALL_SIX_ARCHIVES_SHA256_MATCHED_GITHUB_DIGESTS; SIX_XML_FILES_PARSED; 12_REMOTE_GIT_BLOB_IDS_MATCH_LOCAL_SOURCE_FILES",
+      "license_inventory": {
+        "native": {
+          "modules": 461,
+          "unresolved_pom_license_metadata": 74,
+          "unresolved_runtime": "com.google.guava:listenablefuture:1.0",
+          "unresolved_test": "org.hamcrest:hamcrest-core:1.3"
+        },
+        "android_crypto": {
+          "modules": 273,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "JSch 2.28.9 + Bouncy Castle 1.87; POM licenses and embedded notices present"
+        },
+        "android_vault": {
+          "modules": 271,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "EMPTY_COMPILE_AND_RUNTIME_GRAPHS"
+        },
+        "android_ssh": {
+          "modules": 312,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "JSch 2.28.9 + Bouncy Castle 1.87; POM licenses and embedded notices present"
+        },
+        "android_bound_ssh": {
+          "modules": 312,
+          "unresolved_pom_license_metadata": 69,
+          "app_runtime": "JSch 2.28.9 + Bouncy Castle 1.87; POM licenses and embedded notices present"
+        },
+        "jvm_ssh": {
+          "modules": 48,
+          "unresolved_pom_license_metadata": 1,
+          "unresolved_module": "org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21 (marker POM only; no artifact)"
+        }
+      }
     },
     "current_sha": "583107f9408895bc5c0ec2871541c1212d712fa2",
-    "evidence_collector_fix": "583107f9408895bc5c0ec2871541c1212d712fa2 corrects AGP unit-test configuration names, accepts empty graphs, prints failure diagnostics; synthetic Android/JVM collector regression test passed in native CI preflight; six workflows pending",
+    "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_fix_commit": "583107f9408895bc5c0ec2871541c1212d712fa2",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
-      "50470181282": "IN_PROGRESS",
-      "50470181418": "IN_PROGRESS",
-      "50470181355": "IN_PROGRESS",
-      "50470181413": "IN_PROGRESS",
-      "50470181320": "IN_PROGRESS",
-      "50470181286": "IN_PROGRESS"
+      "50470181282": "SUCCESS_NATIVE",
+      "50470181418": "SUCCESS_ANDROID_SSH",
+      "50470181355": "SUCCESS_ANDROID_BOUND_SSH",
+      "50470181413": "SUCCESS_ANDROID_CRYPTO",
+      "50470181320": "SUCCESS_ANDROID_VAULT",
+      "50470181286": "SUCCESS_JVM_SSH"
+    },
+    "latest_branch_head": "142d144bc62d0c43d73264972483011e1a43aad3",
+    "artifact_sha256": {
+      "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
+      "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
+      "android_crypto": "sha256:813213bf7dfa6b134ae7fa718afebf3a16430e58f5c2d46f00f17220d0dd721f",
+      "android_vault": "sha256:4e45913a6cd3f81844a3cc3fa6a59448c709f2c962b4e9d821da8db2f15b811b",
+      "android_bound_ssh": "sha256:fd00906b0ad23a0eeb1711337890a20293f4b1fc97a456e6da1791e38a500161",
+      "android_ssh": "sha256:5c3e53f8b8c07153e2c39faaf112b31bc888216d80b68bc1fda23f6ecd47524c",
+      "jvm_ssh": "sha256:216ed0688240f650f59f5c50b50c1930c23c5dcbc04833459aa26bfb8562e7ec"
     }
   }
 }
