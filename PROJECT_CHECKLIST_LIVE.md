@@ -431,3 +431,6 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] Native test APK SHA-256 `bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc`; V2 signature verified; debug certificate; package `com.atomgroup.astraserver`; min API 28/target API 36; no INTERNET permission. APK not installed or released.
 - [x] PR #1 remains Draft/open, base `main` unchanged, no merge/release/POCO/recovery. Independent review requested from `1982savamorozov` for AS-R05..AS-R08; response pending.
 - [ ] Publisher provenance for JSch 2.28.9 and Bouncy Castle 1.87 remains HOLD: source tags are unsigned and vendor-published checksum/signature was not independently verified. Do not release until reviewer accepts the risk or stronger provenance is obtained.
+
+
+Documentation-only checkpoint: latest PR branch HEAD is `c2e9e51a11695658f47f08f79abc3867f15b6938`; final code candidate and all six accepted CI runs remain at `4c0026dc441f06ec793450c88ecf953d86c9a4f2`. PR #1 remains Draft/open, base `main` SHA `fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5`; reviewer `1982savamorozov` requested for AS-R05..AS-R08.
