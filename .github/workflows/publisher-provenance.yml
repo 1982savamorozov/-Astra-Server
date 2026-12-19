@@ -41,14 +41,18 @@ jobs:
           set -e
           cat bc-status.txt bc-gpg.txt
           echo "BC_GPG_EXIT=$bc_rc"
-          # The maintainer's GitHub account is identified by the upstream release.
-          # A keyserver lookup alone is NOT an identity trust anchor.
-          if fetch https://github.com/mwiede.gpg jsch-github-key.asc; then
-            if gpg --batch --with-colons --show-keys jsch-github-key.asc >jsch-key-info.txt; then
-              cat jsch-key-info.txt
-              gpg --batch --import jsch-github-key.asc
-            fi
+          # Full fingerprint independently corroborated by Gradle's trusted-key registry.
+          # The registry is downstream corroboration, not a publisher-owned key declaration.
+          fetch https://raw.githubusercontent.com/gradle/gradle/1fb6cae90790a286c73cbc179aae480c7ab59efc/gradle/verification-metadata.xml gradle-trust.xml
+          grep -F 'id="D4D4DEC73685B1A135E45E5C47933D17F199636B" group="com.github.mwiede" name="jsch"' gradle-trust.xml | tee jsch-trust-source.txt
+          fpr=D4D4DEC73685B1A135E45E5C47933D17F199636B
+          if ! fetch "https://keys.openpgp.org/vks/v1/by-fingerprint/$fpr" jsch-key.asc; then
+            fetch "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x$fpr" jsch-key.asc
           fi
+          gpg --batch --with-colons --show-keys jsch-key.asc >jsch-key-info.txt
+          cat jsch-key-info.txt
+          test "$(awk -F: '$1=="fpr"{print $10;exit}' jsch-key-info.txt)" = "$fpr"
+          gpg --batch --import jsch-key.asc
           gpg --batch --list-packets jsch-2.28.9.jar.asc >jsch-signature-packets.txt
           cat jsch-signature-packets.txt
           set +e
@@ -61,6 +65,9 @@ jobs:
           sha256sum *key.asc >> SHA256SUMS
           # Exit nonzero on any failed signature. Identity acceptance is a separate review.
           test "$bc_rc" = 0 && test "$j_rc" = 0
+          grep -F '[GNUPG:] VALIDSIG D4D4DEC73685B1A135E45E5C47933D17F199636B ' jsch-status.txt
+          grep -F '[GNUPG:] VALIDSIG 7B121B76A7ED6CE6E60AD51784E913A8E3A748C0 ' bc-status.txt
+          ! grep -E '^\[GNUPG:\] (BADSIG|ERRSIG|REVKEYSIG|EXPKEYSIG|EXPSIG|KEYREVOKED|KEYEXPIRED|SIGEXPIRED)' jsch-status.txt bc-status.txt
       - name: Preserve scoped public evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
