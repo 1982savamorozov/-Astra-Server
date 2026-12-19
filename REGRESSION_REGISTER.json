@@ -93,7 +93,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
+    "next": "Read native CI 50483062758 once complete; fix only material failures. After independent AS-R05..AS-R08 PASS, integrate existing loopback status SSH and bound credential components into native app. Preserve no-network offline state until reviewed transport is installed. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1070,7 +1070,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+    "current_sha": "82534b3c422e46187395be56993138f511b3797f",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
@@ -1221,6 +1221,21 @@
       "review": "AS-R05..AS-R08 pending",
       "release": "HOLD",
       "repeat": "Only on artifact change or justified new risk"
+    },
+    "linux_status_ui": {
+      "task": "AS-003-04-09-UI",
+      "source": "82534b3c422e46187395be56993138f511b3797f",
+      "base": "3b31057c44170ecdc77b9ab2b3b0ea4225077848",
+      "status": "IMPLEMENTED_NATIVE_CI_RUNNING",
+      "native_run": 50483062758,
+      "native_job": 155769121206,
+      "unit_tests": "10_NEW_TEST_METHODS_PENDING_CI",
+      "decoder": "UNCHANGED",
+      "dependencies": "UNCHANGED",
+      "freshness_ms": 60000,
+      "transport": "NOT_CONNECTED_PENDING_AS_R05_R08",
+      "device": "NOT_RUN",
+      "release": "HOLD"
     }
   },
   "latest_ci_runs": {
@@ -1231,7 +1246,7 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH"
   },
-  "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
-  "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+  "current_sha": "82534b3c422e46187395be56993138f511b3797f",
+  "latest_branch_head": "82534b3c422e46187395be56993138f511b3797f",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }

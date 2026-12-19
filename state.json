@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-08-PROVENANCE",
+  "task": "AS-003-04-09-UI",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "PROVENANCE_CRYPTOGRAPHIC_PASS_INDEPENDENT_REVIEW_PENDING",
+  "status": "IMPLEMENTED_NATIVE_CI_RUNNING",
   "release": "HOLD",
-  "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
+  "next": "Read native CI 50483062758 once complete; fix only material failures. After independent AS-R05..AS-R08 PASS, integrate existing loopback status SSH and bound credential components into native app. Preserve no-network offline state until reviewed transport is installed. No main, POCO, recovery, production or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -147,7 +147,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Independent AS-R05..AS-R08 review remains pending. In parallel prepare isolated read-only status integration plan using existing accepted contracts and lab boundaries; no product SSH/Vault import before applicable review, no device/recovery/production/main/release.",
+    "next": "Read native CI 50483062758 once complete; fix only material failures. After independent AS-R05..AS-R08 PASS, integrate existing loopback status SSH and bound credential components into native app. Preserve no-network offline state until reviewed transport is installed. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.4.21",
     "agp": "8.13.2",
@@ -1063,7 +1063,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+    "current_sha": "82534b3c422e46187395be56993138f511b3797f",
     "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
     "latest_ci_runs": {
       "50473634934": "PASS_NATIVE",
@@ -1214,10 +1214,25 @@
       "review": "AS-R05..AS-R08 pending",
       "release": "HOLD",
       "repeat": "Only on artifact change or justified new risk"
+    },
+    "linux_status_ui": {
+      "task": "AS-003-04-09-UI",
+      "source": "82534b3c422e46187395be56993138f511b3797f",
+      "base": "3b31057c44170ecdc77b9ab2b3b0ea4225077848",
+      "status": "IMPLEMENTED_NATIVE_CI_RUNNING",
+      "native_run": 50483062758,
+      "native_job": 155769121206,
+      "unit_tests": "10_NEW_TEST_METHODS_PENDING_CI",
+      "decoder": "UNCHANGED",
+      "dependencies": "UNCHANGED",
+      "freshness_ms": 60000,
+      "transport": "NOT_CONNECTED_PENDING_AS_R05_R08",
+      "device": "NOT_RUN",
+      "release": "HOLD"
     }
   },
   "last_completed_task": "AS-003-04-08-PROVENANCE",
-  "current_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+  "current_sha": "82534b3c422e46187395be56993138f511b3797f",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1227,7 +1242,7 @@
     "50473634968": "PASS_JVM_SSH"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+  "latest_branch_head": "82534b3c422e46187395be56993138f511b3797f",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1260,7 +1275,7 @@
     "draft": true,
     "merged": false,
     "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
-    "head_sha": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+    "head_sha": "82534b3c422e46187395be56993138f511b3797f",
     "reviewer_requested": "1982savamorozov"
   }
 }
