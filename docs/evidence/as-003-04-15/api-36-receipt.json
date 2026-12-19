@@ -55,5 +55,25 @@
     "Restore was staging-only; live restore is not authorized",
     "Full SSH/SFTP remains the next separate slice"
   ],
-  "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release."
+  "next": "Fix only the duplicated trailing shell fragment in host/native-management-integration/run-management-product.sh, retain one success marker followed by explicit exit 0, and run API 36 once more to verify the wrapper. Do not repeat accepted API 28 or JUnit 30/30. After the green workflow, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO, live restore or release.",
+  "wrapper_fix_commit": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+  "wrapper_validation": {
+    "status": "SUPPLEMENTAL_SUCCESS_NOT_NEW_ACCEPTANCE_GATE",
+    "run_id": 50501823680,
+    "job_id": 155826672665,
+    "source_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "workflow_conclusion": "SUCCESS",
+    "artifact_id": 17315566366,
+    "artifact_sha256": "60a61cc9d412949241d3c6f2a69250c54097ab5000056cc428f9ccebc396831d",
+    "manifest_entries_verified": 12,
+    "actual_product_ssh_operations": 22,
+    "operations_per_scope": 11,
+    "scopes": [
+      "termux",
+      "debian"
+    ],
+    "note": "Automatically triggered by the push that fixed the runner, before workflow_dispatch-only commit 496f69b. Supplementary green wrapper/runtime validation; not a new acceptance gate. Do not rerun."
+  },
+  "acceptance_status": "PASS_API28_API36_RUNTIME_SCOPED",
+  "next_task": "AS-003-04-16-SSH-SFTP"
 }
