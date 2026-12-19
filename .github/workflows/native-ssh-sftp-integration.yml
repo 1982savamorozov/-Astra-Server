@@ -1,0 +1,64 @@
+name: Astra Server AS-003-04-16 SSH/SFTP dependency qualification
+
+on:
+  push:
+    branches:
+      - 'feat/as-003-04-16-ssh-sftp-terminal'
+    paths:
+      - 'native-app/**'
+      - '.github/workflows/native-ssh-sftp-integration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: as-003-04-16-ssh-sftp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Install pinned Gradle 8.14.9 and Android SDK
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          sdkmanager="${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - name: Resolve termlib and qualify API 36 compile without changing SDK baseline
+        run: |
+          set -euo pipefail
+          gradle="$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+          "$gradle" -p native-app --no-daemon --write-locks --write-verification-metadata sha256 :app:lintDebug :app:assembleDebug
+          sdk="$ANDROID_HOME/build-tools/35.0.0"
+          apk=native-app/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          "$sdk/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -Fxq "sdkVersion:'28'" "$RUNNER_TEMP/badging.txt"
+          grep -Fxq "targetSdkVersion:'36'" "$RUNNER_TEMP/badging.txt"
+          "$sdk/apksigner" verify --verbose --print-certs "$apk" > "$RUNNER_TEMP/signature.txt"
+          mkdir -p "$RUNNER_TEMP/as-003-04-16-pins"
+          cp native-app/gradle/verification-metadata.xml "$RUNNER_TEMP/as-003-04-16-pins/"
+          cp native-app/app/gradle.lockfile "$RUNNER_TEMP/as-003-04-16-pins/"
+          cp "$apk" "$RUNNER_TEMP/as-003-04-16-pins/Astra-Server-API36-debug.apk"
+          cp "$RUNNER_TEMP/badging.txt" "$RUNNER_TEMP/as-003-04-16-pins/"
+          cp "$RUNNER_TEMP/signature.txt" "$RUNNER_TEMP/as-003-04-16-pins/"
+          (cd "$RUNNER_TEMP/as-003-04-16-pins" && sha256sum * > SHA256SUMS)
+          git status --short
+          git diff --stat -- native-app/gradle/verification-metadata.xml native-app/app/gradle.lockfile
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AS-003-04-16-DEPS-API36
+          path: ${{ runner.temp }}/as-003-04-16-pins/
+          if-no-files-found: error
+          retention-days: 7
