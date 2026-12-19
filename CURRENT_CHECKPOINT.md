@@ -304,3 +304,6 @@ The first isolated inventory run 50424163464 failed resolving the Kotlin plugin 
 A previous remediation report had an incorrect Gradle checksum value; the official binary-only ZIP checksum is corrected above and matches the installer script and inventory README. AS-R01..AS-R04 remain accepted and were not repeated.
 
 Next: independent review of AS-R05..AS-R08 at the final FIX01 candidate. PR #1 remains OPEN/DRAFT/NOT MERGED; no release.
+
+
+PR integration note (2026-12-19): PR #2 `https://github.com/1982savamorozov/-Astra-Server/pull/2` was opened as DRAFT from `fix/as-003-04-08-fix01-build-chain` into `docs/as-002-autonomous-host-checkpoint`, not main. Independent reviewer `1982savamorozov` (ID 318956676) was requested; review is pending. PR #1 remains OPEN/DRAFT/NOT MERGED. Do not merge PR #2 into the PR #1 working branch until independent review accepts AS-R05..AS-R08. Read-only dependency inventory run 50424452491 is still in progress at this checkpoint.

@@ -407,3 +407,11 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Complete current inventory workflow run 50424452491 and verify its artifact/source commit.
 - [ ] Obtain independent re-review of AS-R05..AS-R08 only; preserve AS-R01..AS-R04 acceptance.
 - [ ] Keep main merge, production, POCO, recovery and release on HOLD.
+
+
+### FIX01 integration PR
+- [x] Open draft PR #2 from `fix/as-003-04-08-fix01-build-chain` to `docs/as-002-autonomous-host-checkpoint`; it does not target main.
+- [x] Request independent reviewer `1982savamorozov` (ID 318956676).
+- [ ] Wait for independent review of AS-R05..AS-R08.
+- [ ] Do not merge PR #2 into the PR #1 working branch until review accepts the scope.
+- [ ] Complete read-only dependency inventory run 50424452491; review artifact and keep unresolved tooling licenses visible.

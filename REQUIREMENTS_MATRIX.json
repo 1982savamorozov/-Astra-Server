@@ -81,7 +81,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "PENDING_INDEPENDENT_REVIEW_AS_R05_R08",
-    "next": "AS-003-04-08-FIX01-REVIEW: obtain independent review of AS-R05..AS-R08 at the final FIX01 candidate. AS-R05..AS-R07 have strict CI and fail-closed negative-test evidence. AS-R08 has committed dependency verification metadata/locks and resolved dependency graphs; product dependencies have zero unresolved license entries, but 38 build-tooling dependency license attributions remain open. Do not merge main, use production/POCO, activate recovery or release.",
+    "next": "Await read-only dependency inventory workflow 50424452491; then obtain independent review on PR #2 of AS-R05..AS-R08. Do not merge PR #2 into the existing PR #1 branch until independent review accepts the changed scope. PR #1 remains open/draft; main, production, POCO, recovery and release remain HOLD.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -927,6 +927,19 @@
         "AS_R06": "FIXED_STRICT_CI_PASS",
         "AS_R07": "FIXED_FAIL_CLOSED_POSITIVE_AND_NEGATIVE_TESTS_PASS",
         "AS_R08": "PARTIAL_PROJECT_LICENSE_REVIEW_ZERO_TOOLING_LICENSE_REVIEW_38"
+      },
+      "integration_pr": {
+        "number": 2,
+        "url": "https://github.com/1982savamorozov/-Astra-Server/pull/2",
+        "state": "OPEN",
+        "draft": true,
+        "base": "docs/as-002-autonomous-host-checkpoint",
+        "head": "fix/as-003-04-08-fix01-build-chain",
+        "head_sha": "1e6e08ba5e5c62ab9b8f8cf2f78826d23af371b6",
+        "reviewer_requested": "1982savamorozov",
+        "reviewer_id": 318956676,
+        "review_status": "PENDING",
+        "main_merge": false
       }
     }
   }
