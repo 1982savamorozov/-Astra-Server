@@ -4,7 +4,7 @@
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
   "status": "MANAGEMENT_INTEGRATION_PASS",
   "release": "HOLD",
-  "next": "Start AS-003-04-16 SSH/SFTP design. Multiple profiles for local Termux, Debian AVF and remote servers; separate app-generated per-profile keys in Vault; host-key pinning; Tailscale-compatible endpoints; bounded SFTP. Do not import Termux private keys. Current AGENTS.md forbids arbitrary shell; do not implement interactive arbitrary-command terminal until the owner resolves that conflict. No main, POCO, production, live restore or release.",
+  "next": "AS-003-04-16 SSH/SFTP design; owner decision required on interactive arbitrary-command terminal because AGENTS.md forbids arbitrary shell. SFTP and typed SSH operations may proceed under existing policy. No main, POCO, production, live restore or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -1604,7 +1604,7 @@
       "server_deployed": false
     }
   },
-  "last_completed_task": "AS-003-04-15-MANAGEMENT-API36-RUNTIME-EVIDENCE",
+  "last_completed_task": "AS-003-04-15-MANAGEMENT-INTEGRATION",
   "current_sha": "496f69b22e5afc5ffbb368773618003850256eec",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
@@ -1621,7 +1621,7 @@
     "50501823680": "SUPPLEMENTAL_SUCCESS_WRAPPER_VALIDATION_NOT_NEW_ACCEPTANCE_GATE"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "496f69b22e5afc5ffbb368773618003850256eec",
+  "latest_branch_head": "8c7cf56622e39d55da3b45e160fe8a83f8100195",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
