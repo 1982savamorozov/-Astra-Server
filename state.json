@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-14-PRODUCT-SSH-RUNTIME",
+  "task": "AS-003-04-15-MANAGEMENT",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "PRODUCT_SSH_RUNTIME_CI_PENDING",
+  "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
   "release": "HOLD",
-  "next": "Check the new product integration CI once complete; fix only concrete failures. On PASS continue authorized service/log/backup operations reusing host/native/service.py, backup.py, guest.py; no arbitrary commands, real production/POCO or release.",
+  "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -27,7 +27,7 @@
     "release": "HOLD"
   },
   "review_gate": {
-    "status": "AS_R01_R08_SCOPED_PASS_PRODUCT_INTEGRATION_OPEN",
+    "status": "AS_R01_R08_SCOPED_PASS_PRODUCT_RUNTIME_PASS",
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
@@ -151,7 +151,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "PRODUCT_SSH_RUNTIME_CI_PENDING",
+    "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -159,7 +159,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Check the new product integration CI once complete; fix only concrete failures. On PASS continue authorized service/log/backup operations reusing host/native/service.py, backup.py, guest.py; no arbitrary commands, real production/POCO or release.",
+    "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
     "release": "HOLD",
     "kotlin": "2.4.21",
     "agp": "8.13.2",
@@ -1390,8 +1390,8 @@
       "declared_total": 26,
       "transport": "LOOPBACK_FIXED_STATUS_COMMAND",
       "device": "NOT_RUN",
-      "integrated_runtime": "NOT_RUN",
-      "next": "Check new native CI once complete; reconcile any actual dependency lock/packaging discrepancies without weakening strict verification. Then run targeted real integrated APK/Android emulator + restricted OpenSSH status and vault lifecycle tests using existing fixture (not the old lab APK). Verify product dependency/license inventory, scope isolation, host pin, explicit enrollment/deletion, and no secret leakage. Then authorized service/log/backup operations via existing host toolkit. No main, POCO, recovery, production or release.",
+      "integrated_runtime": "PASS_PRODUCT_ANDROID_API28_API36",
+      "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
       "source": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
       "run": 50491503545,
       "job": 155794922208,
@@ -1426,28 +1426,55 @@
     "product_runtime": {
       "task": "AS-003-04-14-PRODUCT-SSH-RUNTIME",
       "base": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PASS_PRODUCT_ANDROID_RUNTIME_SCOPED",
       "expected_checks_per_api": 16,
       "apis": [
         28,
         36
       ],
       "device": "NOT_RUN",
-      "next": "Check the new product integration CI once complete; fix only concrete failures. On PASS continue authorized service/log/backup operations reusing host/native/service.py, backup.py, guest.py; no arbitrary commands, real production/POCO or release."
+      "next": "Implement authorized service/log/backup/restore vertical slice reusing host/native/service.py, backup.py, guest.py and reviewed SSH/Vault. Separate management authorization from read-only status; allowlisted operations, bounded I/O, no arbitrary commands or live provisioning. Then SSH/SFTP and remaining approved features. No main, POCO, recovery activation, production or release.",
+      "source": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
+      "run": 50492951586,
+      "job": 155799447179,
+      "api_results": {
+        "28": {
+          "enroll": 5,
+          "connect": 5,
+          "revoked": 6,
+          "total": 16,
+          "result": "PASS"
+        },
+        "36": {
+          "enroll": 5,
+          "connect": 5,
+          "revoked": 6,
+          "total": 16,
+          "result": "PASS"
+        }
+      },
+      "apk_sha256": "bdfefab76725ff8f8368c5c3aa5a122da1456c1d1615a7fcb13c15f68b04b15b",
+      "instrumentation_apk_sha256": "56fdd35ce2c337a627fa77af0624c30ce09ab1c0a99f0676c56b283a9f6897cb",
+      "basis": "GitHub Actions primary job logs and successful job steps",
+      "server_receipt": "PASS_BOTH_APIS",
+      "cleanup": "PASS_BOTH_APIS",
+      "pins": "UNCHANGED_PASS",
+      "release": "HOLD"
     }
   },
-  "last_completed_task": "AS-003-04-13-PRODUCT-LOCAL-SSH-VAULT",
-  "current_sha": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
+  "last_completed_task": "AS-003-04-14-PRODUCT-SSH-RUNTIME",
+  "current_sha": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
   "latest_ci_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
     "50473634937": "PASS_ANDROID_CRYPTO",
     "50473634948": "PASS_ANDROID_SSH",
     "50473634964": "PASS_ANDROID_VAULT",
-    "50473634968": "PASS_JVM_SSH"
+    "50473634968": "PASS_JVM_SSH",
+    "50492951586": "PASS_PRODUCT_ANDROID_API28_API36"
   },
   "collector_regression_test": "PASS_FINAL_NATIVE_CI_PREFLIGHT",
-  "latest_branch_head": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
+  "latest_branch_head": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
   "inventory_v2_runs": {
     "50473634934": "PASS_NATIVE",
     "50473634928": "PASS_ANDROID_BOUND_SSH",
@@ -1468,7 +1495,7 @@
     "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
   },
   "independent_review": {
-    "status": "REQUESTED_PENDING",
+    "status": "SCOPED_PASS_AS_R05_R08",
     "reviewer": "1982savamorozov",
     "pr": 1,
     "scope": "AS-R05..AS-R08"
@@ -1480,7 +1507,7 @@
     "draft": true,
     "merged": false,
     "base_sha": "fe13c2e0aaac6f48a5b5bb429bbc5eb5960866d5",
-    "head_sha": "6b363cdffff9a14e876b5d5d85545bac63fb32a1",
+    "head_sha": "523694853bb11253a949cf3f2a1d0b7a60d4e6bd",
     "reviewer_requested": "1982savamorozov"
   }
 }
