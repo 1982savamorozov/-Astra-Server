@@ -20,7 +20,7 @@ on:
       - 'host/android-bound-ssh-lab/settings.gradle.kts'
       - 'host/android-vault-lab/build.gradle.kts'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: astra-dependency-inventory-fix01
   cancel-in-progress: false
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
           distribution: zulu
@@ -158,56 +158,11 @@ jobs:
           (base / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY
 
-      - name: Commit only generated dependency metadata and evidence to FIX01 branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          test "$GITHUB_REF_NAME" = "fix/as-003-04-08-fix01-build-chain"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git fetch origin "$GITHUB_REF_NAME"
-          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-
-          for root in \
-            native-app \
-            host/ssh-lab \
-            host/android-crypto-lab \
-            host/android-ssh-lab \
-            host/android-vault-lab \
-            host/android-bound-ssh-lab
-          do
-            if [ -f "$root/gradle/verification-metadata.xml" ]; then
-              git add -- "$root/gradle/verification-metadata.xml"
-            fi
-            while IFS= read -r -d '' lockfile; do
-              git add -- "$lockfile"
-            done < <(find "$root" -type f -name gradle.lockfile -print0)
-          done
-          git add -- docs/evidence/as-003-04-08-fix01/dependency-inventory/
-
-          while IFS= read -r path; do
-            case "$path" in
-              native-app/gradle/verification-metadata.xml|native-app/app/gradle.lockfile|\
-              host/ssh-lab/gradle/verification-metadata.xml|host/ssh-lab/gradle.lockfile|\
-              host/android-crypto-lab/gradle/verification-metadata.xml|host/android-crypto-lab/app/gradle.lockfile|\
-              host/android-ssh-lab/gradle/verification-metadata.xml|host/android-ssh-lab/app/gradle.lockfile|\
-              host/android-vault-lab/gradle/verification-metadata.xml|host/android-vault-lab/app/gradle.lockfile|\
-              host/android-bound-ssh-lab/gradle/verification-metadata.xml|host/android-bound-ssh-lab/app/gradle.lockfile|\
-              docs/evidence/as-003-04-08-fix01/dependency-inventory/*)
-                ;;
-              *)
-                echo "UNEXPECTED_STAGED_PATH=$path" >&2
-                exit 1
-                ;;
-            esac
-          done < <(git diff --cached --name-only)
-
-          if git diff --cached --quiet; then
-            echo "DEPENDENCY_METADATA_ALREADY_CURRENT"
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "AS-003: record complete dependency verification and license inventory"
-          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+      - name: Upload generated dependency metadata and inventory for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-FIX01-DEPENDENCY-INVENTORY
+          path: docs/evidence/as-003-04-08-fix01/dependency-inventory/
+          if-no-files-found: error
+          retention-days: 14
