@@ -73,7 +73,7 @@
     "history_rewrite": "NOT_AUTHORIZED"
   },
   "AS003": {
-    "status": "FINAL_SIX_CI_PASS_PROVENANCE_CRYPTOGRAPHIC_PASS_INDEPENDENT_REVIEW_PENDING",
+    "status": "HOLD_INDEPENDENT_REVIEW_BEFORE_PRODUCT_TRANSPORT",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -87,7 +87,7 @@
       "scope": "AS-R05..AS-R08",
       "requested": true
     },
-    "next": "Check the new native CI once complete; fix only material failures. Once AS-R05..AS-R08 independent PASS is recorded, integrate existing reviewed bound SSH/Vault transport and actual Linux status. No main, POCO, recovery, production or release.",
+    "next": "STOP_AT_INDEPENDENT_REVIEW_GATE: owner directed no filler tasks or repeated polling. Await actual scoped AS-R05..AS-R08 review from 1982savamorozov on PR #1. On PASS, integrate existing bound SSH/Vault and authenticated Linux status; on findings, fix only scoped defects. Reuse host/native/service.py, backup.py, guest.py for subsequent authorized management features; no arbitrary commands or unreviewed privilege changes. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1003,7 +1003,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+    "current_sha": "69df0024621eae8e0956fea9c3390414fd1d1178",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_fix_commit": "583107f9408895bc5c0ec2871541c1212d712fa2",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
@@ -1015,7 +1015,7 @@
       "50473634964": "PASS_ANDROID_VAULT",
       "50473634968": "PASS_JVM_SSH"
     },
-    "latest_branch_head": "57e807098377d620f03d1ce6d04b42d6ed4db856",
+    "latest_branch_head": "69df0024621eae8e0956fea9c3390414fd1d1178",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1257,13 +1257,37 @@
     "host_telemetry": {
       "task": "AS-003-04-12-HOST-TELEMETRY",
       "base": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
-      "status": "IMPLEMENTED_CI_PENDING",
+      "status": "PASS_NATIVE_CI_SCOPED",
       "new_test_methods": 4,
       "declared_total": 23,
       "permissions": "UNCHANGED",
       "dependencies": "UNCHANGED",
       "device": "NOT_RUN",
-      "next": "Check the new native CI once complete; fix only material failures. Once AS-R05..AS-R08 independent PASS is recorded, integrate existing reviewed bound SSH/Vault transport and actual Linux status. No main, POCO, recovery, production or release."
+      "next": "STOP_AT_INDEPENDENT_REVIEW_GATE: owner directed no filler tasks or repeated polling. Await actual scoped AS-R05..AS-R08 review from 1982savamorozov on PR #1. On PASS, integrate existing bound SSH/Vault and authenticated Linux status; on findings, fix only scoped defects. Reuse host/native/service.py, backup.py, guest.py for subsequent authorized management features; no arbitrary commands or unreviewed privilege changes. No main, POCO, recovery, production or release.",
+      "source": "69df0024621eae8e0956fea9c3390414fd1d1178",
+      "run": 50489729189,
+      "job": 155789510925,
+      "junit": {
+        "tests": 23,
+        "passed": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "suites": {
+          "HostMetricsTest": 1,
+          "HostTelemetryTest": 4,
+          "LinuxStatusStateTest": 12,
+          "LinuxStatusTest": 1,
+          "LocalStatusEndpointTest": 5
+        },
+        "basis": "CI JUnit XML summary"
+      },
+      "apk_artifact": 17310318069,
+      "apk_archive_sha256": "a850fa6b7de734d082792f1e25381fbf6bb9f0f4d64ba6c62b48cdb58a479ee5",
+      "dependency_artifact": 17309679463,
+      "dependency_archive_sha256": "f0f47c325e983e8bcca97ad72e8826e12c9afd0cf0eb3a0f324641f44b8fbefe",
+      "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
+      "release": "HOLD"
     }
   },
   "latest_ci_runs": {
@@ -1274,7 +1298,7 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH"
   },
-  "current_sha": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
-  "latest_branch_head": "b9f3cdfd264cec53e5b80b6a2f1e1c116616cabe",
+  "current_sha": "69df0024621eae8e0956fea9c3390414fd1d1178",
+  "latest_branch_head": "69df0024621eae8e0956fea9c3390414fd1d1178",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }
