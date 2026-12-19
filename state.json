@@ -1,10 +1,10 @@
 {
   "project": "Astra Server",
-  "task": "AS-003-04-08A",
+  "task": "AS-003-04-08-FIX01",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "AS_003_04_08A_REQUEST_CHANGES_BUILD_CHAIN_REMEDIATION_PENDING",
+  "status": "AS_003_04_08_FIX01_IN_PROGRESS",
   "release": "HOLD",
-  "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.",
+  "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -27,7 +27,7 @@
     "release": "HOLD"
   },
   "review_gate": {
-    "status": "HOLD_AS_R05_R08_BUILD_CHAIN_REMEDIATION",
+    "status": "HOLD_AS_R05_R08_FIX01_VALIDATION_PENDING",
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
@@ -105,20 +105,21 @@
       "release": "HOLD",
       "proposed_remediation": {
         "gradle": "8.14.9",
-        "gradle_distribution_sha256": "4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788",
+        "gradle_distribution_sha256": "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff",
+        "gradle_distribution": "binary-only ZIP",
         "agp": "8.13.2_KEEP_PENDING_COMPATIBILITY_TEST",
         "kotlin_gradle_plugin": "2.4.21",
         "compose_compiler_plugin": "2.4.21",
         "r8": "9.1.31",
         "r8_override_required_reason": "Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embeds R8 8.13.19",
-        "status": "PROPOSED_NOT_APPLIED_PENDING_OWNER_APPROVAL"
+        "status": "PROPOSED_NOT_APPLIED_AT_REVIEW_TIME"
       },
-      "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release."
+      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     }
   },
   "documentation_continuity": {
-    "status": "AS_003_04_08A_REPORT_RECORDED_OWNER_SUPPLIED",
-    "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.",
+    "status": "AS_003_04_08_FIX01_PROGRESS_RECORDED",
+    "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
     "release_documentation_review": "PENDING",
     "history_rewrite": "NOT_AUTHORIZED"
   },
@@ -132,7 +133,7 @@
     "independent_review": "HOLD"
   },
   "AS003": {
-    "status": "NATIVE_APP_BATTERY_STATIC_PASS_BUILD_CHAIN_REQUEST_CHANGES",
+    "status": "BUILD_CHAIN_REMEDIATION_IN_PROGRESS",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -140,7 +141,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "REQUEST_CHANGES_AS_R05_R08_BUILD_CHAIN_REMEDIATION_REQUIRED",
-    "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.",
+    "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -773,15 +774,53 @@
       "release": "HOLD",
       "proposed_remediation": {
         "gradle": "8.14.9",
-        "gradle_distribution_sha256": "4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788",
+        "gradle_distribution_sha256": "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff",
+        "gradle_distribution": "binary-only ZIP",
         "agp": "8.13.2_KEEP_PENDING_COMPATIBILITY_TEST",
         "kotlin_gradle_plugin": "2.4.21",
         "compose_compiler_plugin": "2.4.21",
         "r8": "9.1.31",
         "r8_override_required_reason": "Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embeds R8 8.13.19",
-        "status": "PROPOSED_NOT_APPLIED_PENDING_OWNER_APPROVAL"
+        "status": "PROPOSED_NOT_APPLIED_AT_REVIEW_TIME"
       },
-      "next": "AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release."
+      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
+    },
+    "build_chain_fix01": {
+      "status": "SOURCE_CHANGES_PREPARED_CI_NOT_RUN",
+      "approved_by_owner": true,
+      "approved_date": "2026-12-19",
+      "branch": "fix/as-003-04-08-fix01-build-chain",
+      "base_sha": "c77c08f7faa865b1feb7cc5f21264a034b5b08bb",
+      "intended_target_branch": "docs/as-002-autonomous-host-checkpoint",
+      "gradle": {
+        "version": "8.14.9",
+        "distribution": "binary-only ZIP",
+        "official_sha256": "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff",
+        "source": "https://gradle.org/release-checksums/"
+      },
+      "android_toolchain": {
+        "agp": "8.13.2",
+        "kotlin_gradle_plugin": "2.4.21",
+        "compose_compiler_plugin": "2.4.21",
+        "r8_override": "9.1.31",
+        "compatibility": "official Kotlin compatibility table supports KGP 2.4.20–2.4.21 with Gradle 7.6.3–9.7.0 and AGP 8.5.2–9.3.1; AGP 8.13.2 is within this range"
+      },
+      "source_changes": [
+        "Centralized checksum-verified Gradle 8.14.9 installer and fail-closed checksum-mismatch test.",
+        "Added a synthetic local-Maven negative test proving Gradle dependency verification rejects a tampered JAR.",
+        "Upgraded Kotlin Gradle/Compose plugins in native app and Kotlin lab roots to 2.4.21.",
+        "Added official R8 9.1.31 override to Android roots using Kotlin 2.4.",
+        "Enforced existing JSch and Bouncy Castle SHA-256 pins in Android Crypto and JVM SSH labs.",
+        "Enabled Gradle dependency locking for all six build roots.",
+        "Added per-root Gradle dependency verification, resolved dependency graph and POM/license/embedded notice inventory evidence collection.",
+        "Updated six Gradle 8.13 workflows to use the common pinned installer and collect evidence."
+      ],
+      "ci": "NOT_RUN",
+      "generated_verification_metadata": "NOT_YET_COLLECTED",
+      "generated_lockfiles": "NOT_YET_COLLECTED",
+      "independent_review": "PENDING",
+      "release": "HOLD",
+      "next": "Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release."
     }
   },
   "last_completed_task": "AS-003-04-08A"

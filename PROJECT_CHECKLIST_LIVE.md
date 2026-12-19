@@ -345,9 +345,24 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] AS-R08: generate dependency verification metadata, locks, resolved product/test/lab graphs and full license/NOTICE inventory.
 - [ ] Obtain independent re-review of AS-R05–AS-R08 only; preserve AS-R01–AS-R04 acceptance.
 
-### AS-003-04-08-FIX01 — build-chain remediation (pending owner approval)
+### AS-003-04-08-FIX01 — build-chain remediation (owner-approved, in progress)
 - [ ] Apply the proposed Gradle 8.14.9 / KGP 2.4.21 / Compose 2.4.21 / R8 9.1.31 compatibility set; retain AGP 8.13.2 unless actual checks demonstrate a blocker.
 - [ ] Enforce JSch/BC digest checks in Android Crypto and JVM SSH labs.
 - [ ] Produce complete dependency verification, resolved classpath, lock and license/notice evidence for each separate Gradle build root.
 - [ ] Run only materially affected checks and obtain independent re-review; do not repeat accepted AS-R01–AS-R04 suites.
 - [ ] Do not merge main, use production/POCO, activate recovery or release.
+
+
+#### FIX01 execution record — 2026-12-19
+- [x] Owner approval received; scoped fix branch created from exact base `c77c08f7faa865b1feb7cc5f21264a034b5b08bb`.
+- [x] Corrected Gradle 8.14.9 binary ZIP SHA-256 to official value `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`; previous recorded value was erroneous and is superseded.
+- [x] Added shared installer with fail-closed checksum verification and a checksum-mismatch test.
+- [x] Added synthetic local-Maven negative test for Gradle dependency-verification rejection of a tampered artifact.
+- [x] Updated Kotlin plugin versions to 2.4.21 and added R8 9.1.31 override to the three Android/Kotlin build roots.
+- [x] Added fail-closed JSch/BC digest checks in Android Crypto and JVM SSH lab builds.
+- [x] Enabled dependency locking and CI collection of verification metadata, lockfiles, dependency graphs and license/notice metadata across six Gradle roots.
+- [ ] Commit source changes and synchronize the scoped candidate to the existing PR branch.
+- [ ] Run affected Gradle builds, lint, APK identity/signature checks and existing isolated Android/JVM runtime suites.
+- [ ] Collect and review generated dependency verification metadata, lockfiles, full dependency graphs and license/NOTICE inventory.
+- [ ] Independently re-review AS-R05..AS-R08 only; preserve AS-R01..AS-R04 scoped acceptance.
+- [ ] Keep main merge, production, POCO, recovery and release HOLD.

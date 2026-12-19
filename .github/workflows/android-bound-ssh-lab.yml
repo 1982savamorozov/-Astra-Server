@@ -13,6 +13,7 @@ on:
       - 'host/android-vault-lab/app/src/main/java/com/atomgroup/astraserver/vaultlab/VaultStore.java'
       - 'host/native/status_snapshot.py'
       - 'native-app/app/src/main/java/com/atomgroup/astraserver/LinuxStatus.kt'
+      - 'scripts/ci/**'
       - '.github/workflows/android-bound-ssh-lab.yml'
 permissions:
   contents: read
@@ -39,12 +40,10 @@ jobs:
       - name: Build separate SSH probe
         run: |
           set -euo pipefail
-          curl --proto '=https' --tlsv1.2 --fail --location --retry 2 -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.13-bin.zip
-          echo "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78  $RUNNER_TEMP/gradle.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          bash scripts/ci/install-gradle.sh
           "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
           bash host/android-bound-ssh-lab/stage-sources.sh
-          "$RUNNER_TEMP/gradle-8.13/bin/gradle" -p host/android-bound-ssh-lab --no-daemon :app:assembleDebug
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-bound-ssh-lab --no-daemon --write-verification-metadata sha256 --write-locks :app:assembleDebug
           apk=host/android-bound-ssh-lab/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
@@ -77,3 +76,18 @@ jobs:
       - name: Android API 36 runtime
         run: >-
           bash host/android-bound-ssh-lab/run-bound-ssh.sh 36 host/android-bound-ssh-lab/app/build/outputs/apk/debug/app-debug.apk "$(cat "$RUNNER_TEMP/astra-bound-ssh-image")"
+      - name: Collect Gradle dependency and license evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-bound-ssh-lab "$RUNNER_TEMP/astra-gradle-evidence"
+          mkdir -p "$RUNNER_TEMP/astra-gradle-upload"
+          cp -a "$RUNNER_TEMP/astra-gradle-evidence/." "$RUNNER_TEMP/astra-gradle-upload/"
+      - name: Upload Gradle dependency evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-DEPENDENCY-EVIDENCE-android-bound-ssh-lab
+          path: ${{ runner.temp }}/astra-gradle-upload/
+          if-no-files-found: warn
+          retention-days: 7

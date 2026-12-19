@@ -41,7 +41,7 @@ Six workflows use Gradle 8.13:
 - `.github/workflows/ssh-lab.yml`
 
 Official Gradle 8.13 release notes enumerate 12 published security advisories, including critical and high severity issues. The proposed remediation is Gradle 8.14.9, with its distribution SHA-256 independently copied from Gradle's official checksum page:
-`4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788`.
+`a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`.
 
 ### AS-R06 — P2: Kotlin Gradle Plugin 2.3.10
 
@@ -97,3 +97,12 @@ No runtime code, workflow, build setting, dependency, GitHub review, CI run, POC
 Next: `AS-003-04-08-FIX01` — remediate AS-R05–AS-R08 in a scoped development branch, then request independent review of only the changed files and new evidence. No repeat of AS-R01–AS-R04 or already accepted runtime suites without a material cause.
 
 **Owner approval is still required before changing the build-toolchain/workflow security settings.**
+
+
+## Correction — Gradle 8.14.9 checksum (2026-12-19)
+
+The earlier proposed remediation text in this report/checkpoint mistakenly recorded `4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788`. That was not the official Gradle 8.14.9 binary distribution checksum. The official Gradle release-checksum page lists the binary-only ZIP SHA-256 as `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`; the complete distribution and wrapper JAR have separate values. The FIX01 implementation uses only the corrected binary-only checksum. This correction supersedes the erroneous value above.
+
+## FIX01 execution status
+
+Owner approval was received on 2026-12-19. A scoped branch `fix/as-003-04-08-fix01-build-chain` was created from `c77c08f7faa865b1feb7cc5f21264a034b5b08bb`. Source changes are being prepared for Gradle 8.14.9, KGP/Compose 2.4.21, R8 9.1.31, digest enforcement and dependency evidence. CI and generated metadata are not yet verified. No main merge, production, POCO, recovery or release.

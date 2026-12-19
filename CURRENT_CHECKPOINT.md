@@ -253,4 +253,17 @@ Follow-up compatibility check: Kotlin 2.4 requires R8 >=9.1.29; AGP 8.13.2 embed
 
 No runtime code, workflow, build setting, dependency, CI run, GitHub review, POCO, recovery, production or release was changed for this review. Main/release/recovery remain HOLD.
 
-Next: AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.
+Next: AS-003-04-08-FIX01: remediate AS-R05..AS-R08 in a scoped development branch. Proposed minimum toolchain: Gradle 8.14.9 (official SHA-256 a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff), keep AGP 8.13.2, upgrade KGP and Compose Compiler to 2.4.21, and override R8 to 9.1.31 for Kotlin 2.4 metadata. Enforce existing JSch/BC SHA-256 pins in the two incomplete labs. Generate Gradle dependency verification metadata, locks, resolved product/test classpaths and a complete license/notice inventory. No runtime architecture changes, no main merge, production, POCO, recovery or release.
+
+
+### AS-003-04-08-FIX01 — owner-approved build-chain remediation started (2026-12-19)
+
+Owner approval received on 2026-12-19. Created scoped branch `fix/as-003-04-08-fix01-build-chain` from current reviewed working-branch HEAD `c77c08f7faa865b1feb7cc5f21264a034b5b08bb`. The existing PR #1 and `main` remain untouched until the scoped changes are ready for validation.
+
+**Checksum correction:** the previous review/checkpoint text mistakenly recorded Gradle 8.14.9 SHA-256 `4159b938ec734a8388ce03f52aa8f3c7ed0d31f5438622545de4f83a89b79788`. This value is not the official checksum. Gradle's official release-checksum page lists the binary-only ZIP SHA-256 as `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`. The implementation pins the corrected official value. The complete distribution has a different checksum and is not used.
+
+Implementation prepared: common fail-closed Gradle 8.14.9 installer and checksum-negative test; synthetic local-Maven test proving Gradle dependency verification rejects a tampered artifact; KGP/Compose 2.4.21; R8 9.1.31 override for Kotlin 2.4 Android roots while retaining AGP 8.13.2; JSch/BC digest enforcement; dependency locking in six build roots; CI collection of Gradle verification metadata, lockfiles, dependency graphs and license/notice inventory. Exact source changes are committed on the scoped branch before CI is triggered.
+
+No CI result is claimed yet. Generated verification metadata/lockfiles and full resolved dependency inventories are pending Actions evidence. AS-R01..AS-R04 remain accepted and will not be rerun absent material cause. No production, POCO, recovery, main merge or release action.
+
+Next: Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.
