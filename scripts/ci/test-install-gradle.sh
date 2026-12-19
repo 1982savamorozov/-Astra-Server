@@ -59,4 +59,19 @@ fi
 test ! -e "$tmp/failure/gradle-8.14.9/bin/gradle"
 grep -Fq 'FAILED' "$tmp/failure.log"
 
+cat > "$tmp/success/gradle-8.14.9/bin/gradle.real" <<'MOCK'
+#!/usr/bin/env bash
+set -euo pipefail
+if [ ! -e "$MOCK_RETRY_STATE" ]; then
+  : > "$MOCK_RETRY_STATE"
+  echo "Received status code 429 from server: Too Many Requests" >&2
+  exit 1
+fi
+echo GRADLE_RETRY_WRAPPER_PASS
+MOCK
+chmod +x "$tmp/success/gradle-8.14.9/bin/gradle.real"
+MOCK_RETRY_STATE="$tmp/retry-state" "$tmp/success/gradle-8.14.9/bin/gradle" --version > "$tmp/retry.log" 2>&1
+grep -Fq 'GRADLE_TRANSIENT_429_RETRY attempt=1/3' "$tmp/retry.log"
+grep -Fq 'GRADLE_RETRY_WRAPPER_PASS' "$tmp/retry.log"
+
 echo GRADLE_INSTALLER_TEST_PASS

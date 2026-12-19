@@ -25,4 +25,31 @@ printf '%s\n' "$version_output" | grep -Fqx "Gradle $GRADLE_VERSION" || {
   exit 1
 }
 
+mv "$gradle" "$distribution/bin/gradle.real"
+cat > "$gradle" <<'WRAPPER'
+#!/usr/bin/env bash
+set -euo pipefail
+real="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)/gradle.real"
+tmp="$(mktemp)"
+trap 'rm -f -- "$tmp"' EXIT
+attempt=1
+while true; do
+  if "$real" "$@" >"$tmp" 2>&1; then
+    cat "$tmp"
+    exit 0
+  else
+    status=$?
+  fi
+  cat "$tmp"
+  if [ "$attempt" -ge 3 ] || ! grep -Eiq '429 Too Many Requests|status code 429|HTTP 429' "$tmp"; then
+    exit "$status"
+  fi
+  delay=$((attempt * 15))
+  printf 'GRADLE_TRANSIENT_429_RETRY attempt=%s/3 delay_seconds=%s\n' "$attempt" "$delay" >&2
+  sleep "$delay"
+  attempt=$((attempt + 1))
+done
+WRAPPER
+chmod +x "$gradle"
+
 printf 'GRADLE_INSTALL_PASS version=%s sha256=%s\n' "$GRADLE_VERSION" "$GRADLE_SHA256"
