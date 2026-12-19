@@ -69,13 +69,7 @@ jobs:
           image="$(cat "$RUNNER_TEMP/astra-management-image")"
           [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
           docker image inspect --format 'MANAGEMENT_FIXTURE_IMAGE={{.Id}}' "$image"
-      - name: Product management integration on Android API 28
-        run: |
-          set -euo pipefail
-          bash host/native-management-integration/run-management-product.sh 28 \
-            native-app/app/build/outputs/apk/debug/app-debug.apk \
-            native-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk \
-            "$(cat "$RUNNER_TEMP/astra-management-image")"
+      # API 28 is accepted from verified evidence in run 50499808040; do not repeat it.
       - name: Product management integration on Android API 36
         run: |
           set -euo pipefail

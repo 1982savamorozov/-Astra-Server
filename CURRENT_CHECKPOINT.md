@@ -398,3 +398,12 @@ The actual native APK uses its Android Keystore Vault, purpose-separated status/
 All keys are ephemeral; Android private keys remain in the emulator Keystore. Only public keys are installed into the disposable fixture. No private keys, host pins, raw SSH logs, backup contents or personal/device data are uploaded. Main source, dependency pins and Android permissions remain unchanged. The workflow builds only the app and instrumentation APKs needed for this new integration test; it does not rerun the accepted JUnit suite. Actual runtime remains NOT_RUN until the workflow finishes. Physical device, POCO, deployment, live restore and release remain HOLD.
 
 Next: inspect the single integration workflow result and sanitized evidence once complete. Fix only reproducible defects; on PASS proceed to the separately authorized SSH/SFTP slice. No main, production or POCO.
+
+
+
+## AS-003-04-15 — API 28 integration evidence verified
+GitHub Actions run [50499808040](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50499808040), source `6ac0499a9c331d66b41dda150d7296feae048ed8`, artifact ID `17314427268`. Downloaded archive SHA-256 `0e0ac825155fd3d90cbc25b3b418f070ce4ca94b47ba2fa267f97a1a0df7c206`; all 12 entries in EVIDENCE-SHA256.txt independently verified. APK hashes: app `da3d746652fbd4b2652f67b0db19b8a9ce99af3e7268d02f78e5b907cf53296d`, instrumentation `2f3945a373351cded5962d07880461476ef0dd55bd58576278227a3c71d82ef9`.
+
+API 28 phase receipts: enrollment 8/8; management operations 20/20 (10 per Termux/Debian scope); restore staging 2/2; key/scope/account denials 6/6; forced-command, shell and SFTP denials PASS; server deadline 20,487 ms with process-group cleanup PASS; Android 16 KiB output cap PASS; Vault deletion, app uninstall, fixture and emulator cleanup PASS. 22 actual product JSch operations (11 per scope). The artifact JSON records all final cleanup checks PASS. The workflow job nevertheless ended with exit 2 after emitting `MANAGEMENT_INTEGRATION_PASS api=28`; this was a shell cleanup-trap status defect, not an app/test failure. Sanitized durable receipt committed at `docs/evidence/as-003-04-15/api-28-receipt.json`; full logs remain in the GitHub Actions artifact.
+
+API 28 is accepted from verified phase receipts; it will not be rerun. The cleanup trap is corrected and the next workflow executes API 36 only. API 36 is the sole remaining integration gate before SSH/SFTP. Release HOLD; no main, production or POCO.

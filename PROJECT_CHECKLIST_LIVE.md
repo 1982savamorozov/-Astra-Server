@@ -517,3 +517,8 @@ Reused service.run_bounded and existing worker configuration/schedule/backup.py/
 
 - [ ] Fix the negative SSH fixture key parser (ignore optional ssh-keygen comment), correct evidence digest generation and rerun the incomplete integration workflow.
 - [ ] Complete API 28/36 forced-command denials, timeout/process cleanup, 16 KiB output-cap and final Vault/app cleanup before accepting AS-003-04-15.
+
+
+- [x] API 28 product integration evidence verified: 22 SSH operations, 8/8 enrollment, 20/20 operations, 2/2 restore, 6/6 isolation denials, timeout/output-cap and cleanup PASS. Evidence receipt: `docs/evidence/as-003-04-15/api-28-receipt.json`; GitHub Actions artifact 17314427268.
+- [ ] Run only API 36 with corrected cleanup wrapper. Do not repeat accepted API 28 or JUnit 30/30.
+- [ ] After API 36 PASS, close AS-003-04-15 and proceed to SSH/SFTP.

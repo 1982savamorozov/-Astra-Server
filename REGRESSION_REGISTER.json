@@ -79,7 +79,7 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "MANAGEMENT_INTEGRATION_HARNESS_FIX_PENDING",
+    "status": "MANAGEMENT_API28_PASS_API36_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
@@ -87,7 +87,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Rerun the incomplete management integration workflow once after the test-harness-only fixes. On complete PASS for API 28 and 36, proceed to SSH/SFTP. No main, production, POCO or release.",
+    "next": "Run the API 36 management integration only with the corrected cleanup wrapper; do not repeat accepted API 28 or JUnit 30/30. On API 36 PASS, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1064,7 +1064,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
+    "current_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
@@ -1075,9 +1075,10 @@
       "50473634964": "PASS_ANDROID_VAULT",
       "50473634968": "PASS_JVM_SSH",
       "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
-      "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2"
+      "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
+      "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING"
     },
-    "latest_branch_head": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
+    "latest_branch_head": "6ac0499a9c331d66b41dda150d7296feae048ed8",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1454,21 +1455,21 @@
     },
     "management": {
       "task": "AS-003-04-15-MANAGEMENT",
-      "base": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
-      "status": "BUILD_PASS_API28_PARTIAL_HARNESS_FIX_PENDING",
+      "base": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+      "status": "API28_PASS_API36_CI_PENDING",
       "operations": 11,
       "host_tests_declared": 6,
       "new_junit_methods": 4,
       "junit_declared_total": 30,
       "auth": "SEPARATE_SCOPE_AND_PURPOSE_BOUND_VAULT",
       "server": "FIXTURE_ONLY_NOT_DEPLOYED",
-      "runtime": "PARTIAL_API28",
+      "runtime": "API28_PASS_API36_PENDING",
       "device": "NOT_RUN",
       "live_restore": "NOT_AUTHORIZED",
-      "ssh_sftp": "NEXT_AFTER_FULL_INTEGRATION_PASS",
+      "ssh_sftp": "NEXT_AFTER_API36_PASS",
       "dependencies": "UNCHANGED",
       "permissions": "UNCHANGED",
-      "next": "Rerun the incomplete management integration workflow once after the test-harness-only fixes. On complete PASS for API 28 and 36, proceed to SSH/SFTP. No main, production, POCO or release.",
+      "next": "Run the API 36 management integration only with the corrected cleanup wrapper; do not repeat accepted API 28 or JUnit 30/30. On API 36 PASS, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO or release.",
       "build": {
         "run": 50494899276,
         "source_sha": "b8d13a9bc90aae7c6632a5805da5c56331747e9d",
@@ -1494,64 +1495,47 @@
         "verified_by_owner": true
       },
       "integration": {
-        "status": "API28_PARTIAL_HARNESS_FIX_PENDING",
-        "run": 50498652751,
-        "attempts": 2,
-        "plugin_resolution": {
-          "attempt1": "TRANSIENT_RESOLUTION_FAILURE",
-          "attempt2": "PASS_WITHOUT_VERSION_CHANGE"
-        },
-        "build": {
-          "apk": "PASS",
-          "instrumentation_apk": "PASS",
-          "ui_confirmation_contract": "PASS"
-        },
-        "fixture": {
-          "openssh": "STARTED",
-          "runit": "STARTED",
-          "container_cleanup": "PASS"
-        },
+        "status": "API28_PASS_API36_PENDING",
         "api28": {
-          "enroll": {
-            "passed": 8,
-            "total": 8
-          },
-          "management_operations": {
-            "passed": 20,
-            "total": 20,
-            "per_scope": 10
-          },
-          "restore_stage": {
-            "passed": 2,
-            "total": 2
-          },
-          "scope_and_key_denials": {
-            "passed": 6,
-            "total": 6
-          },
-          "raw_command_sftp_denials": "NOT_RUN",
-          "timeout_and_process_group_cleanup": "NOT_RUN",
-          "output_cap_16KiB": "NOT_RUN",
-          "vault_final_cleanup": "NOT_RUN",
-          "emulator_cleanup": "PASS_BY_TRAP"
+          "status": "PASS_EVIDENCE_VERIFIED",
+          "run": 50499808040,
+          "artifact_id": 17314427268,
+          "artifact_sha256": "0e0ac825155fd3d90cbc25b3b418f070ce4ca94b47ba2fa267f97a1a0df7c206",
+          "source_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+          "manifest_entries_verified": 12,
+          "actual_product_ssh_operations": 22,
+          "operations_per_scope": 11,
+          "scopes": [
+            "termux",
+            "debian"
+          ],
+          "enroll": "8/8",
+          "operations": "20/20",
+          "restore": "2/2",
+          "denials": "6/6",
+          "forced_command_shell_sftp_denials": "PASS",
+          "service_lifecycle": "PASS",
+          "logs": "PASS_50_RECORD_LIMIT",
+          "backup": "PASS",
+          "restore_content_integrity": "PASS",
+          "server_deadline_ms": 20487,
+          "process_group_cleanup": "PASS",
+          "output_cap": "PASS_16_KIB",
+          "vault_cleanup": "PASS",
+          "app_uninstall": "PASS",
+          "fixture_cleanup": "PASS",
+          "emulator_cleanup": "PASS",
+          "ui_confirmation_contract": "STATIC_PASS",
+          "workflow_exit": "2_AFTER_SUCCESS_MARKER_AND_ALL_PHASE_RECEIPTS"
         },
         "api36": "NOT_RUN",
-        "harness_defect": "Negative SSH key parser expected exactly two fields; ssh-keygen emits a trailing comment. Parser must accept first two fields and ignore optional comment.",
-        "fixes": [
-          "accept_optional_ssh_key_comment",
-          "remove_unneeded_forwarding_runtime_probe",
-          "exclude_evidence_digest_file_from_its_own_hash_list",
-          "explicitly_remove_temporary_avd_home"
-        ],
+        "next": "Run the API 36 management integration only with the corrected cleanup wrapper; do not repeat accepted API 28 or JUnit 30/30. On API 36 PASS, close AS-003-04-15 and proceed to the separately authorized SSH/SFTP slice. No main, production, POCO or release.",
+        "wrapper_fix": "EXPLICIT_EXIT_0_AND_CONDITIONAL_ADB_CLEANUP",
         "secrets_exported": false,
         "private_keys_remain_in_android_keystore": true,
         "server_deployed": false,
-        "runtime": "PARTIAL_API28",
-        "device": "NOT_RUN",
-        "live_restore": "NOT_AUTHORIZED",
         "dependencies": "UNCHANGED",
-        "permissions": "UNCHANGED",
-        "next": "Rerun the incomplete management integration workflow once after the test-harness-only fixes. On complete PASS for API 28 and 36, proceed to SSH/SFTP. No main, production, POCO or release."
+        "permissions": "UNCHANGED"
       }
     }
   },
@@ -1564,9 +1548,10 @@
     "50473634968": "PASS_JVM_SSH",
     "50492951586": "PASS_PRODUCT_ANDROID_API28_API36",
     "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
-    "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2"
+    "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
+    "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING"
   },
-  "current_sha": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
-  "latest_branch_head": "3993bb8ec34d5a8c0a3b777d04269f3ceaf6b423",
+  "current_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+  "latest_branch_head": "6ac0499a9c331d66b41dda150d7296feae048ed8",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }

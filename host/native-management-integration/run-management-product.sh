@@ -28,23 +28,20 @@ emulator_pid=""
 port=""
 
 cleanup() {
-    rc=$?
+    local rc=$?
     trap - EXIT
-    if [[ -n "$port" ]]; then
-        timeout 10s "$adb" -s emulator-5554 reverse --remove "tcp:$port" >/dev/null 2>&1 || true
-    fi
-    timeout 10s "$adb" -s emulator-5554 shell pm clear "$package" >/dev/null 2>&1 || true
-    timeout 15s "$adb" -s emulator-5554 uninstall "$test_package" >/dev/null 2>&1 || true
-    timeout 15s "$adb" -s emulator-5554 uninstall "$package" >/dev/null 2>&1 || true
-    timeout 10s "$adb" -s emulator-5554 emu kill >/dev/null 2>&1 || true
+    # Only use adb while the emulator process is still active.
     if [[ -n "$emulator_pid" ]]; then
+        if [[ -n "$port" ]]; then
+            timeout 10s "$adb" -s emulator-5554 reverse --remove "tcp:$port" >/dev/null 2>&1 || true
+        fi
+        timeout 10s "$adb" -s emulator-5554 shell pm clear "$package" >/dev/null 2>&1 || true
+        timeout 10s "$adb" -s emulator-5554 uninstall "$test_package" >/dev/null 2>&1 || true
+        timeout 10s "$adb" -s emulator-5554 uninstall "$package" >/dev/null 2>&1 || true
+        timeout 10s "$adb" -s emulator-5554 emu kill >/dev/null 2>&1 || true
         kill "$emulator_pid" 2>/dev/null || true
-        for attempt in $(seq 1 10); do
-            kill -0 "$emulator_pid" 2>/dev/null || break
-            sleep 1
-        done
-        kill -KILL "$emulator_pid" 2>/dev/null || true
         wait "$emulator_pid" 2>/dev/null || true
+        emulator_pid=""
     fi
     if [[ -n "${ANDROID_SDK_HOME:-}" && "$ANDROID_SDK_HOME" == "$RUNNER_TEMP"/astra-management-android-* ]]; then
         rm -rf -- "$ANDROID_SDK_HOME"
@@ -420,3 +417,4 @@ with open(path, "w", encoding="utf-8") as f:
     f.write("\n")
 PY
 echo "MANAGEMENT_INTEGRATION_PASS api=$api"
+exit 0

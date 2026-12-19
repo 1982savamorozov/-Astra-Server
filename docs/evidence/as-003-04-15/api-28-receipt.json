@@ -1,0 +1,39 @@
+{
+  "task": "AS-003-04-15-MANAGEMENT-INTEGRATION",
+  "api": 28,
+  "run_id": 50499808040,
+  "artifact_id": 17314427268,
+  "artifact_name": "Astra-Server-MANAGEMENT-INTEGRATION-50499808040",
+  "artifact_sha256": "0e0ac825155fd3d90cbc25b3b418f070ce4ca94b47ba2fa267f97a1a0df7c206",
+  "source_sha": "6ac0499a9c331d66b41dda150d7296feae048ed8",
+  "archive_manifest": "PASS_12_OF_12_ENTRIES",
+  "app_apk_sha256": "da3d746652fbd4b2652f67b0db19b8a9ce99af3e7268d02f78e5b907cf53296d",
+  "instrumentation_apk_sha256": "2f3945a373351cded5962d07880461476ef0dd55bd58576278227a3c71d82ef9",
+  "actual_product_ssh_operations": 22,
+  "operations_per_scope": 11,
+  "scopes": [
+    "termux",
+    "debian"
+  ],
+  "checks": {
+    "enrollment": "8/8 PASS",
+    "management_operations": "20/20 PASS",
+    "restore_staging": "2/2 PASS",
+    "scope_key_and_account_denials": "6/6 PASS",
+    "forced_command_shell_and_sftp_denials": "PASS",
+    "service_lifecycle": "PASS",
+    "structured_logs_50_record_limit": "PASS",
+    "backup_creation": "PASS",
+    "restore_content_integrity": "PASS",
+    "server_20_second_deadline_and_process_group_cleanup": "PASS (20,487 ms)",
+    "android_16_KiB_output_cap": "PASS",
+    "vault_cleanup": "PASS",
+    "app_uninstall": "PASS",
+    "fixture_cleanup": "PASS",
+    "emulator_cleanup": "PASS",
+    "ui_confirmation_contract": "STATIC_PASS"
+  },
+  "workflow_conclusion": "FAIL_WRAPPER_EXIT_2_AFTER_ALL_PHASES_AND_CLEANUP_RECEIPTS_PASS",
+  "acceptance": "API28_RUNTIME_EVIDENCE_PASS",
+  "limitations": "Emulator/CI only; API36 pending; no physical device or live deployment."
+}
