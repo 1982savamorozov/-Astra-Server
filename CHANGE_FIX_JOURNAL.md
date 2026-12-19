@@ -322,3 +322,8 @@ Workflow conclusion FAILURE occurred after the API36 pass marker due to an unmat
 
 ## Workflow trigger correction — 2026-12-19
 The previous checkpoint commit accidentally retained the push trigger in the completed management integration workflow; GitHub consequently started duplicate run 50501823680 after the API 28/36 evidence was already accepted. The workflow is now manual-dispatch only. Do not treat run 50501823680 as a new acceptance gate or repeat completed product tests. The durable API 28 and API 36 receipts remain the acceptance basis. Future SSH/SFTP work will use its own targeted workflow.
+
+
+## AS-003-04-15 — post-fix wrapper validation — 2026-12-19
+Runner fix commit 8ff10bb7f9420420362a0c95fec87a796af8ab77 was followed by push-triggered GitHub Actions run 50501823680 / job 155826672665: SUCCESS. API 36 phases, cleanup and corrected explicit exit 0 all passed; artifact 17315566366 SHA-256 60a61cc9d412949241d3c6f2a69250c54097ab5000056cc428f9ccebc396831d, all 12 manifest digests verified. The run is supplementary green validation, not a new acceptance gate, per owner commit 496f69b22e5afc5ffbb368773618003850256eec which disabled push triggers and retained manual dispatch only. No further management integration reruns.
+AS-003-04-15 remains closed on API28/API36 runtime evidence. Next AS-003-04-16 SSH/SFTP; current AGENTS.md forbids arbitrary shell, so interactive terminal remains blocked pending owner decision.

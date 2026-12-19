@@ -1,6 +1,6 @@
 {
   "about_widget": "BASELINE_RUN_50161218144_SUCCESS_NEW_BUILD_PENDING",
-  "ssh_sftp": "NOT_RUN",
+  "ssh_sftp": "DESIGN_PENDING_OWNER_POLICY_DECISION",
   "monitoring": "NOT_RUN",
   "side_by_side": "NOT_RUN",
   "diagnostics": "NOT_RUN",
@@ -87,7 +87,7 @@
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
     "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
-    "next": "Start AS-003-04-16 SSH/SFTP; no repeat of management integration or accepted JUnit. No main, production, POCO or release.",
+    "next": "Start AS-003-04-16 SSH/SFTP design. Multiple profiles for local Termux, Debian AVF and remote servers; separate app-generated per-profile keys in Vault; host-key pinning; Tailscale-compatible endpoints; bounded SFTP. Do not import Termux private keys. Current AGENTS.md forbids arbitrary shell; do not implement interactive arbitrary-command terminal until the owner resolves that conflict. No main, POCO, production, live restore or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1568,7 +1568,24 @@
         "private_keys_remain_in_android_keystore": true,
         "server_deployed": false,
         "dependencies": "UNCHANGED",
-        "permissions": "UNCHANGED"
+        "permissions": "UNCHANGED",
+        "wrapper_validation": {
+          "status": "SUPPLEMENTAL_SUCCESS_NOT_NEW_ACCEPTANCE_GATE",
+          "run_id": 50501823680,
+          "job_id": 155826672665,
+          "source_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+          "workflow_conclusion": "SUCCESS",
+          "artifact_id": 17315566366,
+          "artifact_sha256": "60a61cc9d412949241d3c6f2a69250c54097ab5000056cc428f9ccebc396831d",
+          "manifest_entries_verified": 12,
+          "actual_product_ssh_operations": 22,
+          "operations_per_scope": 11,
+          "scopes": [
+            "termux",
+            "debian"
+          ],
+          "note": "Automatically triggered by the push that fixed the runner, before workflow_dispatch-only commit 496f69b. Record as supplementary green wrapper/runtime validation; do not create another acceptance gate or rerun."
+        }
       },
       "wrapper_fix": "REMOVE_DUPLICATE_TAIL_AFTER_FIRST_PASS_MARKER_AND_EXPLICIT_EXIT_0",
       "secrets_exported": false,
@@ -1587,9 +1604,54 @@
     "50494899276": "PASS_AS003_04_15_MANAGEMENT_BUILD_6PY_30JUNIT",
     "50498652751": "PARTIAL_API28_HARNESS_FAILURE_INVALID_NEGATIVE_TEST_KEY_ATTEMPT2",
     "50499808040": "API28_PASS_EVIDENCE_VERIFIED_WRAPPER_EXIT2_API36_PENDING",
-    "50500976824": "API36_RUNTIME_PHASES_PASS_WRAPPER_SYNTAX_FAILURE_ARTIFACT_VERIFIED"
+    "50500976824": "API36_RUNTIME_PHASES_PASS_WRAPPER_SYNTAX_FAILURE_ARTIFACT_VERIFIED",
+    "50501823680": "SUPPLEMENTAL_SUCCESS_WRAPPER_VALIDATION_NOT_NEW_ACCEPTANCE_GATE"
   },
-  "current_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
-  "latest_branch_head": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
-  "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
+  "current_sha": "496f69b22e5afc5ffbb368773618003850256eec",
+  "latest_branch_head": "496f69b22e5afc5ffbb368773618003850256eec",
+  "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
+  "ssh_sftp_plan": {
+    "task": "AS-003-04-16-SSH-SFTP",
+    "status": "DESIGN_PENDING_OWNER_POLICY_DECISION",
+    "baseline_code_sha": "8ff10bb7f9420420362a0c95fec87a796af8ab77",
+    "targets": [
+      "local Termux",
+      "local Debian AVF",
+      "remote Linux servers/VPS"
+    ],
+    "requirements": [
+      "multiple server profiles",
+      "separate app-generated per-profile/purpose keys in Vault",
+      "host-key pinning",
+      "Tailscale-compatible user-configured endpoints",
+      "SFTP list/stat/upload/download/rename/mkdir/delete",
+      "streaming, bounded transfers, cancellation and cleanup"
+    ],
+    "reuse": [
+      "JSch 2.28.9",
+      "Bouncy Castle 1.87",
+      "Android Keystore-backed Vault",
+      "existing pinned SSH transport patterns"
+    ],
+    "credentials": "Do not import or move the existing Termux private key.",
+    "shell_policy": "Current AGENTS.md forbids arbitrary shell. Interactive SSH terminal must not be implemented until the owner explicitly resolves the conflict.",
+    "security": [
+      "separate SFTP purpose binding; preserve existing STATUS/MANAGEMENT AAD",
+      "SFTP-only identities where supported; no exec, shell, PTY or forwarding",
+      "path traversal and symlink protection; atomic uploads; explicit destructive confirmations",
+      "Termux is rootless; do not claim ChrootDirectory enforcement there; stay within the Termux app sandbox",
+      "dedicated unprivileged SFTP account and server-side permissions/chroot on Debian/remote hosts where supported"
+    ],
+    "tests": [
+      "real OpenSSH SFTP fixture",
+      "API 28 and API 36",
+      "host pin mismatch",
+      "cross-profile/purpose isolation",
+      "upload/download/list/rename/mkdir/delete",
+      "path traversal and symlink escape",
+      "shell/exec/PTY/forwarding denial",
+      "size/time limits, cancellation and cleanup"
+    ],
+    "next": "Owner decision on interactive SSH terminal policy; proceed with SFTP and typed SSH operations under the current no-arbitrary-shell policy."
+  }
 }

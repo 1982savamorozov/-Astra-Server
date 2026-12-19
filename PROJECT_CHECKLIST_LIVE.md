@@ -511,7 +511,7 @@ Reused service.run_bounded and existing worker configuration/schedule/backup.py/
 
 ### AS-003-04-15 build and management integration
 - [x] Close build substage on CI 50494899276: Python 6/6, Android JUnit 30/30, APK, lint, signature and dependency controls PASS.
-- [ ] Execute actual product management integration through OpenSSH/runit on Android API 28 and 36: 11 operations per Termux/Debian scope, backup and staging restore, isolation/denials, timeout/output caps and cleanup.
+- [x] Actual product management integration through OpenSSH/runit on Android API 28 and 36: 11 operations per Termux/Debian scope, backup and staging restore, isolation/denials, timeout/output caps and cleanup PASS.
 - [ ] After integration PASS, proceed to separately authorized SSH/SFTP. Physical device, POCO, live restore and stable release remain HOLD.
 
 
@@ -521,10 +521,12 @@ Reused service.run_bounded and existing worker configuration/schedule/backup.py/
 
 - [x] API 28 product integration evidence verified: 22 SSH operations, 8/8 enrollment, 20/20 operations, 2/2 restore, 6/6 isolation denials, timeout/output-cap and cleanup PASS. Evidence receipt: `docs/evidence/as-003-04-15/api-28-receipt.json`; GitHub Actions artifact 17314427268.
 - [x] API 36 runtime phases passed: 22 product SSH operations, 8/8 enrollment, 20/20 operations, 2/2 restore, 6/6 denials and cleanup; artifact 17315017143 verified 12/12.
-- [ ] After API 36 PASS, close AS-003-04-15 and proceed to SSH/SFTP.
+- [x] API 28 and API 36 integration accepted; AS-003-04-15 closed. Proceed to AS-003-04-16 SSH/SFTP.
 
-- [ ] Fix the duplicated trailing shell fragment in run-management-product.sh, keep one success marker plus explicit exit 0, and rerun only API 36 once to obtain a green workflow. Do not repeat API 28 or JUnit 30/30.
+- [x] Fix duplicated runner tail and retain one success marker plus explicit exit 0; supplementary run 50501823680 completed SUCCESS. Per owner decision, no additional acceptance gate or rerun.
 
 
 - [x] Disable automatic reruns of the completed management integration workflow; retain manual dispatch for exceptional future revalidation.
 - [ ] Continue AS-003-04-16 SSH/SFTP without repeating AS-003-04-15.
+
+- [ ] AS-003-04-16 — design and implement multi-profile SSH/SFTP for Termux, Debian AVF and remote servers; use separate app-generated per-profile keys, Vault purpose binding and host-key pinning; bounded SFTP transfers; API 28/36 OpenSSH tests. Resolve interactive-terminal policy before adding arbitrary shell.

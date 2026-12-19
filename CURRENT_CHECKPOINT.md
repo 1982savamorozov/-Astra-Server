@@ -420,3 +420,13 @@ The workflow ended FAILURE only after `MANAGEMENT_INTEGRATION_PASS api=36`: runn
 
 ## Workflow trigger correction — 2026-12-19
 The previous checkpoint commit accidentally retained the push trigger in the completed management integration workflow; GitHub consequently started duplicate run 50501823680 after the API 28/36 evidence was already accepted. The workflow is now manual-dispatch only. Do not treat run 50501823680 as a new acceptance gate or repeat completed product tests. The durable API 28 and API 36 receipts remain the acceptance basis. Future SSH/SFTP work will use its own targeted workflow.
+
+
+## Post-fix wrapper validation — 2026-12-19
+Owner commit 496f69b22e5afc5ffbb368773618003850256eec disabled the automatic push trigger and retained workflow_dispatch only; preserve this change. Before that workflow change, push-triggered run 50501823680 (source 8ff10bb7f9420420362a0c95fec87a796af8ab77) completed SUCCESS and verified the corrected runner, API 36 phases and cleanup. Its artifact 17315566366 has SHA-256 60a61cc9d412949241d3c6f2a69250c54097ab5000056cc428f9ccebc396831d; 13 entries and all 12 manifest digests verified.
+Per owner workflow-trigger decision, record run 50501823680 as supplementary successful wrapper/runtime validation, not as a new acceptance gate. API 28 acceptance remains run 50499808040; API 36 runtime acceptance remains the verified phase receipt from run 50500976824. Do not rerun AS-003-04-15. Management task remains PASS and closed.
+
+## AS-003-04-16 — SSH/SFTP next slice
+Design scope: multiple profiles for local Termux, local Debian AVF and remote Linux servers/VPS; app-generated per-profile/purpose Ed25519 keys in the Android Keystore-backed Vault; host-key pinning; Tailscale-compatible user-configured endpoints; reuse JSch 2.28.9 / Bouncy Castle 1.87; SFTP list/stat/upload/download/rename/mkdir/delete with streaming, size/deadline limits, cancellation, path/symlink checks and explicit destructive confirmations. Do not import the existing Termux private key.
+Termux is rootless, so do not claim server-side ChrootDirectory enforcement; keep access within the Termux app sandbox. Debian and remote hosts should use a dedicated unprivileged SFTP account and server-side permissions/chroot where supported. Add a distinct SFTP Vault purpose while preserving STATUS/MANAGEMENT AAD compatibility.
+Current AGENTS.md prohibits arbitrary shell. A prior SSH-terminal requirement conflicts with this rule. Until the owner resolves it, implement typed/allowlisted SSH and SFTP only; do not add an interactive arbitrary-command shell. No main, POCO, production, live restore or release; release remains HOLD.
