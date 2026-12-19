@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,6 +24,9 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import com.atomgroup.astraserver.connection.LocalStatusConnections
+import com.atomgroup.astraserver.connection.StatusProfile
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -100,9 +104,8 @@ private fun HostDashboard() {
             Text(stringResource(R.string.battery_note), style = MaterialTheme.typography.bodySmall)
         }
         Text(stringResource(R.string.server_note), style = MaterialTheme.typography.bodySmall)
-        // The reviewed transport is not installed yet. No synthetic data or Android metric substitution.
-        LinuxPanel("Termux", LinuxScope.TERMUX, source = null)
-        LinuxPanel("Debian AVF", LinuxScope.DEBIAN, source = null)
+        ManagedLinuxPanel("Termux", LinuxScope.TERMUX)
+        ManagedLinuxPanel("Debian AVF", LinuxScope.DEBIAN)
     }
 }
 
@@ -194,15 +197,126 @@ internal fun LinuxPanel(title: String, scope: LinuxScope, source: AuthenticatedL
                 request = state.begin()
                 reading = state.reading(SystemClock.elapsedRealtime())
             }) { Text(stringResource(R.string.refresh)) }
-        } else {
-            LocalConnectionDraft(scope)
         }
     }
 }
 
-/** Volatile configuration draft only. No persistence, credential collection or network calls. */
+/** Profile enrollment is explicit; a connection is never attempted merely by opening the app. */
 @Composable
-private fun LocalConnectionDraft(scope: LinuxScope) {
+private fun ManagedLinuxPanel(title: String, scope: LinuxScope) {
+    val context = LocalContext.current.applicationContext
+    val jobs = rememberCoroutineScope()
+    var profile by remember(scope) { mutableStateOf<StatusProfile?>(null) }
+    var loaded by remember(scope) { mutableStateOf(false) }
+    var busy by remember(scope) { mutableStateOf(true) }
+    var error by remember(scope) { mutableStateOf(false) }
+    var enabled by remember(scope) { mutableStateOf(false) }
+    var confirmDelete by remember(scope) { mutableStateOf(false) }
+
+    suspend fun reloadProfile() {
+        loaded = false
+        try {
+            profile = withContext(Dispatchers.IO) { LocalStatusConnections.load(context, scope) }
+            loaded = true
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            profile = null
+            error = true
+        }
+    }
+
+    LaunchedEffect(scope) {
+        try { reloadProfile() } finally { busy = false }
+    }
+
+    val current = profile
+    val source = remember(context, current, enabled, loaded) {
+        if (enabled && loaded && current?.ready == true) LocalStatusConnections.source(context, current)
+        else null
+    }
+    LinuxPanel(title, scope, source)
+    Section(stringResource(R.string.connection_profile_title)) {
+        if (busy) Text(stringResource(R.string.loading))
+        if (error) Text(stringResource(R.string.connection_profile_error))
+        if (!loaded && !busy) {
+            TextButton(onClick = {
+                busy = true
+                error = false
+                jobs.launch {
+                    try { reloadProfile() } finally { busy = false }
+                }
+            }) { Text(stringResource(R.string.refresh)) }
+        }
+        if (loaded && current == null && !busy) {
+            LocalConnectionDraft(scope) { endpoint ->
+                busy = true
+                error = false
+                jobs.launch {
+                    try {
+                        withContext(Dispatchers.IO) { LocalStatusConnections.enroll(context, endpoint) }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        error = true
+                    } finally {
+                        try { reloadProfile() } finally { busy = false }
+                    }
+                }
+            }
+        }
+        if (current != null) {
+            Metric(stringResource(R.string.connection_host), current.endpoint.host)
+            Metric(stringResource(R.string.connection_port), current.endpoint.port.toString())
+            Metric(stringResource(R.string.connection_user), current.endpoint.user)
+            if (current.ready) {
+                Text(stringResource(R.string.connection_authorize_note), style = MaterialTheme.typography.bodySmall)
+                SelectionContainer { Text(current.publicKey, style = MaterialTheme.typography.bodySmall) }
+                Button(enabled = !busy && loaded, onClick = { enabled = !enabled }) {
+                    Text(stringResource(if (enabled) R.string.connection_disconnect else R.string.connection_connect))
+                }
+            } else {
+                Text(stringResource(R.string.connection_pending))
+            }
+            TextButton(enabled = !busy && !enabled && loaded, onClick = { confirmDelete = true }) {
+                Text(stringResource(R.string.connection_delete))
+            }
+        }
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text(stringResource(R.string.connection_delete)) },
+            text = { Text(stringResource(R.string.connection_delete_note)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmDelete = false
+                    busy = true
+                    enabled = false
+                    error = false
+                    jobs.launch {
+                        try {
+                            withContext(Dispatchers.IO) { LocalStatusConnections.delete(context, scope) }
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            error = true
+                        } finally {
+                            try { reloadProfile() } finally { busy = false }
+                        }
+                    }
+                }) { Text(stringResource(R.string.connection_delete)) }
+            },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) {
+                Text(stringResource(R.string.connection_cancel))
+            } },
+        )
+    }
+}
+
+/** Public endpoint only; the app generates its own dedicated private identity in the vault. */
+@Composable
+private fun LocalConnectionDraft(scope: LinuxScope, onEnroll: (LocalStatusEndpoint) -> Unit) {
     var expanded by remember(scope) { mutableStateOf(false) }
     var port by remember(scope) { mutableStateOf("") }
     var user by remember(scope) { mutableStateOf("") }
@@ -228,13 +342,16 @@ private fun LocalConnectionDraft(scope: LinuxScope) {
         modifier = Modifier.fillMaxWidth(), singleLine = true,
         label = { Text(stringResource(R.string.connection_public_key)) },
     )
-    val valid = remember(scope, port, user, key) {
-        LocalStatusEndpoint.parse(scope, port, user, key) != null
+    val endpoint = remember(scope, port, user, key) {
+        LocalStatusEndpoint.parse(scope, port, user, key)
     }
     Text(
-        stringResource(if (valid) R.string.connection_format_valid else R.string.connection_format_help),
+        stringResource(if (endpoint != null) R.string.connection_format_valid else R.string.connection_format_help),
         style = MaterialTheme.typography.bodySmall,
     )
+    Button(enabled = endpoint != null, onClick = { endpoint?.let(onEnroll) }) {
+        Text(stringResource(R.string.connection_enroll))
+    }
     TextButton(onClick = { port = ""; user = ""; key = "" }) {
         Text(stringResource(R.string.connection_clear))
     }

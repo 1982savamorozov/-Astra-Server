@@ -79,8 +79,10 @@ jobs:
           grep -Fxq "sdkVersion:'28'" native-result/BADGING.txt
           grep -Fxq "targetSdkVersion:'36'" native-result/BADGING.txt
           grep -Fxq "application-debuggable" native-result/BADGING.txt
-          if grep -Fq 'android.permission.INTERNET' native-result/PERMISSIONS.txt; then
-            echo 'Unexpected Internet permission in offline dashboard candidate'
+          grep -Fq 'android.permission.INTERNET' native-result/PERMISSIONS.txt
+          # Local SSH requires this normal Android permission. No privileged permissions are added.
+          if grep -Eq 'android.permission.(MANAGE_EXTERNAL_STORAGE|QUERY_ALL_PACKAGES|REQUEST_INSTALL_PACKAGES|WRITE_SECURE_SETTINGS)' native-result/PERMISSIONS.txt; then
+            echo 'Unexpected privileged permission'
             exit 1
           fi
           (cd native-result && sha256sum -c SHA256SUMS)

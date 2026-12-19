@@ -27,8 +27,8 @@
     <string name="microamps">%1$d мкА</string>
     <string name="battery_note">Только чтение. Знак тока не определяет состояние зарядки. Управления зарядом нет.</string>
     <string name="local_server">Локальный Linux-сервер</string>
-    <string name="not_connected">Подключение ещё не реализовано</string>
-    <string name="server_note">Состояние гостевой системы неизвестно до реализации проверенного подключения.</string>
+    <string name="not_connected">Нет подключения</string>
+    <string name="server_note">Состояние Linux неизвестно до получения проверенного ответа от настроенного локального сервера.</string>
     <string name="connection">Состояние подключения</string>
     <string name="linux_received">Проверенный ответ получен</string>
     <string name="linux_error">Не удалось получить состояние</string>
@@ -37,12 +37,12 @@
     <string name="linux_uptime">Время работы Linux</string>
     <string name="connection_draft">Параметры подключения (черновик)</string>
     <string name="connection_draft_hide">Скрыть параметры</string>
-    <string name="connection_draft_note">Локальный несохранённый черновик. Не вводите пароль или приватный ключ. Подключение и регистрация ключей пока не выполняются.</string>
+    <string name="connection_draft_note">Введите только независимо проверенный открытый ключ сервера. Приложение создаст собственный ключ. Подключение выполняется только по запросу.</string>
     <string name="connection_host">Локальный адрес</string>
     <string name="connection_port">Порт (1024–65535)</string>
     <string name="connection_user">Учётная запись чтения статуса</string>
     <string name="connection_public_key">Открытый ключ сервера (Ed25519)</string>
-    <string name="connection_format_valid">Формат корректен. Подлинность сервера не проверена; подключение недоступно.</string>
+    <string name="connection_format_valid">Формат корректен. Подлинность сервера ещё не проверена.</string>
     <string name="connection_format_help">Введите порт, имя пользователя и одну запись открытого ключа: ssh-ed25519 и Base64 (без комментария).</string>
     <string name="connection_clear">Очистить черновик</string>
     <string name="host_processors">Логические процессоры, доступные приложению</string>
@@ -59,4 +59,14 @@
     <string name="thermal_critical">Критическое</string>
     <string name="thermal_emergency">Аварийное</string>
     <string name="thermal_shutdown">Уровень отключения</string>
+    <string name="connection_profile_title">Локальный профиль SSH</string>
+    <string name="connection_profile_error">Не удалось прочитать или изменить локальный профиль. Подключение не подтверждено.</string>
+    <string name="connection_authorize_note">Разрешите этот открытый ключ на нужном локальном сервере только для ограниченной команды astra-status-v1. Независимо проверьте ключ сервера. Приватный ключ остаётся в защищённом хранилище приложения.</string>
+    <string name="connection_connect">Прочитать защищённый статус</string>
+    <string name="connection_disconnect">Отключить</string>
+    <string name="connection_pending">Регистрация не завершена. Перед новой попыткой удалите локальный профиль явным действием.</string>
+    <string name="connection_delete">Удалить локальный профиль</string>
+    <string name="connection_delete_note">Локальный приватный ключ и параметры будут удалены. Это не отзывает открытый ключ на сервере. Удалите разрешение на сервере отдельно.</string>
+    <string name="connection_cancel">Отмена</string>
+    <string name="connection_enroll">Создать отдельный ключ</string>
 </resources>

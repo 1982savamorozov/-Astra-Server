@@ -79,21 +79,15 @@
     "no_sensitive_public_evidence": "REQUIRED"
   },
   "AS003": {
-    "status": "HOLD_INDEPENDENT_REVIEW_BEFORE_PRODUCT_TRANSPORT",
+    "status": "PRODUCT_LOCAL_SSH_VAULT_CI_PENDING",
     "base": "fda77da4561a815f8b2df04b7022d3c281690352",
     "architecture": "KOTLIN_COMPOSE_OWNER_APPROVED",
     "legacy_overlay": "HISTORICAL_SUPERSEDED_NO_DELETION",
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
-    "independent_review": {
-      "status": "REQUESTED_PENDING",
-      "reviewer": "1982savamorozov",
-      "pr": 1,
-      "scope": "AS-R05..AS-R08",
-      "requested": true
-    },
-    "next": "STOP_AT_INDEPENDENT_REVIEW_GATE: owner directed no filler tasks or repeated polling. Await actual scoped AS-R05..AS-R08 review from 1982savamorozov on PR #1. On PASS, integrate existing bound SSH/Vault and authenticated Linux status; on findings, fix only scoped defects. Reuse host/native/service.py, backup.py, guest.py for subsequent authorized management features; no arbitrary commands or unreviewed privilege changes. No main, POCO, recovery, production or release.",
+    "independent_review": "SCOPED_PASS_AS_R01_R08_ONLY",
+    "next": "Check new native CI once complete; reconcile any actual dependency lock/packaging discrepancies without weakening strict verification. Then run targeted real integrated APK/Android emulator + restricted OpenSSH status and vault lifecycle tests using existing fixture (not the old lab APK). Verify product dependency/license inventory, scope isolation, host pin, explicit enrollment/deletion, and no secret leakage. Then authorized service/log/backup operations via existing host toolkit. No main, POCO, recovery, production or release.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -1070,7 +1064,7 @@
         "repeat": "Only on artifact change or justified new risk"
       }
     },
-    "current_sha": "69df0024621eae8e0956fea9c3390414fd1d1178",
+    "current_sha": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
     "evidence_collector_fix": "All six second-pass CI runs SUCCESS at 583107f9408895bc5c0ec2871541c1212d712fa2; six artifact SHA-256 digests verified; all six Gradle verification XMLs parsed and 12 lock/metadata files committed.",
     "collector_regression_test": "PASS_NATIVE_CI_PREFLIGHT",
     "latest_ci_runs": {
@@ -1081,7 +1075,7 @@
       "50473634964": "PASS_ANDROID_VAULT",
       "50473634968": "PASS_JVM_SSH"
     },
-    "latest_branch_head": "69df0024621eae8e0956fea9c3390414fd1d1178",
+    "latest_branch_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
     "artifact_sha256": {
       "native": "sha256:be245e408f922759b436efefe07a882f920c3278968431d9b05a4e237a6e239e",
       "native_apk": "sha256:3db5d456db8a5671cedd93ecaa6d7b0163f19730769009951702eca3466aa8b6",
@@ -1182,10 +1176,10 @@
       "native_apk_sha256": "bd01428a86f37d140ba331d4efcfbd8ec0bdf82b1865b63f0fdae7155e9a8ccc",
       "native_apk_signing_cert_sha256": "bc16db12e1219653b9a3c6405ccb5e91d8b8a7f2b7cc390568f7de10fc619426"
     },
-    "as_r05": "PASS_SCOPED: Gradle 8.14.9 distribution pinned by SHA-256 and installer retry tests pass",
-    "as_r06": "PASS_SCOPED: Kotlin 2.4.21 / R8 9.1.31 applied to Kotlin Android roots; Java-only crypto/vault roots do not apply Kotlin plugin; all six builds pass",
-    "as_r07": "DEVELOPER_PASS_SCOPED_SIGNATURES_AND_DIGESTS_VERIFIED; INDEPENDENT_REVIEW_PENDING",
-    "as_r08": "PASS_SCOPED: strict dependency verification, unchanged lock/metadata pins, complete six-root configuration inventory, parent-POM license inheritance, embedded notices; metadata-only unresolved POMs explicitly recorded",
+    "as_r05": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "as_r06": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "as_r07": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
+    "as_r08": "INDEPENDENT_PASS_SCOPED_REVIEW_6423770863",
     "publisher_provenance_status": "CRYPTOGRAPHIC_PASS_BOTH_JSCH_DOWNSTREAM_CORROBORATED_BC_PUBLISHER_KEY",
     "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2",
     "review_requested_head_sha": "c2e9e51a11695658f47f08f79abc3867f15b6938",
@@ -1354,6 +1348,39 @@
       "dependency_archive_sha256": "f0f47c325e983e8bcca97ad72e8826e12c9afd0cf0eb3a0f324641f44b8fbefe",
       "checks": "unit tests, lint, assembleDebug, APK identity/signature/hash, strict dependency verification, unchanged pins: PASS",
       "release": "HOLD"
+    },
+    "independent_review_02": {
+      "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+      "review_id": 6423770863,
+      "reviewer": "1982savamorozov",
+      "reviewer_id": 318956676,
+      "reviewed_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+      "review_type": "COMMENTED",
+      "reviewed_at": "2026-12-19T13:05:45Z",
+      "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6423770863",
+      "results": {
+        "AS_R05": "PASS",
+        "AS_R06": "PASS",
+        "AS_R07": "PASS",
+        "AS_R08": "PASS"
+      },
+      "scope": "Only AS-R05..AS-R08. Not PR-wide approval or release acceptance.",
+      "limitation": "ZIP artifacts not locally unpacked by reviewer; logs, sources, metadata and recorded evidence independently verified."
+    },
+    "product_local_ssh_vault": {
+      "task": "AS-003-04-13-PRODUCT-LOCAL-SSH-VAULT",
+      "base": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+      "status": "IMPLEMENTED_CI_PENDING",
+      "dependencies": [
+        "com.github.mwiede:jsch:2.28.9",
+        "org.bouncycastle:bcprov-jdk18on:1.87"
+      ],
+      "new_test_methods": 3,
+      "declared_total": 26,
+      "transport": "LOOPBACK_FIXED_STATUS_COMMAND",
+      "device": "NOT_RUN",
+      "integrated_runtime": "NOT_RUN",
+      "next": "Check new native CI once complete; reconcile any actual dependency lock/packaging discrepancies without weakening strict verification. Then run targeted real integrated APK/Android emulator + restricted OpenSSH status and vault lifecycle tests using existing fixture (not the old lab APK). Verify product dependency/license inventory, scope isolation, host pin, explicit enrollment/deletion, and no secret leakage. Then authorized service/log/backup operations via existing host toolkit. No main, POCO, recovery, production or release."
     }
   },
   "latest_ci_runs": {
@@ -1364,7 +1391,7 @@
     "50473634964": "PASS_ANDROID_VAULT",
     "50473634968": "PASS_JVM_SSH"
   },
-  "current_sha": "69df0024621eae8e0956fea9c3390414fd1d1178",
-  "latest_branch_head": "69df0024621eae8e0956fea9c3390414fd1d1178",
+  "current_sha": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
+  "latest_branch_head": "9c098edebc29766bd5df8d1c82a2a95deaceae9f",
   "final_code_sha": "4c0026dc441f06ec793450c88ecf953d86c9a4f2"
 }
