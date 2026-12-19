@@ -2,9 +2,9 @@
   "project": "Astra Server",
   "task": "AS-003-04-07E",
   "upstream": "5f808fec62b85d22a403725646f488ca9e0ea537",
-  "status": "SCOPED_REMEDIATION_REVIEW_PASS_SEPARATE_REVIEWER_REQUIRED",
+  "status": "AS_R01_R04_SCOPED_INDEPENDENT_ACCEPTANCE_PASS_NEXT_NATIVE_SOURCE_REVIEW",
   "release": "HOLD",
-  "next": "AS-003-04-07E: assign/request a separate GitHub reviewer identity for targeted AS-R01..AS-R04 acceptance. Keep original REQUEST_CHANGES until explicit review. Then dependency provenance/license review, product APK integration and physical POCO acceptance; no merge/release/recovery.",
+  "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
   "parallel_tasks": {
     "AS002": {
       "status": "BAT04_FIX01_PERMISSION_COLLISION_PATCHED_STATIC_GREEN",
@@ -22,7 +22,7 @@
   "smartphone_server": {
     "objective": "OWNER_CONFIRMED_PRIMARY_SMARTPHONE_SERVER",
     "status": "PARTIAL_COMPONENT_EVIDENCE_END_TO_END_NOT_ACCEPTED",
-    "next": "AS-003-04-07E: assign/request a separate GitHub reviewer identity for targeted AS-R01..AS-R04 acceptance. Keep original REQUEST_CHANGES until explicit review. Then dependency provenance/license review, product APK integration and physical POCO acceptance; no merge/release/recovery.",
+    "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
     "recovery": "HOLD",
     "release": "HOLD"
   },
@@ -31,14 +31,36 @@
     "bat03_source": "0972c7bc286b35cd78b36628c02573a8e16ccb06",
     "bat04_source": "1ef31fe7ed217d65ea76a9869f62e2c901f3c1e3",
     "reconciled_head": "26597d8385b4bace1eeb42eb7fdd675baec73136",
-    "pr_reviews": 0,
+    "pr_reviews": 1,
     "bat04_fix01_base": "dee533ce0636447297bc0da1ead21bc138ec00a0",
     "native_source": "94eaeedd808e9a40e6092943bc5ad7ee78532066",
-    "artifact_inspection": "DEVELOPER_BINARY_INSPECTION_PASS"
+    "artifact_inspection": "DEVELOPER_BINARY_INSPECTION_PASS",
+    "targeted_remediation_review": {
+      "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+      "reviewer": "1982savamorozov",
+      "reviewer_id": 318956676,
+      "review_id": 6420000478,
+      "review_type": "COMMENTED",
+      "reviewed_head": "5fed929c2d3fba3104c116ff17d211d9aab12011",
+      "reviewed_at": "2026-12-19T00:02:44Z",
+      "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478",
+      "scope": "AS-R01..AS-R04 only; not approval of the full 195-file PR",
+      "results": {
+        "AS_R01": "PASS",
+        "AS_R02": "PASS",
+        "AS_R03": "PASS",
+        "AS_R04": "PASS"
+      },
+      "ci_runs": [
+        50407527383,
+        50409030671,
+        50410432422
+      ]
+    }
   },
   "documentation_continuity": {
-    "status": "CANONICAL_GITHUB_HANDOFF_POLICY_RECORDED",
-    "next": "maintain current AS-003 checkpoint; consolidate before release",
+    "status": "SCOPED_REMEDIATION_REVIEW_RECEIPT_RECORDED",
+    "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
     "release_documentation_review": "PENDING",
     "history_rewrite": "NOT_AUTHORIZED"
   },
@@ -59,8 +81,8 @@
     "host_toolkit": "UNCHANGED",
     "android_build": "PASS_CI",
     "device": "NOT_RUN_OWNER_DEFERS_DOWNLOAD",
-    "independent_review": "HOLD",
-    "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD.",
+    "independent_review": "HOLD_NATIVE_APP_SOURCE_BATTERY_ADAPTER_AND_DEPENDENCY_PROVENANCE_LICENSE_REVIEW",
+    "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
     "release": "HOLD",
     "kotlin": "2.3.10",
     "agp": "8.13.2",
@@ -397,7 +419,7 @@
       }
     },
     "android_bound_ssh_lab": {
-      "status": "AS_R01_R04_FIXES_SCOPED_CI_PASS_TARGETED_INDEPENDENT_REVIEW_PENDING",
+      "status": "AS_R01_R04_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
       "base": "90ee085f5f2b173f77a7429713121d8fce0b30a1",
       "source_blobs": {
         "vault_format": "ce6cd6a137389e1fd3a284370973f5f9ecc61db3",
@@ -445,8 +467,8 @@
         }
       },
       "device": "NOT_RUN",
-      "review": "REQUEST_CHANGES_TARGETED_REVIEW_PENDING",
-      "next": "AS-003-04-07E: assign/request a separate GitHub reviewer identity for targeted AS-R01..AS-R04 acceptance. Keep original REQUEST_CHANGES until explicit review. Then dependency provenance/license review, product APK integration and physical POCO acceptance; no merge/release/recovery.",
+      "review": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS_COMMENTED_6420000478",
+      "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
       "failed_run": {
         "id": 50406183250,
         "job": 155520897749,
@@ -557,21 +579,41 @@
         "AS_R03": "FIXED_EXACT_DOCKER_ABSENCE_RECEIPT_PASS",
         "AS_R04": "FIXED_FULL_MODULE_VALIDATOR_4_OF_4_CI_PASS"
       },
-      "independent_review": "REQUEST_CHANGES_ORIGINAL_TARGETED_RE_REVIEW_PENDING",
-      "product_integration": "BLOCKED",
+      "independent_review": "SCOPED_PASS_AS_R01_R04_ONLY",
+      "product_integration": "BLOCKED_PENDING_NATIVE_SOURCE_AND_DEPENDENCY_REVIEW",
       "physical_poco": "NOT_RUN",
       "release": "HOLD",
       "targeted_review": {
-        "status": "SCOPED_REMEDIATION_REVIEW_PASS_INDEPENDENT_ACCEPTANCE_PENDING",
+        "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
         "reviewed_base": "c0d16194d6e24dd71855d2f536503926a9c3a336",
-        "reviewed_head": "fcc09a87554aeae9ccc756d3517afbcafceda929",
-        "findings": "AS_R01_R04_NO_NEW_CODE_DEFECT",
+        "reviewed_head": "5fed929c2d3fba3104c116ff17d211d9aab12011",
+        "findings": "AS_R01_R04_4_OF_4_PASS",
         "review_report": "docs/host/AS-003-04-07D-review.md",
-        "reviewer_limit": "SAME_CHATGPT_WORKSTREAM_NOT_EXTERNAL_INDEPENDENT_ACCEPTANCE",
-        "formal_github_review": "NOT_SUBMITTED_SAME_ACCOUNT_AS_PR_AUTHOR",
-        "separate_reviewer": "NOT_CONFIGURED",
-        "report": "docs/host/AS-003-04-07D-review.md"
-      }
+        "reviewer_limit": "INDEPENDENT_GITHUB_ACCOUNT_DISTINCT_FROM_PR_AUTHOR",
+        "formal_github_review": "PUBLISHED_COMMENTED_6420000478",
+        "separate_reviewer": "1982savamorozov",
+        "report": "docs/host/AS-003-04-07D-review.md",
+        "reviewer": "1982savamorozov",
+        "reviewer_id": 318956676,
+        "review_id": 6420000478,
+        "review_type": "COMMENTED",
+        "reviewed_at": "2026-12-19T00:02:44Z",
+        "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478",
+        "scope": "AS-R01..AS-R04 only; not approval of the full 195-file PR",
+        "results": {
+          "AS_R01": "PASS",
+          "AS_R02": "PASS",
+          "AS_R03": "PASS",
+          "AS_R04": "PASS"
+        },
+        "ci_runs": [
+          50407527383,
+          50409030671,
+          50410432422
+        ]
+      },
+      "formal_github_review": "PUBLISHED_COMMENTED_6420000478",
+      "separate_reviewer": "1982savamorozov"
     },
     "independent_review_01": {
       "reviewed_source": "c0d16194d6e24dd71855d2f536503926a9c3a336",
@@ -580,26 +622,51 @@
       "findings": {
         "AS_R01": {
           "priority": "P1",
-          "status": "FIXED_RUNTIME_PASS_TARGETED_REVIEW_PENDING"
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS"
         },
         "AS_R02": {
           "priority": "P2",
-          "status": "FIXED_REAL_OPENSSH_AUTH_RECEIPT_PASS_TARGETED_REVIEW_PENDING",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
           "local_methods": 5
         },
         "AS_R03": {
           "priority": "P2",
-          "status": "FIXED_EXACT_DOCKER_ABSENCE_RECEIPT_PASS_TARGETED_REVIEW_PENDING",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
           "local_checks": 3
         },
         "AS_R04": {
           "priority": "P2",
-          "status": "FIXED_FULL_MODULE_VALIDATOR_4_OF_4_CI_PASS_TARGETED_REVIEW_PENDING",
+          "status": "FIXED_SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
           "local_checks": 4
         }
       },
       "reviewer_scope": "OWNER_SUPPLIED_INDEPENDENT_STATIC_REPORT",
-      "next": "AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact changed files and CI receipts (50407527383, 50409030671, 50410432422); no broad regression rerun. On explicit PASS, separately plan product APK integration and physical POCO enrollment/host pin/device-lock/lifecycle tests. If REQUEST_CHANGES, address only reproduced findings. Keep main/release/recovery HOLD."
+      "next": "AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.",
+      "remediation_resolution": {
+        "status": "SCOPED_INDEPENDENT_ACCEPTANCE_PASS",
+        "reviewer": "1982savamorozov",
+        "reviewer_id": 318956676,
+        "review_id": 6420000478,
+        "review_type": "COMMENTED",
+        "reviewed_head": "5fed929c2d3fba3104c116ff17d211d9aab12011",
+        "reviewed_at": "2026-12-19T00:02:44Z",
+        "review_url": "https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478",
+        "scope": "AS-R01..AS-R04 only; not approval of the full 195-file PR",
+        "results": {
+          "AS_R01": "PASS",
+          "AS_R02": "PASS",
+          "AS_R03": "PASS",
+          "AS_R04": "PASS"
+        },
+        "ci_runs": [
+          50407527383,
+          50409030671,
+          50410432422
+        ],
+        "initial_verdict": "REQUEST_CHANGES_RESOLVED_FOR_AS_R01_R04_ONLY",
+        "full_pr_approval": "NOT_GRANTED"
+      }
     }
-  }
+  },
+  "last_completed_task": "AS-003-04-07E"
 }

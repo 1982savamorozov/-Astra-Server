@@ -21,3 +21,16 @@ AS-003-04-07D: request targeted independent re-review of AS-R01..AS-R04 exact ch
 AS-003-04-07E: obtain targeted re-review from the designated independent reviewer for AS-R01..AS-R04 at the current full branch SHA, using CI runs 50409030671 and 50410432422. Keep the original REQUEST_CHANGES verdict until explicit reviewer acceptance. After that, handle dependency provenance/license review and separately plan native-app integration plus physical POCO lifecycle acceptance. No broad regression rerun.
 
 2026-12-19 review submission boundary: GitHub confirms PR #1 author is atomgroup2026, the same account used by the connected GitHub integration. No separate reviewer identity/request is configured in the project records. Therefore no formal GitHub APPROVE/COMMENT review event was submitted from the author's own account and no independent acceptance is claimed. The targeted technical review report is saved at docs/host/AS-003-04-07D-review.md. A separate reviewer account must inspect the exact remediation range and receipts before the original REQUEST_CHANGES gate can close. PR remains Draft; no merge or release.
+
+
+## Subsequent independent scoped acceptance — 2026-12-19
+
+GitHub review #6420000478 was submitted by `1982savamorozov` (account ID 318956676), distinct from PR author `atomgroup2026` (account ID 367128671), as a `COMMENTED` review against PR #1 HEAD `5fed929c2d3fba3104c116ff17d211d9aab12011`: https://github.com/1982savamorozov/-Astra-Server/pull/1#pullrequestreview-6420000478.
+
+The reviewer accepted AS-R01, AS-R02, AS-R03 and AS-R04 (4/4 PASS) within the stated scope only. Existing CI receipts 50407527383, 50409030671 and 50410432422 were verified; no broad or duplicate test runs were started. The initial REQUEST_CHANGES findings are closed only for these four remediation items. The full PR is not approved and remains OPEN/DRAFT/NOT MERGED.
+
+Native-app CI run 50384992202 completed successfully at source `4b7adade7d3983fe03083451dd18e175ab6994de`; comparison to the reviewed HEAD showed only a native-app README change after that run, not source/build/test changes. No duplicate native build was needed. Physical POCO acceptance remains NOT_RUN.
+
+This does not close the independent native-app/battery-adapter review, dependency provenance/authenticity/security/license inventory, product integration, physical POCO acceptance, authenticated native/guest bridge, recovery, signing or release gates. Main merge, recovery activation and release remain HOLD.
+
+Next: AS-003-04-08A: independent read-only review of the Kotlin/Compose native app and existing battery adapter, plus dependency provenance/authenticity/security/license inventory (including test-only JSch 2.28.9 and BouncyCastle 1.87). Preserve current architecture and AGPL-3.0 notices. Do not import lab dependencies into the product APK, change code, provision POCO, activate recovery, merge main or release. After PASS, separately plan product integration and physical device acceptance.

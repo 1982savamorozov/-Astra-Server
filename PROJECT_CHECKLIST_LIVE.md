@@ -300,15 +300,35 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [x] AS-R02: implement exact server auth receipt validator; five local fixture methods PASS; actual runtime pending
 - [x] AS-R03: all three wrappers use shared cleanup verifier; three local stubbed cases PASS; actual bound cleanup receipt pending
 - [x] AS-R04: candidate byte limit and four targeted validator tests PASS; deployment not authorized
-- [ ] Targeted independent review of AS-R01..R04 fixes and dependency publisher authenticity/license inventory
+- [x] Targeted independent review of AS-R01..R04 fixes: scoped independent acceptance PASS, GitHub review #6420000478 (COMMENTED) at the reviewed HEAD.
+- [ ] Independent dependency/source provenance, authenticity, security and license inventory remains open.
 - [x] Verify strengthened bound CI authentication and cleanup receipts on API28/36 (50409030671; 24 Android assertions + exact OpenSSH auth and cleanup receipts)
 - [x] Add isolated full-module native host-pin validation workflow for AS-R04 (no full Android suite rerun)
 - [x] Verify native-pin-validation full-module CI receipt (50410432422; 4/4 PASS)
 - [x] Confirm AS-R01..AS-R04 fixes have scoped runtime/full-module CI evidence
-- [ ] Obtain targeted independent reviewer PASS for exact remediation delta
+- [x] Obtain targeted independent reviewer PASS for the exact AS-R01..AS-R04 remediation delta (review #6420000478).
 - [ ] Product APK integration and physical POCO/device lifecycle acceptance remain blocked
 - [x] Perform targeted technical re-review of AS-R01..AS-R04; no new code defect reproduced
 - [x] Correct stale AS-R04 CI status in state/requirements/regression registers
-- [ ] Obtain designated independent reviewer acceptance; original REQUEST_CHANGES remains active
-- [ ] Product APK integration, physical POCO acceptance, dependency provenance/license review remain open
-- [ ] Assign a separate GitHub reviewer account; self-review was not submitted because PR author and connected account are both atomgroup2026
+- [x] Obtain designated independent reviewer acceptance for AS-R01..AS-R04; initial REQUEST_CHANGES is resolved only within this scope.
+- [ ] Native app/battery adapter review, dependency provenance/security/license inventory, product integration and physical POCO acceptance remain open.
+- [x] Separate reviewer `1982savamorozov` submitted scoped COMMENTED review #6420000478; no whole-PR APPROVE.
+
+
+### AS-003-04-07E — targeted independent remediation acceptance
+- [x] Verify reviewer account `1982savamorozov` is distinct from PR author `atomgroup2026`.
+- [x] Verify PR #1 exact reviewed HEAD `5fed929c2d3fba3104c116ff17d211d9aab12011` and formal COMMENTED review #6420000478.
+- [x] Accept AS-R01, AS-R02, AS-R03 and AS-R04 within the scoped review only (4/4 PASS).
+- [x] Verify existing CI receipts 50407527383, 50409030671 and 50410432422; do not rerun accepted suites.
+- [x] Verify native-app CI run 50384992202 at source 4b7adade7d3983fe03083451dd18e175ab6994de; no native-app code/build/test changes since that run.
+- [ ] Independent native-app source and existing battery adapter review.
+- [ ] Dependency provenance/authenticity/security/license inventory; keep JSch 2.28.9 and BouncyCastle 1.87 confined to test labs until approved.
+- [ ] Product APK integration only after independent review; preserve AGPL-3.0 and upstream notices.
+- [ ] Physical POCO acceptance and authenticated read-only native/guest status remain pending.
+- [ ] Main merge, recovery activation and stable public release remain HOLD.
+
+### AS-003-04-08A — independent native source and dependency review
+- [ ] Review Kotlin/Compose native-app sources, tests, build configuration and existing battery adapter read-only at the current PR HEAD.
+- [ ] Verify direct/transitive dependency provenance, artifact authenticity, security advisories, licenses and notices, including test-only JSch/BC artifacts.
+- [ ] Confirm no test-lab dependency is imported into the product APK without separate approval and review.
+- [ ] Return evidence-based PASS/REQUEST_CHANGES; do not modify code, merge, provision POCO, activate recovery or release.
