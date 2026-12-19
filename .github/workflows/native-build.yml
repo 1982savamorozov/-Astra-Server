@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - 'docs/as-002-autonomous-host-checkpoint'
+      - 'fix/as-003-04-08-fix01-build-chain'
     paths:
       - 'native-app/**'
       - '!native-app/README.md'
       - 'host/battery/src/main/**'
       - 'scripts/ci/**'
+      - 'scripts/dependency-inventory/**'
       - '.github/workflows/native-build.yml'
 permissions:
   contents: read
@@ -44,7 +46,7 @@ jobs:
       - name: Native tests lint and debug APK
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p native-app --no-daemon --write-verification-metadata sha256 --write-locks :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p native-app --no-daemon --dependency-verification=strict :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
           mkdir native-result
           cp native-app/app/build/outputs/apk/debug/app-debug.apk native-result/Astra-Server-NATIVE-TEST.apk
           git rev-parse HEAD > native-result/ASTRA_COMMIT.txt
@@ -70,7 +72,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" native-app "$RUNNER_TEMP/astra-gradle-evidence"
+          bash scripts/dependency-inventory/collect.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" native-app "$RUNNER_TEMP/astra-gradle-evidence"
           mkdir -p native-result/dependency-evidence
           cp -a "$RUNNER_TEMP/astra-gradle-evidence/." native-result/dependency-evidence/
       - name: Upload Gradle dependency evidence

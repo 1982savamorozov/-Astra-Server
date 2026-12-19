@@ -267,3 +267,50 @@ Implementation prepared: common fail-closed Gradle 8.14.9 installer and checksum
 No CI result is claimed yet. Generated verification metadata/lockfiles and full resolved dependency inventories are pending Actions evidence. AS-R01..AS-R04 remain accepted and will not be rerun absent material cause. No production, POCO, recovery, main merge or release action.
 
 Next: Complete AS-003-04-08-FIX01: validate the new Gradle 8.14.9 installer, Kotlin 2.4.21/R8 9.1.31/AGP 8.13.2 compatibility, JSch/BC fail-closed digest checks, and per-build-root dependency verification/locks/license inventories. Collect GitHub Actions evidence, commit generated verification metadata and lockfiles, then request independent review of AS-R05..AS-R08 only. Do not merge main, use production/POCO, activate recovery or release.
+
+
+### AS-003-04-08-FIX01 — first-pass CI results (2026-12-19)
+
+Source commit `341f19de98a9c7d65a11532750eee8af9f64225a`. All six workflows completed successfully. Bound SSH had one initial job failure while resolving the Kotlin Android plugin marker; rerunning only that failed job succeeded without source changes. The first-pass receipt is `docs/evidence/as-003-04-08-fix01/first-pass/CI-RECEIPTS.md`.
+
+Passed: Gradle 8.14.9 checksum installer and mismatch test; dependency-inventory unit tests; synthetic Gradle dependency-verification rejection of a tampered JAR; all six build roots on Gradle 8.14.9; Kotlin 2.4.21/Compose 2.4.21/R8 9.1.31/AGP 8.13.2 Android builds; positive JSch/BC SHA-256 checks; native unit tests/lint/debug APK identity/signature; isolated Android API 28/36 runtime suites; JVM real OpenSSH loopback.
+
+Native debug APK SHA-256: `ea1aeb8c9bdd0208df785aa848862c64673d229de49f704b9b0f23e077597156`. It is `com.atomgroup.astraserver` 0.1.0-dev, minSdk 28/targetSdk 36, debuggable and signed with the Android Debug certificate. It is not a stable release artifact. INTERNET permission is absent; only the dynamic receiver permission is present.
+
+Evidence limitation found: the first-pass collector ran the root `dependencies` task for Android builds rather than `:app:dependencies`, so the Android project dependency reports are incomplete. Its cache inventory also needs lockfile-based scope separation to distinguish product/test modules from Gradle tooling. First-pass metadata/lockfiles are provisional and not yet committed. Strict verification against committed metadata remains NOT_RUN. Do not mark AS-R08 complete yet.
+
+Next: Run the isolated dependency-inventory workflow on FIX01: resolve all six Gradle roots, produce full :app:dependencies graphs, scope POM/embedded/manual license evidence by lockfile, and commit verification metadata/lockfiles/evidence. Then switch the six build workflows to strict dependency verification and rerun the affected build/runtime gates. Request independent review of AS-R05..AS-R08 only; do not merge main, deploy, provision POCO, activate recovery or release.
+
+
+### FIX01 inventory attempt 01 — harness failure (2026-12-19)
+
+Dependency inventory workflow run [50420717560](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50420717560) failed in the build step at `host/android-ssh-lab :app:compileDebugKotlin`. The unresolved symbols were `LabResult` and `JschStatusPeer`. Root cause: the new inventory workflow omitted `host/android-ssh-lab/stage-sources.sh`, which the existing accepted Android SSH workflow invokes before building. This is a workflow harness defect, not evidence of a product regression: the original Android SSH workflow passed at run 50418811224. The workflow failed before dependency evidence collection or its commit step; no metadata/lockfiles from this attempt were committed and no product source was changed.
+
+Corrective action: mirror the accepted build sequence, including `stage-sources.sh` for Android SSH and Bound SSH; do not run unnecessary unit-test tasks in lab roots where the accepted workflow uses only assembleDebug; isolate Gradle user home/cache per root. Next: Correct the dependency-inventory workflow to mirror the existing Android SSH lab build sequence: stage-sources.sh must run before building android-ssh-lab and android-bound-ssh-lab. Use an isolated GRADLE_USER_HOME per build root, then rerun the inventory-only pass. After generated metadata/lockfiles and full :app:dependencies graphs are committed, switch the six production-facing build workflows to --dependency-verification=strict and rerun their accepted build/runtime gates.
+
+
+### AS-003-04-08-FIX01 — strict build-chain verification (2026-12-19)
+
+Owner approved FIX01. Working branch: `fix/as-003-04-08-fix01-build-chain`; candidate at this checkpoint: `c745469f16835c364aa79fa084d21e50547a1b68`. No changes were made to main, production, POCO, recovery or release.
+
+AS-R05 and AS-R06 were remediated with Gradle 8.14.9 (binary-only ZIP SHA-256 `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`), KGP/Compose 2.4.21, retained AGP 8.13.2 and R8 9.1.31 override. All six build workflows passed strict dependency verification at source `e6a301fcd3e08ef429da13e8616b284b7f3e5f82`: native 50423245090, JVM SSH 50423245165, Android Crypto 50423245144, Android SSH 50423245104, Android Vault 50423245093, Android Bound SSH 50423245108. Native tests/lint/debug APK identity/signature, Gradle tampered-JAR negative test, Android API 28/36 runtime suites and JVM real OpenSSH loopback passed.
+
+AS-R07 was further verified with forced mismatch tests: Android Crypto Bouncy Castle digest mismatch rejected (run 50424163483); JVM SSH JSch digest mismatch rejected (run 50424163481). Both targeted workflows passed. This closes the missing fail-closed enforcement finding within the lab scope.
+
+AS-R08 is partial: canonical verification metadata and lockfiles are present for all six build roots, and the scoped inventory reports zero product dependency modules requiring license review. It reports 38 build-tooling dependency modules requiring manual license attribution review across the native/Android build roots. Do not mark the complete license inventory PASS until these are resolved or independently accepted as build-only tooling. Product runtime lockfiles exclude test-lab JSch/BC dependencies.
+
+The first isolated inventory run 50424163464 failed resolving the Kotlin plugin marker in a fresh cache; it uploaded stale pre-existing evidence. The inventory workflow was hardened: clears its output directory before running, retries only plugin-marker resolution failures up to three times, uploads only on success, has contents:read and checkout persist-credentials:false, and cannot auto-commit generated trust metadata. The next read-only inventory run 50424452491 is in progress at the time of this checkpoint. An earlier inventory run failed only at its old expected-head commit guard after all roots built; no evidence was committed by that run.
+
+A previous remediation report had an incorrect Gradle checksum value; the official binary-only ZIP checksum is corrected above and matches the installer script and inventory README. AS-R01..AS-R04 remain accepted and were not repeated.
+
+Next: independent review of AS-R05..AS-R08 at the final FIX01 candidate. PR #1 remains OPEN/DRAFT/NOT MERGED; no release.
+
+
+PR integration note (2026-12-19): PR #2 `https://github.com/1982savamorozov/-Astra-Server/pull/2` was opened as DRAFT from `fix/as-003-04-08-fix01-build-chain` into `docs/as-002-autonomous-host-checkpoint`, not main. Independent reviewer `1982savamorozov` (ID 318956676) was requested; review is pending. PR #1 remains OPEN/DRAFT/NOT MERGED. Do not merge PR #2 into the PR #1 working branch until independent review accepts AS-R05..AS-R08. Read-only dependency inventory run 50424452491 is still in progress at this checkpoint.
+
+
+### FIX01 isolated dependency inventory — final receipt (2026-12-19)
+
+Read-only workflow run [50424452491](https://github.com/1982savamorozov/-Astra-Server/actions/runs/50424452491) completed SUCCESS at source `c745469f16835c364aa79fa084d21e50547a1b68`. Artifact ID `17283995390` (`Astra-Server-FIX01-DEPENDENCY-INVENTORY`) contains six independent build-root inventories. All six per-root SHA256SUMS manifests passed; all 12 canonical verification-metadata/lockfile hashes in the README matched the copied evidence. Full Android `:app:dependencies` graphs were emitted.
+
+Inventory counts: product modules requiring license review = 0 for each root; build-tooling modules requiring license review = 38 in the native/Android roots and 0 in JVM SSH. The 38 unresolved modules are scoped only to `build_tooling_or_other` or `unlocked_cache_or_plugin`; they are not product runtime/compile/test modules. Keep these license attributions open until corroborated or accepted by independent review. The workflow is read-only, has no repository write permission or auto-commit, clears prior output and uploads only on success.

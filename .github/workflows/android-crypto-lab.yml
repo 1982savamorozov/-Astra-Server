@@ -3,10 +3,12 @@ on:
   push:
     branches:
       - 'docs/as-002-autonomous-host-checkpoint'
+      - 'fix/as-003-04-08-fix01-build-chain'
     paths:
       - 'host/android-crypto-lab/**'
       - '!host/android-crypto-lab/README.md'
       - 'scripts/ci/**'
+      - 'scripts/dependency-inventory/**'
       - '.github/workflows/android-crypto-lab.yml'
 permissions:
   contents: read
@@ -33,12 +35,24 @@ jobs:
           set -euo pipefail
           bash scripts/ci/install-gradle.sh
           "${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
-          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-crypto-lab --no-daemon --write-verification-metadata sha256 --write-locks :app:assembleDebug
+          "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" -p host/android-crypto-lab --no-daemon --dependency-verification=strict :app:assembleDebug
           apk=host/android-crypto-lab/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$apk"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" > "$RUNNER_TEMP/probe-permissions.txt"
           if grep -Fq android.permission.INTERNET "$RUNNER_TEMP/probe-permissions.txt"; then exit 1; fi
           sha256sum "$apk"
+      - name: Verify JSch and Bouncy Castle digest mismatch fails closed
+        run: |
+          set -euo pipefail
+          gradle="$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+          log="$RUNNER_TEMP/crypto-digest-negative.log"
+          if "$gradle" -p host/android-crypto-lab --no-daemon --dependency-verification=strict \
+            -PastraTestForceProbeJarDigestMismatch=bcprov-jdk18on-1.87.jar :app:checkProbeJars >"$log" 2>&1; then
+            echo "ANDROID_CRYPTO_ACCEPTED_FORCED_DIGEST_MISMATCH" >&2
+            exit 1
+          fi
+          grep -Fq "LAB_DEPENDENCY_DIGEST_MISMATCH:bcprov-jdk18on-1.87.jar" "$log"
+          echo ANDROID_CRYPTO_DIGEST_MISMATCH_NEGATIVE_PASS
       - name: Install missing emulator runtime library
         run: |
           set -euo pipefail
@@ -55,7 +69,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          bash scripts/ci/collect-gradle-evidence.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-crypto-lab "$RUNNER_TEMP/astra-gradle-evidence"
+          bash scripts/dependency-inventory/collect.sh "$RUNNER_TEMP/gradle-8.14.9/bin/gradle" host/android-crypto-lab "$RUNNER_TEMP/astra-gradle-evidence"
           mkdir -p "$RUNNER_TEMP/astra-gradle-upload"
           cp -a "$RUNNER_TEMP/astra-gradle-evidence/." "$RUNNER_TEMP/astra-gradle-upload/"
       - name: Upload Gradle dependency evidence

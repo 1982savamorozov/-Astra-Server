@@ -1,0 +1,191 @@
+name: Astra Server dependency inventory and lock generation
+
+on:
+  push:
+    branches:
+      - 'fix/as-003-04-08-fix01-build-chain'
+    paths:
+      - '.github/workflows/dependency-inventory.yml'
+      - 'scripts/dependency-inventory/**'
+      - 'native-app/build.gradle.kts'
+      - 'native-app/settings.gradle.kts'
+      - 'native-app/app/build.gradle.kts'
+      - 'host/ssh-lab/build.gradle.kts'
+      - 'host/ssh-lab/settings.gradle.kts'
+      - 'host/android-crypto-lab/build.gradle.kts'
+      - 'host/android-crypto-lab/app/build.gradle.kts'
+      - 'host/android-ssh-lab/build.gradle.kts'
+      - 'host/android-ssh-lab/settings.gradle.kts'
+      - 'host/android-bound-ssh-lab/build.gradle.kts'
+      - 'host/android-bound-ssh-lab/settings.gradle.kts'
+      - 'host/android-vault-lab/build.gradle.kts'
+permissions:
+  contents: read
+concurrency:
+  group: astra-dependency-inventory-fix01
+  cancel-in-progress: false
+
+jobs:
+  inventory:
+    if: github.ref_name == 'fix/as-003-04-08-fix01-build-chain'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: zulu
+          java-version: '17'
+      - name: Test dependency inventory
+        run: python3 -m unittest discover -s scripts/dependency-inventory -p 'test_*.py' -v
+      - name: Install checksum-pinned Gradle and Android SDK
+        run: |
+          set -euo pipefail
+          bash scripts/ci/install-gradle.sh
+          sdkmanager="${ANDROID_HOME:?}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          "$sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+      - name: Build and inventory each root with an isolated Gradle cache
+        run: |
+          set -euo pipefail
+          gradle="$RUNNER_TEMP/gradle-8.14.9/bin/gradle"
+          evidence="docs/evidence/as-003-04-08-fix01/dependency-inventory"
+          rm -rf -- "$evidence"
+          mkdir -p "$evidence"
+
+          run_root() {
+            run_gradle() {
+              local attempt=1
+              local log="$RUNNER_TEMP/gradle-inventory-$slug.log"
+              while [ "$attempt" -le 3 ]; do
+                local status=0
+                if "$gradle" "$@" >"$log" 2>&1; then
+                  cat "$log"
+                  return 0
+                else
+                  status=$?
+                fi
+                if [ "$attempt" -lt 3 ] && grep -Eq 'was not found in any of the following sources|Could not resolve plugin artifact' "$log"; then
+                  echo "GRADLE_REPOSITORY_RESOLUTION_RETRY=$attempt root=$root" >&2
+                  sleep 5
+                  attempt=$((attempt + 1))
+                  continue
+                fi
+                cat "$log" >&2
+                return "$status"
+              done
+              return 1
+            }
+            root="$1"
+            slug="${root//\//-}"
+            export GRADLE_USER_HOME="$RUNNER_TEMP/gradle-home-$slug"
+            mkdir -p "$GRADLE_USER_HOME"
+
+            case "$root" in
+              native-app)
+                run_gradle -p "$root" --no-daemon --write-verification-metadata sha256 --write-locks \
+                  :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+                ;;
+              host/ssh-lab)
+                run_gradle -p "$root" --no-daemon --write-verification-metadata sha256 --write-locks \
+                  checkSessionLimits
+                ;;
+              host/android-ssh-lab)
+                bash "$root/stage-sources.sh"
+                run_gradle -p "$root" --no-daemon --write-verification-metadata sha256 --write-locks \
+                  :app:assembleDebug
+                ;;
+              host/android-bound-ssh-lab)
+                bash "$root/stage-sources.sh"
+                run_gradle -p "$root" --no-daemon --write-verification-metadata sha256 --write-locks \
+                  :app:assembleDebug
+                ;;
+              *)
+                run_gradle -p "$root" --no-daemon --write-verification-metadata sha256 --write-locks \
+                  :app:assembleDebug
+                ;;
+            esac
+
+            bash scripts/dependency-inventory/collect.sh \
+              "$gradle" "$root" "$evidence/$slug"
+            unset GRADLE_USER_HOME
+          }
+
+          for root in \
+            native-app \
+            host/ssh-lab \
+            host/android-crypto-lab \
+            host/android-ssh-lab \
+            host/android-vault-lab \
+            host/android-bound-ssh-lab
+          do
+            run_root "$root"
+          done
+
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          roots = [
+              "native-app",
+              "host/ssh-lab",
+              "host/android-crypto-lab",
+              "host/android-ssh-lab",
+              "host/android-vault-lab",
+              "host/android-bound-ssh-lab",
+          ]
+          base = Path("docs/evidence/as-003-04-08-fix01/dependency-inventory")
+          lines = [
+              "# AS-003-04-08-FIX01 dependency inventory",
+              "",
+              "Generated by the isolated dependency-inventory workflow. Each build root used its own Gradle user home/cache. This is a build-evidence pass; it does not merge main, deploy, provision POCO, activate recovery or release an APK.",
+              "",
+              "- Source commit: `" + os.environ["GITHUB_SHA"] + "`",
+              "- Gradle: 8.14.9 binary-only ZIP; SHA-256 `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`",
+              "- Android toolchain: AGP 8.13.2, KGP/Compose 2.4.21, R8 9.1.31 override.",
+              "",
+              "| Build root | Cached modules | Locked project modules | Project license reviews | Tooling license reviews |",
+              "|---|---:|---:|---:|---:|",
+          ]
+          for root in roots:
+              slug = root.replace("/", "-")
+              inv = json.loads((base / slug / "dependency-inventory.json").read_text())
+              lines.append(
+                  f"| `{root}` | {inv['module_count']} | "
+                  f"{inv['project_dependency_module_count']} | "
+                  f"{inv['project_modules_requiring_license_review']} | "
+                  f"{inv['tooling_modules_requiring_license_review']} |"
+              )
+          lines.extend([
+              "",
+              "## Evidence layout",
+              "",
+              "Each build-root folder contains the full Gradle dependency report, SHA-256/POM/license inventory, a copy of the generated verification metadata and lockfiles, and a SHA256SUMS manifest. Canonical verification metadata and lockfiles are also installed at the corresponding Gradle build root.",
+              "",
+              "POM-only parent/marker modules and build-tooling modules are reported separately from product runtime, product compile and test scopes. A missing license declaration is never silently treated as an approved license. Manual license attributions include their upstream source URL in the JSON inventory.",
+              "",
+              "## Canonical metadata and lockfile hashes",
+              "",
+          ])
+          for root in roots:
+              root_path = Path(root)
+              metadata = root_path / "gradle/verification-metadata.xml"
+              if metadata.exists():
+                  lines.append(f"- `{metadata}`: `{hashlib.sha256(metadata.read_bytes()).hexdigest()}`")
+              for lock in sorted(root_path.rglob("gradle.lockfile")):
+                  lines.append(f"- `{lock}`: `{hashlib.sha256(lock.read_bytes()).hexdigest()}`")
+          (base / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Upload generated dependency metadata and inventory for review
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Astra-Server-FIX01-DEPENDENCY-INVENTORY
+          path: docs/evidence/as-003-04-08-fix01/dependency-inventory/
+          if-no-files-found: error
+          retention-days: 14

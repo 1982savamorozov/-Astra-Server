@@ -366,3 +366,61 @@ No history rewrite or deletion is authorized; the current independent battery re
 - [ ] Collect and review generated dependency verification metadata, lockfiles, full dependency graphs and license/NOTICE inventory.
 - [ ] Independently re-review AS-R05..AS-R08 only; preserve AS-R01..AS-R04 scoped acceptance.
 - [ ] Keep main merge, production, POCO, recovery and release HOLD.
+
+
+#### FIX01 first-pass CI receipt — 2026-12-19
+- [x] Gradle 8.14.9 installer checksum and checksum-mismatch test: PASS.
+- [x] Dependency inventory parser unit tests: PASS.
+- [x] Synthetic Gradle dependency-verification tampered-JAR negative test: PASS.
+- [x] All six build roots compiled successfully with Gradle 8.14.9; Kotlin 2.4.21/Compose 2.4.21/R8 9.1.31/AGP 8.13.2 Android builds PASS.
+- [x] JSch/BC expected SHA-256 positive checks PASS.
+- [x] Native unit tests, lint, debug APK identity/signature PASS (debug-only, not release).
+- [x] Android API 28 and API 36 isolated runtime suites PASS; JVM real OpenSSH loopback PASS.
+- [x] Bound SSH first job failed at plugin marker resolution; retry of only that failed job PASS.
+- [ ] Replace root-only Android dependency report with full `:app:dependencies` graphs.
+- [ ] Scope inventory using lockfile configurations and corroborate the two missing POM license declarations.
+- [ ] Commit generated verification metadata and lockfiles; then run strict dependency verification.
+- [ ] Obtain independent re-review of AS-R05..AS-R08 only.
+
+
+#### FIX01 dependency-inventory attempt 01 — 2026-12-19
+- [x] New dependency-inventory parser tests PASS.
+- [x] Gradle 8.14.9 installation and Android SDK setup PASS.
+- [x] Native, JVM SSH and Android Crypto build roots completed before the failure.
+- [x] Root cause isolated: Android SSH inventory build omitted its required `stage-sources.sh` step; not a product-code regression.
+- [ ] Correct the inventory workflow to stage Android SSH and Bound SSH sources exactly as the accepted workflows do.
+- [ ] Use an isolated Gradle user home per build root.
+- [ ] Rerun inventory generation; commit only generated metadata, lockfiles and evidence after all six roots succeed.
+- [ ] Switch the six build workflows to strict dependency verification and run the final affected gates.
+
+
+### AS-003-04-08-FIX01 — strict CI and digest-negative acceptance (2026-12-19)
+- [x] Gradle 8.14.9 official binary-only ZIP checksum pinned and tested.
+- [x] KGP/Compose 2.4.21, AGP 8.13.2, R8 9.1.31 compatibility build and lint pass.
+- [x] Six build roots pass strict Gradle dependency verification (runs 50423245090, 50423245165, 50423245144, 50423245104, 50423245093, 50423245108).
+- [x] Synthetic tampered-JAR Gradle dependency-verification negative test passes.
+- [x] Android API 28/36 runtime and JVM real OpenSSH loopback checks pass.
+- [x] Android Crypto forced Bouncy Castle digest mismatch fails closed (50424163483).
+- [x] JVM SSH forced JSch digest mismatch fails closed (50424163481).
+- [x] Read-only inventory workflow no longer has repository write permission or auto-commit; clears stale output and uploads only on success.
+- [ ] Complete remaining 38 build-tooling license attributions or obtain independent acceptance of the build-only scope.
+- [ ] Complete current inventory workflow run 50424452491 and verify its artifact/source commit.
+- [ ] Obtain independent re-review of AS-R05..AS-R08 only; preserve AS-R01..AS-R04 acceptance.
+- [ ] Keep main merge, production, POCO, recovery and release on HOLD.
+
+
+### FIX01 integration PR
+- [x] Open draft PR #2 from `fix/as-003-04-08-fix01-build-chain` to `docs/as-002-autonomous-host-checkpoint`; it does not target main.
+- [x] Request independent reviewer `1982savamorozov` (ID 318956676).
+- [ ] Wait for independent review of AS-R05..AS-R08.
+- [ ] Do not merge PR #2 into the PR #1 working branch until review accepts the scope.
+- [ ] Complete read-only dependency inventory run 50424452491; review artifact and keep unresolved tooling licenses visible.
+
+
+### FIX01 inventory receipt — final
+- [x] Read-only dependency inventory workflow 50424452491 SUCCESS; artifact 17283995390.
+- [x] Six isolated build roots inventoried; full Android :app dependency graphs emitted.
+- [x] Six per-root SHA256SUMS manifests PASS.
+- [x] Twelve canonical verification-metadata/lockfile hashes match the artifact.
+- [x] Product dependency license-review count 0 across all roots.
+- [ ] Resolve or obtain independent acceptance for 38 build-tooling-only license attributions; keep AS-R08 partial until then.

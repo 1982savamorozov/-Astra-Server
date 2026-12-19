@@ -106,3 +106,16 @@ The earlier proposed remediation text in this report/checkpoint mistakenly recor
 ## FIX01 execution status
 
 Owner approval was received on 2026-12-19. A scoped branch `fix/as-003-04-08-fix01-build-chain` was created from `c77c08f7faa865b1feb7cc5f21264a034b5b08bb`. Source changes are being prepared for Gradle 8.14.9, KGP/Compose 2.4.21, R8 9.1.31, digest enforcement and dependency evidence. CI and generated metadata are not yet verified. No main merge, production, POCO, recovery or release.
+
+
+## FIX01 execution evidence update (2026-12-19)
+
+**Candidate:** `c745469f16835c364aa79fa084d21e50547a1b68` on `fix/as-003-04-08-fix01-build-chain`.
+
+- AS-R05: fixed with Gradle 8.14.9, official binary-only ZIP SHA-256 `a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff`; all six strict workflows pass.
+- AS-R06: fixed with KGP/Compose 2.4.21, AGP 8.13.2 retained and R8 9.1.31 override; native and Android build/lint checks pass.
+- AS-R07: expected digest checks fail closed; explicit negative tests reject forced BC/JSch mismatches (runs 50424163483 and 50424163481).
+- AS-R08: metadata/locks present for six roots; product dependency license-review count is 0, but 38 build-tooling license-review entries remain unresolved. Keep partial/HOLD.
+- Inventory workflow: transient plugin marker failure at run 50424163464; workflow now clears stale evidence, retries only plugin marker resolution, uploads only on success, and has no repository write/auto-commit permission. Read-only run 50424452491 pending.
+
+The previous erroneous checksum value `4159b938...` is superseded; use only the corrected binary-only ZIP checksum above. Independent re-review is still required. No main merge, production, POCO, recovery or release.
